@@ -79,3 +79,7 @@ ml/models/*.joblib
 # Logs
 logs/
 *.log
+
+# Databases
+*.db
+*.sqlite3
