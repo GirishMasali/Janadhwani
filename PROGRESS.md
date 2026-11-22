@@ -12,7 +12,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | Phase | Description | Status | Completion Date | Commit Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Repository inspection and architecture | **DONE** | 2026-11-22 | `feat: initialize project architecture` |
-| **Phase 2** | Database (PostgreSQL, SQLAlchemy 2.0, Alembic) | **DONE** | 2026-11-22 | `feat: implement database models, migrations and tests` |
+| **Phase 2** | Database (PostgreSQL, SQLAlchemy 2.0, Alembic) | **DONE** | 2026-11-22 | `d1ff9a8` |
 | **Phase 3** | Backend API (FastAPI, schemas, stubs) | PENDING | - | - |
 | **Phase 4** | Kannada preprocessing pipeline | PENDING | - | - |
 | **Phase 5** | Academic Dataset & pair validation | PENDING | - | - |
