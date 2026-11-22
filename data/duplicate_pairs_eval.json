@@ -1,0 +1,146 @@
+[
+  {
+    "pair_id": "dup_01",
+    "text_a": "ನಮ್ಮ ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಕಳೆದ ಮೂರು ದಿನಗಳಿಂದ ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ.",
+    "text_b": "ಜಯನಗರ ನಾಲ್ಕನೇ ಬ್ಲಾಕ್ ನಿವಾಸಿಗಳಿಗೆ ಮೂರು ದಿನಗಳಿಂದ ಕಾವೇರಿ ನೀರು ಸರಬರಾಜು ಆಗುತ್ತಿಲ್ಲ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "water_supply",
+    "category": "no_supply"
+  },
+  {
+    "pair_id": "dup_02",
+    "text_a": "ಬೀದಿ ದೀಪಗಳು ಒಂದು ವಾರದಿಂದ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.",
+    "text_b": "ಕಳೆದ ಏಳು ದಿನಗಳಿಂದ ಸ್ಟ್ರೀಟ್ ಲೈಟ್ಗಳು ಬೆಳಗುತ್ತಿಲ್ಲ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "street_lights",
+    "category": "light_not_working"
+  },
+  {
+    "pair_id": "dup_03",
+    "text_a": "ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ಆಳವಾದ ದೊಡ್ಡ ಗುಂಡಿ ಬಿದ್ದಿದ್ದು ವಾಹನ ಸವಾರರು ಬೀಳುತ್ತಿದ್ದಾರೆ.",
+    "text_b": "ಮೇನ್ ರೋಡ್‌ನಲ್ಲಿ ದೊಡ್ಡ ಪಾಟ್‌ಹೋಲ್ ಇದ್ದು ಅಪಘಾತಗಳು ಸಂಭವಿಸುತ್ತಿವೆ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "roads",
+    "category": "pothole"
+  },
+  {
+    "pair_id": "dup_04",
+    "text_a": "ಕಳೆದ ಐದು ದಿನಗಳಿಂದ ಕಸದ ಗಾಡಿ ಬಂದಿಲ್ಲ, ರಸ್ತೆಯಲ್ಲಿ ಕಸ ಕೊಳೆಯುತ್ತಿದೆ.",
+    "text_b": "ಬಡಾವಣೆಯಲ್ಲಿ ತ್ಯಾಜ್ಯ ಸಂಗ್ರಹಣೆ ಆಟೋ ಐದು ದಿನಗಳಿಂದ ಬಂದಿಲ್ಲ, ಕಸದ ರಾಶಿ ಬಿದ್ದಿದೆ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "sanitation",
+    "category": "waste_collection_problem"
+  },
+  {
+    "pair_id": "dup_05",
+    "text_a": "ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್‌ನಲ್ಲಿ ಬೆಂಕಿ ಕಿಡಿಗಳು ಹಾರುತ್ತಿದ್ದು ಭಾರೀ ಸದ್ದು ಬರುತ್ತಿದೆ.",
+    "text_b": "ವಿದ್ಯುತ್ ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ಸ್ಪಾರ್ಕ್ ಆಗುತ್ತಿದ್ದು ಜೋರಾಗಿ ಶಬ್ದ ಮಾಡುತ್ತಿದೆ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "electricity",
+    "category": "transformer_issue"
+  },
+  {
+    "pair_id": "dup_06",
+    "text_a": "ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು ರಸ್ತೆಯಲ್ಲಿ ಹರಿಯುತ್ತಿದೆ.",
+    "text_b": "ಒಳಚರಂಡಿ ನೀರು ಉಕ್ಕಿ ರಸ್ತೆಯಲ್ಲೆಲ್ಲಾ ಹರಿದು ದುರ್ನಾತ ಬರುತ್ತಿದೆ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "sanitation",
+    "category": "sewage_problem"
+  },
+  {
+    "pair_id": "dup_07",
+    "text_a": "ನಲ್ಲಿಯಲ್ಲಿ ಕೊಳಕು ಹಾಗೂ ಕೆಸರು ನೀರು ಬರುತ್ತಿದೆ, ಕುಡಿಯಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "text_b": "ಕಾವೇರಿ ನೀರು ಕಲುಷಿತವಾಗಿದ್ದು ವಾಸನೆ ಮತ್ತು ಕೆಸರು ಬರುತ್ತಿದೆ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "water_supply",
+    "category": "contamination"
+  },
+  {
+    "pair_id": "dup_08",
+    "text_a": "ವೈಟ್‌ಫೀಲ್ಡ್ ಬಸ್ಸುಗಳು ನಿಗದಿತ ಸಮಯಕ್ಕೆ ಬರುತ್ತಿಲ್ಲ, ಅರ್ಧ ಗಂಟೆ ತಡವಾಗುತ್ತಿವೆ.",
+    "text_b": "ವೈಟ್‌ಫೀಲ್ಡ್ ಕಡೆಗೆ ಹೋಗುವ ಬಿಎಂಟಿಸಿ ಬಸ್ಸುಗಳು ತುಂಬಾ ವಿಳಂಬವಾಗಿ ಸಂಚರಿಸುತ್ತಿವೆ.",
+    "is_duplicate": true,
+    "relationship_type": "paraphrase_same_issue",
+    "department": "public_transport",
+    "category": "bus_delay"
+  },
+  {
+    "pair_id": "non_dup_01",
+    "text_a": "ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ.",
+    "text_b": "ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಬೀದಿ ದೀಪಗಳು ಕೆಟ್ಟು ಹೋಗಿವೆ.",
+    "is_duplicate": false,
+    "relationship_type": "same_location_different_department",
+    "department": "water_supply_vs_street_lights",
+    "category": "different"
+  },
+  {
+    "pair_id": "non_dup_02",
+    "text_a": "ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ಆಳವಾದ ಗುಂಡಿಗಳು ಬಿದ್ದಿವೆ.",
+    "text_b": "ಮುಖ್ಯ ರಸ್ತೆಯ ಬದಿಯಲ್ಲಿ ಕಸದ ರಾಶಿ ಬಿದ್ದಿದೆ.",
+    "is_duplicate": false,
+    "relationship_type": "same_street_different_civic_issue",
+    "department": "roads_vs_sanitation",
+    "category": "different"
+  },
+  {
+    "pair_id": "non_dup_03",
+    "text_a": "ವಿದ್ಯುತ್ ಕಡಿತದಿಂದ ಮನೆಗಳಲ್ಲಿ ಕತ್ತಲೆಯಾಗಿದೆ.",
+    "text_b": "ಬೀದಿ ದೀಪಗಳು ಉರಿಯದೆ ರಸ್ತೆಯಲ್ಲಿ ಕತ್ತಲೆಯಾಗಿದೆ.",
+    "is_duplicate": false,
+    "relationship_type": "shared_word_different_department",
+    "department": "electricity_vs_street_lights",
+    "category": "different"
+  },
+  {
+    "pair_id": "non_dup_04",
+    "text_a": "ಕಾವೇರಿ ನೀರಿನ ಪೈಪ್ ಒಡೆದು ರಸ್ತೆಯಲ್ಲಿ ನೀರು ಹರಿಯುತ್ತಿದೆ.",
+    "text_b": "ಮಳೆನೀರು ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದ್ದರಿಂದ ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತಿದೆ.",
+    "is_duplicate": false,
+    "relationship_type": "water_leak_vs_rain_drainage",
+    "department": "water_supply_vs_roads",
+    "category": "different"
+  },
+  {
+    "pair_id": "non_dup_05",
+    "text_a": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಕಸದ ತೊಟ್ಟಿ ತುಂಬಿ ತುಳುಕುತ್ತಿದೆ.",
+    "text_b": "ಬಸ್ ನಿಲ್ದಾಣದ ಮೇಲ್ಛಾವಣಿ ಮುರಿದು ಬಿದ್ದಿದೆ.",
+    "is_duplicate": false,
+    "relationship_type": "same_bus_stop_sanitation_vs_infrastructure",
+    "department": "sanitation_vs_public_transport",
+    "category": "different"
+  },
+  {
+    "pair_id": "non_dup_06",
+    "text_a": "ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ಶಾರ್ಟ್ ಸರ್ಕ್ಯೂಟ್ ಆಗಿ ಬೆಂಕಿ ಕಿಡಿಗಳು ಬರುತ್ತಿವೆ.",
+    "text_b": "ಮನೆಯ ಎಲೆಕ್ಟ್ರಿಕ್ ಮೀಟರ್ ಡಿಸ್ಪ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.",
+    "is_duplicate": false,
+    "relationship_type": "same_department_different_category_and_severity",
+    "department": "electricity",
+    "category": "transformer_vs_meter"
+  },
+  {
+    "pair_id": "non_dup_07",
+    "text_a": "ರಸ್ತೆಯ ಮೇಲೆ ಮರ ಬಿದ್ದು ಸಂಚಾರ ಬಂದ್ ಆಗಿದೆ.",
+    "text_b": "ರಸ್ತೆಯಲ್ಲಿ ಗುಂಡಿ ಬಿದ್ದಿದ್ದು ಬೈಕ್ ಸವಾರರು ಬೀಳುತ್ತಿದ್ದಾರೆ.",
+    "is_duplicate": false,
+    "relationship_type": "same_department_blockage_vs_pothole",
+    "department": "roads",
+    "category": "blockage_vs_pothole"
+  },
+  {
+    "pair_id": "non_dup_08",
+    "text_a": "ನಲ್ಲಿಯಲ್ಲಿ ನೀರು ಹನಿ ಹನಿಯಾಗಿ ಬರುತ್ತಿದೆ, ಪ್ರೆಶರ್ ಇಲ್ಲ.",
+    "text_b": "ಕೊಳವೆ ಒಡೆದು ಅಪಾರ ಪ್ರಮಾಣದ ನೀರು ರಸ್ತೆಯಲ್ಲಿ ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ.",
+    "is_duplicate": false,
+    "relationship_type": "low_pressure_vs_pipe_burst",
+    "department": "water_supply",
+    "category": "low_pressure_vs_leakage"
+  }
+]

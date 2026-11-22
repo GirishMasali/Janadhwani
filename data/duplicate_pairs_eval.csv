@@ -1,0 +1,17 @@
+pair_id,text_a,text_b,is_duplicate,relationship_type,department,category
+dup_01,ನಮ್ಮ ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಕಳೆದ ಮೂರು ದಿನಗಳಿಂದ ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ.,ಜಯನಗರ ನಾಲ್ಕನೇ ಬ್ಲಾಕ್ ನಿವಾಸಿಗಳಿಗೆ ಮೂರು ದಿನಗಳಿಂದ ಕಾವೇರಿ ನೀರು ಸರಬರಾಜು ಆಗುತ್ತಿಲ್ಲ.,True,paraphrase_same_issue,water_supply,no_supply
+dup_02,ಬೀದಿ ದೀಪಗಳು ಒಂದು ವಾರದಿಂದ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.,ಕಳೆದ ಏಳು ದಿನಗಳಿಂದ ಸ್ಟ್ರೀಟ್ ಲೈಟ್ಗಳು ಬೆಳಗುತ್ತಿಲ್ಲ.,True,paraphrase_same_issue,street_lights,light_not_working
+dup_03,ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ಆಳವಾದ ದೊಡ್ಡ ಗುಂಡಿ ಬಿದ್ದಿದ್ದು ವಾಹನ ಸವಾರರು ಬೀಳುತ್ತಿದ್ದಾರೆ.,ಮೇನ್ ರೋಡ್‌ನಲ್ಲಿ ದೊಡ್ಡ ಪಾಟ್‌ಹೋಲ್ ಇದ್ದು ಅಪಘಾತಗಳು ಸಂಭವಿಸುತ್ತಿವೆ.,True,paraphrase_same_issue,roads,pothole
+dup_04,"ಕಳೆದ ಐದು ದಿನಗಳಿಂದ ಕಸದ ಗಾಡಿ ಬಂದಿಲ್ಲ, ರಸ್ತೆಯಲ್ಲಿ ಕಸ ಕೊಳೆಯುತ್ತಿದೆ.","ಬಡಾವಣೆಯಲ್ಲಿ ತ್ಯಾಜ್ಯ ಸಂಗ್ರಹಣೆ ಆಟೋ ಐದು ದಿನಗಳಿಂದ ಬಂದಿಲ್ಲ, ಕಸದ ರಾಶಿ ಬಿದ್ದಿದೆ.",True,paraphrase_same_issue,sanitation,waste_collection_problem
+dup_05,ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್‌ನಲ್ಲಿ ಬೆಂಕಿ ಕಿಡಿಗಳು ಹಾರುತ್ತಿದ್ದು ಭಾರೀ ಸದ್ದು ಬರುತ್ತಿದೆ.,ವಿದ್ಯುತ್ ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ಸ್ಪಾರ್ಕ್ ಆಗುತ್ತಿದ್ದು ಜೋರಾಗಿ ಶಬ್ದ ಮಾಡುತ್ತಿದೆ.,True,paraphrase_same_issue,electricity,transformer_issue
+dup_06,ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು ರಸ್ತೆಯಲ್ಲಿ ಹರಿಯುತ್ತಿದೆ.,ಒಳಚರಂಡಿ ನೀರು ಉಕ್ಕಿ ರಸ್ತೆಯಲ್ಲೆಲ್ಲಾ ಹರಿದು ದುರ್ನಾತ ಬರುತ್ತಿದೆ.,True,paraphrase_same_issue,sanitation,sewage_problem
+dup_07,"ನಲ್ಲಿಯಲ್ಲಿ ಕೊಳಕು ಹಾಗೂ ಕೆಸರು ನೀರು ಬರುತ್ತಿದೆ, ಕುಡಿಯಲು ಸಾಧ್ಯವಿಲ್ಲ.",ಕಾವೇರಿ ನೀರು ಕಲುಷಿತವಾಗಿದ್ದು ವಾಸನೆ ಮತ್ತು ಕೆಸರು ಬರುತ್ತಿದೆ.,True,paraphrase_same_issue,water_supply,contamination
+dup_08,"ವೈಟ್‌ಫೀಲ್ಡ್ ಬಸ್ಸುಗಳು ನಿಗದಿತ ಸಮಯಕ್ಕೆ ಬರುತ್ತಿಲ್ಲ, ಅರ್ಧ ಗಂಟೆ ತಡವಾಗುತ್ತಿವೆ.",ವೈಟ್‌ಫೀಲ್ಡ್ ಕಡೆಗೆ ಹೋಗುವ ಬಿಎಂಟಿಸಿ ಬಸ್ಸುಗಳು ತುಂಬಾ ವಿಳಂಬವಾಗಿ ಸಂಚರಿಸುತ್ತಿವೆ.,True,paraphrase_same_issue,public_transport,bus_delay
+non_dup_01,ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ.,ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಬೀದಿ ದೀಪಗಳು ಕೆಟ್ಟು ಹೋಗಿವೆ.,False,same_location_different_department,water_supply_vs_street_lights,different
+non_dup_02,ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ಆಳವಾದ ಗುಂಡಿಗಳು ಬಿದ್ದಿವೆ.,ಮುಖ್ಯ ರಸ್ತೆಯ ಬದಿಯಲ್ಲಿ ಕಸದ ರಾಶಿ ಬಿದ್ದಿದೆ.,False,same_street_different_civic_issue,roads_vs_sanitation,different
+non_dup_03,ವಿದ್ಯುತ್ ಕಡಿತದಿಂದ ಮನೆಗಳಲ್ಲಿ ಕತ್ತಲೆಯಾಗಿದೆ.,ಬೀದಿ ದೀಪಗಳು ಉರಿಯದೆ ರಸ್ತೆಯಲ್ಲಿ ಕತ್ತಲೆಯಾಗಿದೆ.,False,shared_word_different_department,electricity_vs_street_lights,different
+non_dup_04,ಕಾವೇರಿ ನೀರಿನ ಪೈಪ್ ಒಡೆದು ರಸ್ತೆಯಲ್ಲಿ ನೀರು ಹರಿಯುತ್ತಿದೆ.,ಮಳೆನೀರು ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದ್ದರಿಂದ ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತಿದೆ.,False,water_leak_vs_rain_drainage,water_supply_vs_roads,different
+non_dup_05,ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಕಸದ ತೊಟ್ಟಿ ತುಂಬಿ ತುಳುಕುತ್ತಿದೆ.,ಬಸ್ ನಿಲ್ದಾಣದ ಮೇಲ್ಛಾವಣಿ ಮುರಿದು ಬಿದ್ದಿದೆ.,False,same_bus_stop_sanitation_vs_infrastructure,sanitation_vs_public_transport,different
+non_dup_06,ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ಶಾರ್ಟ್ ಸರ್ಕ್ಯೂಟ್ ಆಗಿ ಬೆಂಕಿ ಕಿಡಿಗಳು ಬರುತ್ತಿವೆ.,ಮನೆಯ ಎಲೆಕ್ಟ್ರಿಕ್ ಮೀಟರ್ ಡಿಸ್ಪ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.,False,same_department_different_category_and_severity,electricity,transformer_vs_meter
+non_dup_07,ರಸ್ತೆಯ ಮೇಲೆ ಮರ ಬಿದ್ದು ಸಂಚಾರ ಬಂದ್ ಆಗಿದೆ.,ರಸ್ತೆಯಲ್ಲಿ ಗುಂಡಿ ಬಿದ್ದಿದ್ದು ಬೈಕ್ ಸವಾರರು ಬೀಳುತ್ತಿದ್ದಾರೆ.,False,same_department_blockage_vs_pothole,roads,blockage_vs_pothole
+non_dup_08,"ನಲ್ಲಿಯಲ್ಲಿ ನೀರು ಹನಿ ಹನಿಯಾಗಿ ಬರುತ್ತಿದೆ, ಪ್ರೆಶರ್ ಇಲ್ಲ.",ಕೊಳವೆ ಒಡೆದು ಅಪಾರ ಪ್ರಮಾಣದ ನೀರು ರಸ್ತೆಯಲ್ಲಿ ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ.,False,low_pressure_vs_pipe_burst,water_supply,low_pressure_vs_leakage

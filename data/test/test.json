@@ -1,0 +1,432 @@
+[
+  {
+    "id":"a5699083-6615-4db3-9735-e196bb4c4a86",
+    "text":"ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದ್ದರಿಂದ Malleshwaram ರಸ್ತೆಯ ಮೇಲೆ ಮಳೆ ನೀರು ನಿಂತು ಸಂಚಾರ ದುಸ್ತರವಾಗಿದೆ.",
+    "department":"roads",
+    "category":"drainage_issue",
+    "urgency":"high",
+    "location":"Malleshwaram",
+    "duration":"೪ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"fd12166e-8765-40dd-b128-ecd3387b6ae7",
+    "text":"ಬಸ್ ನಿಲ್ದಾಣದ ಮೇಲ್ಛಾವಣಿ ಮುರಿದು ಬಿದ್ದಿದ್ದು ಮಳೆ ಮತ್ತು ಬಿಸಿಲಿನಲ್ಲಿ ನಿಲ್ಲಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ, ಆಸನಗಳು ಕೂಡ ಹಾಳಾಗಿವೆ.",
+    "department":"public_transport",
+    "category":"bus_stop_issue",
+    "urgency":"medium",
+    "location":"Vijayanagar",
+    "duration":"1 month",
+    "language":"kn"
+  },
+  {
+    "id":"f9602680-79b7-4742-a600-67902391d0c0",
+    "text":"Hebbal ಮಾರ್ಗದ ಬಸ್ಸುಗಳು ನಿಗದಿತ ಸಮಯಕ್ಕೆ ಬಾರದೆ ಪ್ರತಿದಿನ ೩ ದಿನ ತಡವಾಗುತ್ತಿವೆ.",
+    "department":"public_transport",
+    "category":"bus_delay",
+    "urgency":"medium",
+    "location":"Hebbal",
+    "duration":"೩ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"50acc534-e42e-4824-a8ce-bef5d68cd714",
+    "text":"Rajajinagar ಬಡಾವಣೆಯ ಬೀದಿ ದೀಪಗಳ ಬೆಳಕು ತೀರಾ ಮಂದವಾಗಿದೆ, ಪ್ರಕಾಶಮಾನವಾದ ಲೈಟ್ ಹಾಕಿ.",
+    "department":"street_lights",
+    "category":"poor_illumination",
+    "urgency":"low",
+    "location":"Rajajinagar",
+    "duration":"ಒಂದು ತಿಂಗಳು",
+    "language":"kn"
+  },
+  {
+    "id":"55a43a4d-b24b-43cd-a049-b8eb04e5fad6",
+    "text":"ನಮ್ಮ Malleshwaram ಬಡಾವಣೆಯಲ್ಲಿ ೨ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",
+    "department":"water_supply",
+    "category":"no_supply",
+    "urgency":"high",
+    "location":"Malleshwaram",
+    "duration":"೨ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"29262b5a-f469-4438-955f-b23fe4de6fb9",
+    "text":"ಒಳಚರಂಡಿ ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು Malleshwaram ರಸ್ತೆಯಲ್ಲಿ ಉಕ್ಕಿ ಹರಿಯುತ್ತಿದೆ.",
+    "department":"sanitation",
+    "category":"sewage_problem",
+    "urgency":"critical",
+    "location":"Malleshwaram",
+    "duration":"ಒಂದು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"79db17f2-8491-4376-96e4-25bf1852b4a5",
+    "text":"Rajajinagar ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಹೊಂಡ ಬಿದ್ದಿದ್ದು ಕಳೆದ ೩ ದಿನದಿಂದ ವಾಹನಗಳು ಅಪಘಾತಕ್ಕೀಡಾಗುತ್ತಿವೆ.",
+    "department":"roads",
+    "category":"pothole",
+    "urgency":"critical",
+    "location":"Rajajinagar",
+    "duration":"೩ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"3dcd337c-9792-405e-ac24-a52c19fe2232",
+    "text":"Malleshwaram ಬಡಾವಣೆಯ ಬೀದಿ ದೀಪಗಳ ಬೆಳಕು ತೀರಾ ಮಂದವಾಗಿದೆ, ಪ್ರಕಾಶಮಾನವಾದ ಲೈಟ್ ಹಾಕಿ.",
+    "department":"street_lights",
+    "category":"poor_illumination",
+    "urgency":"low",
+    "location":"Malleshwaram",
+    "duration":"೧೦ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"7670f73b-fd2e-46bd-838d-693b76e58537",
+    "text":"Jayanagar ರಸ್ತೆಯ ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್‌ನಲ್ಲಿ ಕಿಡಿ ಹಾರುತ್ತಿದ್ದು ದೊಡ್ಡ ಶಬ್ದ ಬರುತ್ತಿದೆ, ತಕ್ಷಣ ವಿದ್ಯುತ್ ನಿಲ್ಲಿಸಿ.",
+    "department":"electricity",
+    "category":"transformer_issue",
+    "urgency":"critical",
+    "location":"Jayanagar",
+    "duration":"ಒಂದು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"e3896521-55b5-4ee0-842b-c57473b25e2b",
+    "text":"ಸಾರ್ವಜನಿಕ ಪಾರ್ಕ್ ನಿರ್ವಹಣೆ ಇಲ್ಲದೆ Hebbalದಲ್ಲಿ ಅನೈತಿಕ ಚಟುವಟಿಕೆಗಳು ನಡೆಯುತ್ತಿವೆ.",
+    "department":"other",
+    "category":"general_complaint",
+    "urgency":"medium",
+    "location":"Hebbal",
+    "duration":"೫ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"e0aed4ad-6363-4071-8e6f-05c050a0c518",
+    "text":"ನಮ್ಮ Hebbal ಬಡಾವಣೆಯಲ್ಲಿ ೪ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",
+    "department":"water_supply",
+    "category":"no_supply",
+    "urgency":"high",
+    "location":"Hebbal",
+    "duration":"೪ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"90cc702d-b538-434e-9046-2e4510fc0745",
+    "text":"Indiranagar ಬಸ್ ನಿಲ್ದಾಣದ ಸಾರ್ವಜನಿಕ ಶೌಚಾಲಯ ನಿರ್ವಹಣೆ ಇಲ್ಲದೆ ಕೊಳಕಾಗಿದೆ.",
+    "department":"sanitation",
+    "category":"public_toilet_issue",
+    "urgency":"medium",
+    "location":"Indiranagar",
+    "duration":"೧೦ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"a0ceff75-91ac-418e-8ef7-1f115ef39e04",
+    "text":"ಒಳಚರಂಡಿ ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು Rajajinagar ರಸ್ತೆಯಲ್ಲಿ ಉಕ್ಕಿ ಹರಿಯುತ್ತಿದೆ.",
+    "department":"sanitation",
+    "category":"sewage_problem",
+    "urgency":"critical",
+    "location":"Rajajinagar",
+    "duration":"೩ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"98676679-f774-459a-aa22-06221aa790e4",
+    "text":"ನಿನ್ನೆ ರಾತ್ರಿಯ ಬಿರುಗಾಳಿಗೆ ಬೃಹತ್ ಮರ ಬುಡಸಮೇತ ರಸ್ತೆಗೆ ಬಿದ್ದು ಸಂಚಾರ ಸಂಪೂರ್ಣ ಬಂದ್ ಆಗಿದೆ. ಆಂಬುಲೆನ್ಸ್ ಕೂಡ ಹೋಗಲು ಜಾಗವಿಲ್ಲ, ತಕ್ಷಣ ತೆರವುಗೊಳಿಸಿ.",
+    "department":"roads",
+    "category":"road_blockage",
+    "urgency":"critical",
+    "location":"Basavanagudi",
+    "duration":"12 hours",
+    "language":"kn"
+  },
+  {
+    "id":"a3569ea5-1a1e-44d6-9232-ca269c67541f",
+    "text":"ಪೌರಕಾರ್ಮಿಕರು ಹಸಿ ಕಸ ಒಣ ಕಸ ಸರಿಯಾಗಿ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ, ದಯವಿಟ್ಟು ಕ್ರಮ ಜರುಗಿಸಿ.",
+    "department":"sanitation",
+    "category":"waste_collection_problem",
+    "urgency":"low",
+    "location":"Basavanagudi",
+    "duration":"5 days",
+    "language":"kn"
+  },
+  {
+    "id":"7582e9d2-5b35-4b4b-a5e7-8316a4497d56",
+    "text":"Jayanagar 5ನೇ ಕ್ರಾಸ್‌ನ ಬೀದಿ ದೀಪ ಕಳೆದ ೪ ದಿನದಿಂದ ಉರಿಯುತ್ತಿಲ್ಲ, ಕತ್ತಲೆಯಾಗಿದೆ.",
+    "department":"street_lights",
+    "category":"light_not_working",
+    "urgency":"medium",
+    "location":"Jayanagar",
+    "duration":"೪ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"6d9e6001-ec20-4040-98c9-6060eed39125",
+    "text":"Jayanagar ಬಸ್ಸುಗಳಲ್ಲಿ ಅತಿಯಾದ ಜನದಟ್ಟಣೆ ಇರುವುದರಿಂದ ಪ್ರಯಾಣಿಕರು ಬಾಗಿಲಲ್ಲಿ ನೇತಾಡುತ್ತಿದ್ದಾರೆ.",
+    "department":"public_transport",
+    "category":"overcrowding",
+    "urgency":"critical",
+    "location":"Jayanagar",
+    "duration":"ಎರಡು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"38f10cb1-9fb4-4fbe-9636-10c137a9db43",
+    "text":"ವಿದ್ಯುತ್ ಕಂಬ ಮುರಿದು ಬೀಳುವ ಹಂತದಲ್ಲಿದ್ದು Hebbal ರಸ್ತೆಯಲ್ಲಿ ಜೀವಂತ ವೈರ್ ತೂಗಾಡುತ್ತಿದೆ.",
+    "department":"street_lights",
+    "category":"damaged_pole",
+    "urgency":"critical",
+    "location":"Hebbal",
+    "duration":"೫ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"6e9115eb-18e1-447c-96b2-ac04ae8ea996",
+    "text":"ಮುಖ್ಯ ರಸ್ತೆಯ ತಿರುವಿನಲ್ಲಿರುವ ಸ್ಟ್ರೀಟ್ ಲೈಟ್ ಆಫ್ ಆಗಿದ್ದು ರಾತ್ರಿ ಅಪಘಾತ ಸಂಭವಿಸುತ್ತಿದೆ.",
+    "department":"street_lights",
+    "category":"light_not_working",
+    "urgency":"high",
+    "location":"Indiranagar",
+    "duration":"3 days",
+    "language":"kn"
+  },
+  {
+    "id":"d4628914-eb2d-46b1-bac5-167229617932",
+    "text":"ಒಳಚರಂಡಿ ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು Hebbal ರಸ್ತೆಯಲ್ಲಿ ಉಕ್ಕಿ ಹರಿಯುತ್ತಿದೆ.",
+    "department":"sanitation",
+    "category":"sewage_problem",
+    "urgency":"critical",
+    "location":"Hebbal",
+    "duration":"೫ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"f0890dfa-05e5-4dc1-b17c-efd2454afde8",
+    "text":"ನಮ್ಮ ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಕಳೆದ ಮೂರು ದಿನಗಳಿಂದ ಕುಡಿಯುವ ನೀರು ಸರಬರಾಜು ಸಂಪೂರ್ಣವಾಗಿ ನಿಂತುಹೋಗಿದೆ. ಮನೆಯಲ್ಲಿ ದಿನಬಳಕೆಗೆ ನೀರಿಲ್ಲದೆ ಪರದಾಡುತ್ತಿದ್ದೇವೆ.",
+    "department":"water_supply",
+    "category":"no_supply",
+    "urgency":"high",
+    "location":"Jayanagar",
+    "duration":"3 days",
+    "language":"kn"
+  },
+  {
+    "id":"c0acc8f2-18a0-43ae-a5dd-0633a5eb4321",
+    "text":"Indiranagarದಲ್ಲಿ ಕಳೆದ ಒಂದು ವಾರದಿಂದ ನಿರಂತರ ವಿದ್ಯುತ್ ಕಡಿತವಾಗಿದ್ದು, ಬೆಸ್ಕಾಂ ಅಧಿಕಾರಿಗಳು ಗಮನಹರಿಸುತ್ತಿಲ್ಲ.",
+    "department":"electricity",
+    "category":"power_outage",
+    "urgency":"high",
+    "location":"Indiranagar",
+    "duration":"ಒಂದು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"8ab5e8d6-04ec-49aa-9ab0-0bb9fb9c2743",
+    "text":"ಚರಂಡಿಯ ಮೇಲಿನ ಕಾಂಕ್ರೀಟ್ ಸ್ಲ್ಯಾಬ್ ಮುರಿದು ಬಿದ್ದಿದ್ದು ಪಾದಚಾರಿಗಳು ಚರಂಡಿಗೆ ಬೀಳುವ ಅಪಾಯವಿದೆ.",
+    "department":"roads",
+    "category":"drainage_issue",
+    "urgency":"high",
+    "location":"Jayanagar",
+    "duration":"1 week",
+    "language":"kn"
+  },
+  {
+    "id":"097c18ed-759c-4af8-aa0a-57206477663b",
+    "text":"ಮಳೆಗಾಲದ ಮರ ಬಿದ್ದು Hebbal ರಸ್ತೆ ಸಂಚಾರ ಸಂಪೂರ್ಣ ಬಂದ್ ಆಗಿದೆ, ಕೂಡಲೇ ಮರ ತೆರವುಗೊಳಿಸಿ.",
+    "department":"roads",
+    "category":"road_blockage",
+    "urgency":"critical",
+    "location":"Hebbal",
+    "duration":"೫ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"bbca15a5-0d56-4de4-9517-e8ccaa591a07",
+    "text":"ರಸ್ತೆ ಬದಿಯಲ್ಲಿ ಪಟಾಕಿ ಸಿಡಿಸಿ ವೃದ್ಧರಿಗೆ ಮತ್ತು ರೋಗಿಗಳಿಗೆ ತೊಂದರೆ ನೀಡಲಾಗುತ್ತಿದೆ.",
+    "department":"other",
+    "category":"general_complaint",
+    "urgency":"medium",
+    "location":"Basavanagudi",
+    "duration":"2 days",
+    "language":"kn"
+  },
+  {
+    "id":"1beeb366-64f4-41c4-96c5-1103666b5c73",
+    "text":"ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದ್ದರಿಂದ Whitefield ರಸ್ತೆಯ ಮೇಲೆ ಮಳೆ ನೀರು ನಿಂತು ಸಂಚಾರ ದುಸ್ತರವಾಗಿದೆ.",
+    "department":"roads",
+    "category":"drainage_issue",
+    "urgency":"high",
+    "location":"Whitefield",
+    "duration":"ಎರಡು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"be1d3cbb-ef33-4815-a2fd-496bbdbb75c7",
+    "text":"ಸಂಜೆ ವೇಳೆ Jayanagarಗೆ ಬಸ್ ಕೊರತೆ ಹೆಚ್ಚಾಗಿದ್ದು ಹೆಚ್ಚುವರಿ ಟ್ರಿಪ್‌ಗಳನ್ನು ಆರಂಭಿಸಿ.",
+    "department":"public_transport",
+    "category":"bus_availability",
+    "urgency":"high",
+    "location":"Jayanagar",
+    "duration":"೩ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"4e91192c-f89a-4a45-aaca-bd9b9f0fe9f0",
+    "text":"Malleshwaram ಬಸ್ ತಂಗುದಾಣದ ಮೇಲ್ಛಾವಣಿ ಒಡೆದು ಮಳೆಯಲ್ಲಿ ಪ್ರಯಾಣಿಕರು ನೆನೆಯುತ್ತಿದ್ದಾರೆ.",
+    "department":"public_transport",
+    "category":"bus_stop_issue",
+    "urgency":"medium",
+    "location":"Malleshwaram",
+    "duration":"ಒಂದು ತಿಂಗಳು",
+    "language":"kn"
+  },
+  {
+    "id":"27ebe6f3-d20b-429a-ad28-c49c530d95a9",
+    "text":"Malleshwaram ಪ್ರದೇಶದಲ್ಲಿ ನೀರಿನ ಪ್ರೆಶರ್ ಅತ್ಯಂತ ಕಡಿಮೆ ಇದ್ದು ಕಳೆದ ೪ ದಿನದಿಂದ ಮನೆಗಳಿಗೆ ನೀರು ತಲುಪುತ್ತಿಲ್ಲ.",
+    "department":"water_supply",
+    "category":"low_pressure",
+    "urgency":"medium",
+    "location":"Malleshwaram",
+    "duration":"೪ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"e0ced26a-381c-47a9-990f-1f3a360f3c29",
+    "text":"ವಿದ್ಯುತ್ ಕಂಬ ಮುರಿದು ಬೀಳುವ ಹಂತದಲ್ಲಿದ್ದು Jayanagar ರಸ್ತೆಯಲ್ಲಿ ಜೀವಂತ ವೈರ್ ತೂಗಾಡುತ್ತಿದೆ.",
+    "department":"street_lights",
+    "category":"damaged_pole",
+    "urgency":"critical",
+    "location":"Jayanagar",
+    "duration":"೪ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"b241daa4-739d-4ebf-83ac-0520a4743083",
+    "text":"ಕಟ್ಟಡ ನಿರ್ಮಾಣದ ತ್ಯಾಜ್ಯ ಮತ್ತು ಜಲ್ಲಿ ಮರಳನ್ನು ರಸ್ತೆಯ ಮೇಲೆ ಅಕ್ರಮವಾಗಿ ಸುರಿದು ಸಂಚಾರಕ್ಕೆ ಅಡ್ಡಿಪಡಿಸಲಾಗಿದೆ.",
+    "department":"roads",
+    "category":"road_blockage",
+    "urgency":"high",
+    "location":"BTM Layout",
+    "duration":"2 days",
+    "language":"kn"
+  },
+  {
+    "id":"c264de41-031f-457b-9085-c8af998fae29",
+    "text":"ಬಸ್‌ನಲ್ಲಿ ಅತಿಯಾದ ನೂಕುನುಗ್ಗಲು ಇದ್ದು ಪ್ರಯಾಣಿಕರು ಉಸಿರುಗಟ್ಟುವ ಸ್ಥಿತಿಯಿದೆ.",
+    "department":"public_transport",
+    "category":"overcrowding",
+    "urgency":"high",
+    "location":"Jayanagar",
+    "duration":"2 weeks",
+    "language":"kn"
+  },
+  {
+    "id":"6fa02287-717e-41a3-98e6-a892e6a9efe2",
+    "text":"ಮನೆ ಮನೆ ಕಸ ಸಂಗ್ರಹಣೆ ನಿಯಮಿತವಾಗಿ ನಡೆಯುತ್ತಿಲ್ಲ, ವಾರಕ್ಕೆ ಒಂದು ದಿನ ಮಾತ್ರ ಕಸದ ಗಾಡಿ ಬರುತ್ತಿದೆ.",
+    "department":"sanitation",
+    "category":"waste_collection_problem",
+    "urgency":"medium",
+    "location":"Rajajinagar",
+    "duration":"2 weeks",
+    "language":"kn"
+  },
+  {
+    "id":"a638cb21-03bf-4521-81a9-c9467eadffb2",
+    "text":"ನಲ್ಲಿಯಲ್ಲಿ ಕೊಳಕು ಹಾಗೂ ಕಲುಷಿತ ನೀರು ಬರುತ್ತಿದೆ, Whitefieldದ ಜನರು ಕುಡಿಯಲು ನೀರಿಲ್ಲದೆ ತೊಂದರೆ ಪಡುತ್ತಿದ್ದಾರೆ.",
+    "department":"water_supply",
+    "category":"contamination",
+    "urgency":"critical",
+    "location":"Whitefield",
+    "duration":"ಎರಡು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"dcea7b00-80c9-42f5-b3e8-36052cdfa301",
+    "text":"Whitefield ಬಸ್ ನಿಲ್ದಾಣದ ಸಾರ್ವಜನಿಕ ಶೌಚಾಲಯ ನಿರ್ವಹಣೆ ಇಲ್ಲದೆ ಕೊಳಕಾಗಿದೆ.",
+    "department":"sanitation",
+    "category":"public_toilet_issue",
+    "urgency":"medium",
+    "location":"Whitefield",
+    "duration":"೪ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"ad6f6ee9-3604-4899-bc3b-d686d6f22069",
+    "text":"ಮಳೆ ಗಾಳಿಯಿಂದಾಗಿ ವಿದ್ಯುತ್ ಮಾರ್ಗ ತುಂಡಾಗಿದ್ದು ಇಡೀ ಬಡಾವಣೆ ಕತ್ತಲೆಯಲ್ಲಿದೆ.",
+    "department":"electricity",
+    "category":"power_outage",
+    "urgency":"high",
+    "location":"Hebbal",
+    "duration":"8 hours",
+    "language":"kn"
+  },
+  {
+    "id":"742d286b-d23d-4659-b5b7-59676939957b",
+    "text":"ನಮ್ಮ Indiranagar ಬಡಾವಣೆಯಲ್ಲಿ ಒಂದು ವಾರದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",
+    "department":"water_supply",
+    "category":"no_supply",
+    "urgency":"high",
+    "location":"Indiranagar",
+    "duration":"ಒಂದು ವಾರ",
+    "language":"kn"
+  },
+  {
+    "id":"efa93ba4-0d6e-487a-b6c3-cbf4c7b3b522",
+    "text":"ಮನೆಯ ಎಲೆಕ್ಟ್ರಿಕ್ ಮೀಟರ್ ನಿಂತುಹೋಗಿದ್ದು, Jayanagarದ ಬೆಸ್ಕಾಂ ಕಚೇರಿಗೆ ದೂರು ನೀಡಿದರೂ ಸ್ಪಂದಿಸಿಲ್ಲ.",
+    "department":"electricity",
+    "category":"meter_issue",
+    "urgency":"low",
+    "location":"Jayanagar",
+    "duration":"೫ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"81f7d2cc-d4ff-45ac-be72-7532f2d2ae5b",
+    "text":"ರಜಾ ದಿನಗಳಲ್ಲಿ ಬಸ್ಸುಗಳು ತೀರಾ ವಿರಳವಾಗಿರುತ್ತವೆ, ಕನಿಷ್ಠ ಪ್ರತಿ ಅರ್ಧ ಗಂಟೆಗೆ ಒಂದು ಬಸ್ ವ್ಯವಸ್ಥೆ ಮಾಡಿ.",
+    "department":"public_transport",
+    "category":"bus_availability",
+    "urgency":"low",
+    "location":"Basavanagudi",
+    "duration":"2 months",
+    "language":"kn"
+  },
+  {
+    "id":"15fa4a8c-c0f9-4996-b81c-1d0da8c9d1d1",
+    "text":"ನಮ್ಮ Basavanagudi ಬಡಾವಣೆಯಲ್ಲಿ ೩ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",
+    "department":"water_supply",
+    "category":"no_supply",
+    "urgency":"high",
+    "location":"Basavanagudi",
+    "duration":"೩ ದಿನ",
+    "language":"kn"
+  },
+  {
+    "id":"309bbca6-e131-49f8-b86e-6ddf8a5b80c6",
+    "text":"ಹೆಬ್ಬಾಳ ರಿಂಗ್ ರಸ್ತೆ ಬಳಿ ನೆಲದಡಿ ಅಳವಡಿಸಿರುವ ನೀರಿನ ಪೈಪ್‌ಲೈನ್ ಒಡೆದು ರಸ್ತೆಯ ಮೇಲೆ ನೀರು ನಿಲ್ಲುತ್ತಿದೆ, ವಾಹನ ಸವಾರರಿಗೆ ಸ್ಕಿಡ್ ಆಗುವ ಅಪಾಯವಿದೆ.",
+    "department":"water_supply",
+    "category":"pipeline_leakage",
+    "urgency":"critical",
+    "location":"Hebbal",
+    "duration":"1 day",
+    "language":"kn"
+  },
+  {
+    "id":"0815728c-efa5-4466-af78-52911ca9d01e",
+    "text":"ವಿದ್ಯುತ್ ಮೀಟರ್ ಡಿಸ್ಪ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ ಮತ್ತು ಅನಗತ್ಯವಾಗಿ ಬಿಲ್ ಜಾಸ್ತಿ ಬರುತ್ತಿದೆ.",
+    "department":"electricity",
+    "category":"meter_issue",
+    "urgency":"low",
+    "location":"Jayanagar",
+    "duration":"2 weeks",
+    "language":"kn"
+  },
+  {
+    "id":"283399f8-9f2b-4ced-926a-8db5add65edf",
+    "text":"ವಿದ್ಯುತ್ ಕಂಬ ಮುರಿದು ಬೀಳುವ ಹಂತದಲ್ಲಿದ್ದು Koramangala ರಸ್ತೆಯಲ್ಲಿ ಜೀವಂತ ವೈರ್ ತೂಗಾಡುತ್ತಿದೆ.",
+    "department":"street_lights",
+    "category":"damaged_pole",
+    "urgency":"critical",
+    "location":"Koramangala",
+    "duration":"ಎರಡು ವಾರ",
+    "language":"kn"
+  }
+]

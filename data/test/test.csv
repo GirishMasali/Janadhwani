@@ -1,0 +1,44 @@
+id,text,department,category,urgency,location,duration,language
+a5699083-6615-4db3-9735-e196bb4c4a86,ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದ್ದರಿಂದ Malleshwaram ರಸ್ತೆಯ ಮೇಲೆ ಮಳೆ ನೀರು ನಿಂತು ಸಂಚಾರ ದುಸ್ತರವಾಗಿದೆ.,roads,drainage_issue,high,Malleshwaram,೪ ದಿನ,kn
+fd12166e-8765-40dd-b128-ecd3387b6ae7,"ಬಸ್ ನಿಲ್ದಾಣದ ಮೇಲ್ಛಾವಣಿ ಮುರಿದು ಬಿದ್ದಿದ್ದು ಮಳೆ ಮತ್ತು ಬಿಸಿಲಿನಲ್ಲಿ ನಿಲ್ಲಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ, ಆಸನಗಳು ಕೂಡ ಹಾಳಾಗಿವೆ.",public_transport,bus_stop_issue,medium,Vijayanagar,1 month,kn
+f9602680-79b7-4742-a600-67902391d0c0,Hebbal ಮಾರ್ಗದ ಬಸ್ಸುಗಳು ನಿಗದಿತ ಸಮಯಕ್ಕೆ ಬಾರದೆ ಪ್ರತಿದಿನ ೩ ದಿನ ತಡವಾಗುತ್ತಿವೆ.,public_transport,bus_delay,medium,Hebbal,೩ ದಿನ,kn
+50acc534-e42e-4824-a8ce-bef5d68cd714,"Rajajinagar ಬಡಾವಣೆಯ ಬೀದಿ ದೀಪಗಳ ಬೆಳಕು ತೀರಾ ಮಂದವಾಗಿದೆ, ಪ್ರಕಾಶಮಾನವಾದ ಲೈಟ್ ಹಾಕಿ.",street_lights,poor_illumination,low,Rajajinagar,ಒಂದು ತಿಂಗಳು,kn
+55a43a4d-b24b-43cd-a049-b8eb04e5fad6,"ನಮ್ಮ Malleshwaram ಬಡಾವಣೆಯಲ್ಲಿ ೨ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",water_supply,no_supply,high,Malleshwaram,೨ ದಿನ,kn
+29262b5a-f469-4438-955f-b23fe4de6fb9,ಒಳಚರಂಡಿ ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು Malleshwaram ರಸ್ತೆಯಲ್ಲಿ ಉಕ್ಕಿ ಹರಿಯುತ್ತಿದೆ.,sanitation,sewage_problem,critical,Malleshwaram,ಒಂದು ವಾರ,kn
+79db17f2-8491-4376-96e4-25bf1852b4a5,Rajajinagar ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಹೊಂಡ ಬಿದ್ದಿದ್ದು ಕಳೆದ ೩ ದಿನದಿಂದ ವಾಹನಗಳು ಅಪಘಾತಕ್ಕೀಡಾಗುತ್ತಿವೆ.,roads,pothole,critical,Rajajinagar,೩ ದಿನ,kn
+3dcd337c-9792-405e-ac24-a52c19fe2232,"Malleshwaram ಬಡಾವಣೆಯ ಬೀದಿ ದೀಪಗಳ ಬೆಳಕು ತೀರಾ ಮಂದವಾಗಿದೆ, ಪ್ರಕಾಶಮಾನವಾದ ಲೈಟ್ ಹಾಕಿ.",street_lights,poor_illumination,low,Malleshwaram,೧೦ ದಿನ,kn
+7670f73b-fd2e-46bd-838d-693b76e58537,"Jayanagar ರಸ್ತೆಯ ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್‌ನಲ್ಲಿ ಕಿಡಿ ಹಾರುತ್ತಿದ್ದು ದೊಡ್ಡ ಶಬ್ದ ಬರುತ್ತಿದೆ, ತಕ್ಷಣ ವಿದ್ಯುತ್ ನಿಲ್ಲಿಸಿ.",electricity,transformer_issue,critical,Jayanagar,ಒಂದು ವಾರ,kn
+e3896521-55b5-4ee0-842b-c57473b25e2b,ಸಾರ್ವಜನಿಕ ಪಾರ್ಕ್ ನಿರ್ವಹಣೆ ಇಲ್ಲದೆ Hebbalದಲ್ಲಿ ಅನೈತಿಕ ಚಟುವಟಿಕೆಗಳು ನಡೆಯುತ್ತಿವೆ.,other,general_complaint,medium,Hebbal,೫ ದಿನ,kn
+e0aed4ad-6363-4071-8e6f-05c050a0c518,"ನಮ್ಮ Hebbal ಬಡಾವಣೆಯಲ್ಲಿ ೪ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",water_supply,no_supply,high,Hebbal,೪ ದಿನ,kn
+90cc702d-b538-434e-9046-2e4510fc0745,Indiranagar ಬಸ್ ನಿಲ್ದಾಣದ ಸಾರ್ವಜನಿಕ ಶೌಚಾಲಯ ನಿರ್ವಹಣೆ ಇಲ್ಲದೆ ಕೊಳಕಾಗಿದೆ.,sanitation,public_toilet_issue,medium,Indiranagar,೧೦ ದಿನ,kn
+a0ceff75-91ac-418e-8ef7-1f115ef39e04,ಒಳಚರಂಡಿ ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು Rajajinagar ರಸ್ತೆಯಲ್ಲಿ ಉಕ್ಕಿ ಹರಿಯುತ್ತಿದೆ.,sanitation,sewage_problem,critical,Rajajinagar,೩ ದಿನ,kn
+98676679-f774-459a-aa22-06221aa790e4,"ನಿನ್ನೆ ರಾತ್ರಿಯ ಬಿರುಗಾಳಿಗೆ ಬೃಹತ್ ಮರ ಬುಡಸಮೇತ ರಸ್ತೆಗೆ ಬಿದ್ದು ಸಂಚಾರ ಸಂಪೂರ್ಣ ಬಂದ್ ಆಗಿದೆ. ಆಂಬುಲೆನ್ಸ್ ಕೂಡ ಹೋಗಲು ಜಾಗವಿಲ್ಲ, ತಕ್ಷಣ ತೆರವುಗೊಳಿಸಿ.",roads,road_blockage,critical,Basavanagudi,12 hours,kn
+a3569ea5-1a1e-44d6-9232-ca269c67541f,"ಪೌರಕಾರ್ಮಿಕರು ಹಸಿ ಕಸ ಒಣ ಕಸ ಸರಿಯಾಗಿ ಸಂಗ್ರಹಿಸುತ್ತಿಲ್ಲ, ದಯವಿಟ್ಟು ಕ್ರಮ ಜರುಗಿಸಿ.",sanitation,waste_collection_problem,low,Basavanagudi,5 days,kn
+7582e9d2-5b35-4b4b-a5e7-8316a4497d56,"Jayanagar 5ನೇ ಕ್ರಾಸ್‌ನ ಬೀದಿ ದೀಪ ಕಳೆದ ೪ ದಿನದಿಂದ ಉರಿಯುತ್ತಿಲ್ಲ, ಕತ್ತಲೆಯಾಗಿದೆ.",street_lights,light_not_working,medium,Jayanagar,೪ ದಿನ,kn
+6d9e6001-ec20-4040-98c9-6060eed39125,Jayanagar ಬಸ್ಸುಗಳಲ್ಲಿ ಅತಿಯಾದ ಜನದಟ್ಟಣೆ ಇರುವುದರಿಂದ ಪ್ರಯಾಣಿಕರು ಬಾಗಿಲಲ್ಲಿ ನೇತಾಡುತ್ತಿದ್ದಾರೆ.,public_transport,overcrowding,critical,Jayanagar,ಎರಡು ವಾರ,kn
+38f10cb1-9fb4-4fbe-9636-10c137a9db43,ವಿದ್ಯುತ್ ಕಂಬ ಮುರಿದು ಬೀಳುವ ಹಂತದಲ್ಲಿದ್ದು Hebbal ರಸ್ತೆಯಲ್ಲಿ ಜೀವಂತ ವೈರ್ ತೂಗಾಡುತ್ತಿದೆ.,street_lights,damaged_pole,critical,Hebbal,೫ ದಿನ,kn
+6e9115eb-18e1-447c-96b2-ac04ae8ea996,ಮುಖ್ಯ ರಸ್ತೆಯ ತಿರುವಿನಲ್ಲಿರುವ ಸ್ಟ್ರೀಟ್ ಲೈಟ್ ಆಫ್ ಆಗಿದ್ದು ರಾತ್ರಿ ಅಪಘಾತ ಸಂಭವಿಸುತ್ತಿದೆ.,street_lights,light_not_working,high,Indiranagar,3 days,kn
+d4628914-eb2d-46b1-bac5-167229617932,ಒಳಚರಂಡಿ ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಒಡೆದು ಕೊಳಚೆ ನೀರು Hebbal ರಸ್ತೆಯಲ್ಲಿ ಉಕ್ಕಿ ಹರಿಯುತ್ತಿದೆ.,sanitation,sewage_problem,critical,Hebbal,೫ ದಿನ,kn
+f0890dfa-05e5-4dc1-b17c-efd2454afde8,ನಮ್ಮ ಜಯನಗರ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಕಳೆದ ಮೂರು ದಿನಗಳಿಂದ ಕುಡಿಯುವ ನೀರು ಸರಬರಾಜು ಸಂಪೂರ್ಣವಾಗಿ ನಿಂತುಹೋಗಿದೆ. ಮನೆಯಲ್ಲಿ ದಿನಬಳಕೆಗೆ ನೀರಿಲ್ಲದೆ ಪರದಾಡುತ್ತಿದ್ದೇವೆ.,water_supply,no_supply,high,Jayanagar,3 days,kn
+c0acc8f2-18a0-43ae-a5dd-0633a5eb4321,"Indiranagarದಲ್ಲಿ ಕಳೆದ ಒಂದು ವಾರದಿಂದ ನಿರಂತರ ವಿದ್ಯುತ್ ಕಡಿತವಾಗಿದ್ದು, ಬೆಸ್ಕಾಂ ಅಧಿಕಾರಿಗಳು ಗಮನಹರಿಸುತ್ತಿಲ್ಲ.",electricity,power_outage,high,Indiranagar,ಒಂದು ವಾರ,kn
+8ab5e8d6-04ec-49aa-9ab0-0bb9fb9c2743,ಚರಂಡಿಯ ಮೇಲಿನ ಕಾಂಕ್ರೀಟ್ ಸ್ಲ್ಯಾಬ್ ಮುರಿದು ಬಿದ್ದಿದ್ದು ಪಾದಚಾರಿಗಳು ಚರಂಡಿಗೆ ಬೀಳುವ ಅಪಾಯವಿದೆ.,roads,drainage_issue,high,Jayanagar,1 week,kn
+097c18ed-759c-4af8-aa0a-57206477663b,"ಮಳೆಗಾಲದ ಮರ ಬಿದ್ದು Hebbal ರಸ್ತೆ ಸಂಚಾರ ಸಂಪೂರ್ಣ ಬಂದ್ ಆಗಿದೆ, ಕೂಡಲೇ ಮರ ತೆರವುಗೊಳಿಸಿ.",roads,road_blockage,critical,Hebbal,೫ ದಿನ,kn
+bbca15a5-0d56-4de4-9517-e8ccaa591a07,ರಸ್ತೆ ಬದಿಯಲ್ಲಿ ಪಟಾಕಿ ಸಿಡಿಸಿ ವೃದ್ಧರಿಗೆ ಮತ್ತು ರೋಗಿಗಳಿಗೆ ತೊಂದರೆ ನೀಡಲಾಗುತ್ತಿದೆ.,other,general_complaint,medium,Basavanagudi,2 days,kn
+1beeb366-64f4-41c4-96c5-1103666b5c73,ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದ್ದರಿಂದ Whitefield ರಸ್ತೆಯ ಮೇಲೆ ಮಳೆ ನೀರು ನಿಂತು ಸಂಚಾರ ದುಸ್ತರವಾಗಿದೆ.,roads,drainage_issue,high,Whitefield,ಎರಡು ವಾರ,kn
+be1d3cbb-ef33-4815-a2fd-496bbdbb75c7,ಸಂಜೆ ವೇಳೆ Jayanagarಗೆ ಬಸ್ ಕೊರತೆ ಹೆಚ್ಚಾಗಿದ್ದು ಹೆಚ್ಚುವರಿ ಟ್ರಿಪ್‌ಗಳನ್ನು ಆರಂಭಿಸಿ.,public_transport,bus_availability,high,Jayanagar,೩ ದಿನ,kn
+4e91192c-f89a-4a45-aaca-bd9b9f0fe9f0,Malleshwaram ಬಸ್ ತಂಗುದಾಣದ ಮೇಲ್ಛಾವಣಿ ಒಡೆದು ಮಳೆಯಲ್ಲಿ ಪ್ರಯಾಣಿಕರು ನೆನೆಯುತ್ತಿದ್ದಾರೆ.,public_transport,bus_stop_issue,medium,Malleshwaram,ಒಂದು ತಿಂಗಳು,kn
+27ebe6f3-d20b-429a-ad28-c49c530d95a9,Malleshwaram ಪ್ರದೇಶದಲ್ಲಿ ನೀರಿನ ಪ್ರೆಶರ್ ಅತ್ಯಂತ ಕಡಿಮೆ ಇದ್ದು ಕಳೆದ ೪ ದಿನದಿಂದ ಮನೆಗಳಿಗೆ ನೀರು ತಲುಪುತ್ತಿಲ್ಲ.,water_supply,low_pressure,medium,Malleshwaram,೪ ದಿನ,kn
+e0ced26a-381c-47a9-990f-1f3a360f3c29,ವಿದ್ಯುತ್ ಕಂಬ ಮುರಿದು ಬೀಳುವ ಹಂತದಲ್ಲಿದ್ದು Jayanagar ರಸ್ತೆಯಲ್ಲಿ ಜೀವಂತ ವೈರ್ ತೂಗಾಡುತ್ತಿದೆ.,street_lights,damaged_pole,critical,Jayanagar,೪ ದಿನ,kn
+b241daa4-739d-4ebf-83ac-0520a4743083,ಕಟ್ಟಡ ನಿರ್ಮಾಣದ ತ್ಯಾಜ್ಯ ಮತ್ತು ಜಲ್ಲಿ ಮರಳನ್ನು ರಸ್ತೆಯ ಮೇಲೆ ಅಕ್ರಮವಾಗಿ ಸುರಿದು ಸಂಚಾರಕ್ಕೆ ಅಡ್ಡಿಪಡಿಸಲಾಗಿದೆ.,roads,road_blockage,high,BTM Layout,2 days,kn
+c264de41-031f-457b-9085-c8af998fae29,ಬಸ್‌ನಲ್ಲಿ ಅತಿಯಾದ ನೂಕುನುಗ್ಗಲು ಇದ್ದು ಪ್ರಯಾಣಿಕರು ಉಸಿರುಗಟ್ಟುವ ಸ್ಥಿತಿಯಿದೆ.,public_transport,overcrowding,high,Jayanagar,2 weeks,kn
+6fa02287-717e-41a3-98e6-a892e6a9efe2,"ಮನೆ ಮನೆ ಕಸ ಸಂಗ್ರಹಣೆ ನಿಯಮಿತವಾಗಿ ನಡೆಯುತ್ತಿಲ್ಲ, ವಾರಕ್ಕೆ ಒಂದು ದಿನ ಮಾತ್ರ ಕಸದ ಗಾಡಿ ಬರುತ್ತಿದೆ.",sanitation,waste_collection_problem,medium,Rajajinagar,2 weeks,kn
+a638cb21-03bf-4521-81a9-c9467eadffb2,"ನಲ್ಲಿಯಲ್ಲಿ ಕೊಳಕು ಹಾಗೂ ಕಲುಷಿತ ನೀರು ಬರುತ್ತಿದೆ, Whitefieldದ ಜನರು ಕುಡಿಯಲು ನೀರಿಲ್ಲದೆ ತೊಂದರೆ ಪಡುತ್ತಿದ್ದಾರೆ.",water_supply,contamination,critical,Whitefield,ಎರಡು ವಾರ,kn
+dcea7b00-80c9-42f5-b3e8-36052cdfa301,Whitefield ಬಸ್ ನಿಲ್ದಾಣದ ಸಾರ್ವಜನಿಕ ಶೌಚಾಲಯ ನಿರ್ವಹಣೆ ಇಲ್ಲದೆ ಕೊಳಕಾಗಿದೆ.,sanitation,public_toilet_issue,medium,Whitefield,೪ ದಿನ,kn
+ad6f6ee9-3604-4899-bc3b-d686d6f22069,ಮಳೆ ಗಾಳಿಯಿಂದಾಗಿ ವಿದ್ಯುತ್ ಮಾರ್ಗ ತುಂಡಾಗಿದ್ದು ಇಡೀ ಬಡಾವಣೆ ಕತ್ತಲೆಯಲ್ಲಿದೆ.,electricity,power_outage,high,Hebbal,8 hours,kn
+742d286b-d23d-4659-b5b7-59676939957b,"ನಮ್ಮ Indiranagar ಬಡಾವಣೆಯಲ್ಲಿ ಒಂದು ವಾರದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",water_supply,no_supply,high,Indiranagar,ಒಂದು ವಾರ,kn
+efa93ba4-0d6e-487a-b6c3-cbf4c7b3b522,"ಮನೆಯ ಎಲೆಕ್ಟ್ರಿಕ್ ಮೀಟರ್ ನಿಂತುಹೋಗಿದ್ದು, Jayanagarದ ಬೆಸ್ಕಾಂ ಕಚೇರಿಗೆ ದೂರು ನೀಡಿದರೂ ಸ್ಪಂದಿಸಿಲ್ಲ.",electricity,meter_issue,low,Jayanagar,೫ ದಿನ,kn
+81f7d2cc-d4ff-45ac-be72-7532f2d2ae5b,"ರಜಾ ದಿನಗಳಲ್ಲಿ ಬಸ್ಸುಗಳು ತೀರಾ ವಿರಳವಾಗಿರುತ್ತವೆ, ಕನಿಷ್ಠ ಪ್ರತಿ ಅರ್ಧ ಗಂಟೆಗೆ ಒಂದು ಬಸ್ ವ್ಯವಸ್ಥೆ ಮಾಡಿ.",public_transport,bus_availability,low,Basavanagudi,2 months,kn
+15fa4a8c-c0f9-4996-b81c-1d0da8c9d1d1,"ನಮ್ಮ Basavanagudi ಬಡಾವಣೆಯಲ್ಲಿ ೩ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ, ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.",water_supply,no_supply,high,Basavanagudi,೩ ದಿನ,kn
+309bbca6-e131-49f8-b86e-6ddf8a5b80c6,"ಹೆಬ್ಬಾಳ ರಿಂಗ್ ರಸ್ತೆ ಬಳಿ ನೆಲದಡಿ ಅಳವಡಿಸಿರುವ ನೀರಿನ ಪೈಪ್‌ಲೈನ್ ಒಡೆದು ರಸ್ತೆಯ ಮೇಲೆ ನೀರು ನಿಲ್ಲುತ್ತಿದೆ, ವಾಹನ ಸವಾರರಿಗೆ ಸ್ಕಿಡ್ ಆಗುವ ಅಪಾಯವಿದೆ.",water_supply,pipeline_leakage,critical,Hebbal,1 day,kn
+0815728c-efa5-4466-af78-52911ca9d01e,ವಿದ್ಯುತ್ ಮೀಟರ್ ಡಿಸ್ಪ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ ಮತ್ತು ಅನಗತ್ಯವಾಗಿ ಬಿಲ್ ಜಾಸ್ತಿ ಬರುತ್ತಿದೆ.,electricity,meter_issue,low,Jayanagar,2 weeks,kn
+283399f8-9f2b-4ced-926a-8db5add65edf,ವಿದ್ಯುತ್ ಕಂಬ ಮುರಿದು ಬೀಳುವ ಹಂತದಲ್ಲಿದ್ದು Koramangala ರಸ್ತೆಯಲ್ಲಿ ಜೀವಂತ ವೈರ್ ತೂಗಾಡುತ್ತಿದೆ.,street_lights,damaged_pole,critical,Koramangala,ಎರಡು ವಾರ,kn

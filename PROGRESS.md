@@ -14,8 +14,8 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 1** | Repository inspection and architecture | **DONE** | 2026-11-22 | `feat: initialize project architecture` |
 | **Phase 2** | Database (PostgreSQL, SQLAlchemy 2.0, Alembic) | **DONE** | 2026-11-22 | `93a2f2a` |
 | **Phase 3** | Backend API (FastAPI, schemas, stubs) | **DONE** | 2026-11-22 | `d563e39` |
-| **Phase 4** | Kannada preprocessing pipeline | **DONE** | 2026-11-22 | `feat: add Kannada preprocessing` |
-| **Phase 5** | Academic Dataset & pair validation | PENDING | - | - |
+| **Phase 4** | Kannada preprocessing pipeline | **DONE** | 2026-11-22 | `a90acab` |
+| **Phase 5** | Academic Dataset & pair validation | **DONE** | 2026-11-22 | `feat: add Kannada academic dataset` |
 | **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | PENDING | - | - |
 | **Phase 7** | Advanced ML (IndicBERT fine-tuning / comparison) | PENDING | - | - |
 | **Phase 8** | Duplicate detection (Sentence Transformers) | PENDING | - | - |
@@ -169,6 +169,38 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
   - Total Suite: `22 passed in 2.04s`
 - **Known Limitations**:
   - Preprocessing pipeline is established and tested; downstream model feature extractors (TF-IDF, IndicBERT embeddings) will consume it in Phases 6–8.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 5: Academic Dataset & Pair Validation
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `ml/data/curate_dataset.py`: Curated 283 authentic Kannada public grievance records across all 7 departments, 24 categories, and 4 urgency tiers with varied phrasing and duration. Also generated 16 labeled evaluation pairs (positive semantic paraphrases and hard negative pairs) for duplicate detection evaluation.
+  - `ml/data/validate_dataset.py`: Comprehensive dataset validator enforcing schema, taxonomy, non-null constraints, and verifying **zero cross-split data leakage** (exact match and Jaccard token overlap < 0.90). Automatically writes script-computed distributions to `docs/dataset.md`.
+  - `data/raw/`: `kannada_grievances_raw.json` & `.csv` (283 records).
+  - `data/processed/`: `kannada_grievances_clean.json` & `.csv` (283 records).
+  - `data/train/`: `train.json` & `.csv` (198 records, 70.0% stratified).
+  - `data/validation/`: `validation.json` & `.csv` (42 records, 14.8% stratified).
+  - `data/test/`: `test.json` & `.csv` (43 records, 15.2% stratified).
+  - `data/`: `duplicate_pairs_eval.json` & `.csv` (16 labeled evaluation pairs).
+  - `docs/dataset.md`: Full documentation with script-computed class tables, split distributions, schema, and limitations. Explicitly disclaimed as `Demo/Sample Data` / Manually Authored Academic Dataset.
+  - `backend/tests/test_dataset.py`: 5 automated tests verifying file existence, schema integrity, split sum equality, zero cross-split leakage, and duplicate eval pair structure.
+- **Commands Run**:
+  - `python ml/data/curate_dataset.py`
+  - `python ml/data/validate_dataset.py`
+  - `pytest backend/tests/test_dataset.py -v`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - `backend/tests/test_dataset.py::test_dataset_files_exist_in_all_formats PASSED [ 48%]`
+  - `backend/tests/test_dataset.py::test_dataset_schema_and_integrity PASSED [ 51%]`
+  - `backend/tests/test_dataset.py::test_split_counts_and_zero_leakage PASSED [ 55%]`
+  - `backend/tests/test_dataset.py::test_duplicate_pairs_evaluation_dataset PASSED [ 59%]`
+  - `backend/tests/test_dataset.py::test_dataset_documentation_consistency PASSED [ 62%]`
+  - Total Suite: `27 passed in 3.04s`
+- **Known Limitations**:
+  - Dataset size is 283 manually authored academic records suitable for final-year project proof-of-concept; production municipal scale would encompass hundreds of thousands of records.
 - **Blockers**:
   - None.
 
