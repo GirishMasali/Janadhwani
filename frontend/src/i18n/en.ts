@@ -86,4 +86,62 @@ export const en = {
   // Validation
   err_required_text: 'Please describe your grievance in at least 10 characters.',
   err_api_failure: 'Error submitting grievance. Please try again in a few moments.',
+
+  // Admin Dashboard
+  admin_portal_title: 'Municipal Intelligence Dashboard',
+  admin_portal_tagline: 'AI-Powered Public Grievance Analytics & Triage System',
+  admin_tab_overview: 'Overview & Analytics',
+  admin_tab_complaints: 'Grievance List & Actions',
+  admin_tab_clusters: 'Recurring Issue Clusters',
+
+  // KPI Cards
+  kpi_total: 'Total Grievances',
+  kpi_pending: 'Under Review',
+  kpi_resolved: 'Resolved',
+  kpi_critical: 'Critical Emergencies',
+  kpi_duplicates: 'Duplicate Clusters',
+
+  // Charts
+  chart_department_title: 'Department Workload Distribution',
+  chart_urgency_title: 'Urgency Level Distribution',
+  chart_resolution_rate: 'Resolution Rate',
+
+  // Table & Filters
+  filter_all_departments: '-- All Departments --',
+  filter_all_urgencies: '-- All Urgencies --',
+  filter_all_statuses: '-- All Statuses --',
+  filter_all_wards: '-- All Wards --',
+  placeholder_search_complaints: 'Search by ID, area, or keywords...',
+  th_tracking_id: 'Tracking ID',
+  th_complaint_text: 'Grievance Summary',
+  th_department: 'Department',
+  th_urgency: 'Urgency',
+  th_status: 'Current Status',
+  th_ward: 'Ward',
+  th_date: 'Submitted Date',
+  th_actions: 'Actions',
+  btn_inspect: 'Inspect',
+  btn_update_status: 'Update Status',
+
+  // Modal Detail
+  modal_detail_title: 'Grievance Deep-Dive & Action Console',
+  label_original_text: 'Original Citizen Grievance (Kannada)',
+  label_ai_predictions: 'Automated AI Classifications',
+  label_confidence: 'Model Confidence',
+  label_duplicate_status: 'Duplicate Relationship',
+  label_status_update: 'Transition Status',
+  label_resolution_notes: 'Officer Action Notes / Resolution Log',
+  placeholder_notes: 'Document municipal actions taken, team dispatched, or resolution notes...',
+  btn_save_changes: 'Save & Update Status',
+  btn_close: 'Close',
+  status_updated_success: 'Grievance status updated successfully.',
+
+  // Recurring clusters
+  cluster_heading: 'Recurring Civic Problem Clusters',
+  cluster_desc: 'Semantically grouped complaints representing identical root-cause civic failures across neighborhoods.',
+  th_cluster_id: 'Cluster ID',
+  th_cluster_name: 'Issue Description',
+  th_cluster_count: 'Grouped Reports',
+  th_cluster_ward: 'Ward / Area',
+  btn_batch_resolve: 'Batch Action',
 };

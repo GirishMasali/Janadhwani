@@ -61,6 +61,15 @@ export const Header: React.FC = () => {
                 🔍 {t('nav_track')}
               </Link>
             </li>
+            <li>
+              <Link
+                to="/admin"
+                className={`nav-link ${location.pathname.startsWith('/admin') ? 'active' : ''}`}
+                data-testid="nav-admin-link"
+              >
+                🏛️ {t('nav_admin')}
+              </Link>
+            </li>
           </ul>
           <div className="portal-badge">
             <span className="portal-status-dot"></span>

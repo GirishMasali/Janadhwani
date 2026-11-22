@@ -86,4 +86,62 @@ export const kn = {
   // Validation
   err_required_text: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ದೂರನ್ನು ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳಲ್ಲಿ ವಿವರವಾಗಿ ನಮೂದಿಸಿ.',
   err_api_failure: 'ದೂರು ದಾಖಲಿಸುವಾಗ ದೋಷ ಸಂಭವಿಸಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
+
+  // Admin Dashboard
+  admin_portal_title: 'ಅಧಿಕಾರಿಗಳ ಗುಪ್ತಚರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+  admin_portal_tagline: 'ಕನ್ನಡ ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆಗಳ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ',
+  admin_tab_overview: 'ಮೇಲ್ನೋಟ & ಅಂಕಿಅಂಶ',
+  admin_tab_complaints: 'ದೂರುಗಳ ಪಟ್ಟಿ & ಕ್ರಮ',
+  admin_tab_clusters: 'ಪುನರಾವರ್ತಿತ ಕ್ಲಸ್ಟರ್‌ಗಳು',
+
+  // KPI Cards
+  kpi_total: 'ಒಟ್ಟು ದೂರುಗಳು',
+  kpi_pending: 'ಪರಿಶೀಲನೆಯಲ್ಲಿರುವವು',
+  kpi_resolved: 'ಪರಿಹರಿಸಲಾದವು',
+  kpi_critical: 'ತುರ್ತು (Critical)',
+  kpi_duplicates: 'ಡ್ಯೂಪ್ಲಿಕೇಟ್ ಕ್ಲಸ್ಟರ್‌ಗಳು',
+
+  // Charts
+  chart_department_title: 'ಇಲಾಖಾವಾರು ದೂರುಗಳ ಹಂಚಿಕೆ',
+  chart_urgency_title: 'ತುರ್ತು ಮಟ್ಟದ ವಿಂಗಡಣೆ',
+  chart_resolution_rate: 'ಪರಿಹಾರ ಪ್ರಮಾಣ',
+
+  // Table & Filters
+  filter_all_departments: '-- ಎಲ್ಲಾ ಇಲಾಖೆಗಳು --',
+  filter_all_urgencies: '-- ಎಲ್ಲಾ ತುರ್ತು ಮಟ್ಟಗಳು --',
+  filter_all_statuses: '-- ಎಲ್ಲಾ ಸ್ಥಿತಿಗಳು --',
+  filter_all_wards: '-- ಎಲ್ಲಾ ವಾರ್ಡ್‌ಗಳು --',
+  placeholder_search_complaints: 'ದೂರು ID, ಬಡಾವಣೆ ಅಥವಾ ಪಠ್ಯ ಹುಡುಕಿ...',
+  th_tracking_id: 'ದೂರು ID',
+  th_complaint_text: 'ದೂರಿನ ಸಾರಾಂಶ',
+  th_department: 'ಇಲಾಖೆ',
+  th_urgency: 'ತುರ್ತು',
+  th_status: 'ಪ್ರಸ್ತುತ ಸ್ಥಿತಿ',
+  th_ward: 'ವಾರ್ಡ್',
+  th_date: 'ದಾಖಲಾದ ದಿನಾಂಕ',
+  th_actions: 'ಕ್ರಮ',
+  btn_inspect: 'ಪರಿಶೀಲಿಸಿ',
+  btn_update_status: 'ಸ್ಥಿತಿ ಬದಲಿಸಿ',
+
+  // Modal Detail
+  modal_detail_title: 'ದೂರಿನ ಸಮಗ್ರ ತಪಾಸಣೆ',
+  label_original_text: 'ನಾಗರಿಕರ ಮೂಲ ಕನ್ನಡ ದೂರು',
+  label_ai_predictions: 'AI ಸ್ವಯಂಚಾಲಿತ ವರ್ಗೀಕರಣ',
+  label_confidence: 'AI ನಿಖರತೆ (ವಿಶ್ವಾಸಾರ್ಹತೆ)',
+  label_duplicate_status: 'ಡ್ಯೂಪ್ಲಿಕೇಟ್ ಸಂಬಂಧ',
+  label_status_update: 'ಹೊಸ ಸ್ಥಿತಿಯನ್ನು ನವೀಕರಿಸಿ',
+  label_resolution_notes: 'ಅಧಿಕಾರಿಯ ಟಿಪ್ಪಣಿಗಳು / ಪರಿಹಾರ ವಿವರ',
+  placeholder_notes: 'ಕೈಗೊಂಡ ಕ್ರಮಗಳು ಅಥವಾ ಪರಿಹಾರದ ವಿವರಗಳನ್ನು ಬರೆಯಿರಿ...',
+  btn_save_changes: 'ಉಳಿಸಿ & ನವೀಕರಿಸಿ',
+  btn_close: 'ಮುಚ್ಚಿ',
+  status_updated_success: 'ದೂರಿನ ಸ್ಥಿತಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ.',
+
+  // Recurring clusters
+  cluster_heading: 'ಪುನರಾವರ್ತಿತ ನಾಗರಿಕ ಸಮಸ್ಯೆಗಳ ಕ್ಲಸ್ಟರ್‌ಗಳು',
+  cluster_desc: 'ಒಂದೇ ಪ್ರದೇಶದಲ್ಲಿ ಬಹು ನಾಗರಿಕರು ದಾಖಲಿಸಿರುವ ಸಮಾನ ದೂರುಗಳನ್ನು AI ಪತ್ತೆಹಚ್ಚಿ ಸಮೂಹವಾಗಿಸಿದೆ.',
+  th_cluster_id: 'ಕ್ಲಸ್ಟರ್ ID',
+  th_cluster_name: 'ಸಮಸ್ಯೆಯ ವಿವರಣೆ',
+  th_cluster_count: 'ಒಟ್ಟು ದೂರುಗಳು',
+  th_cluster_ward: 'ವಾರ್ಡ್ / ಸ್ಥಳ',
+  btn_batch_resolve: 'ಗುಂಪಾಗಿ ಪರಿಹರಿಸಿ',
 };

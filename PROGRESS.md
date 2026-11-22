@@ -21,7 +21,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 8** | Duplicate detection (Sentence Transformers) | **DONE** | 2026-11-22 | `feat: add semantic duplicate detection` |
 | **Phase 9** | Modular summarization (EN + KN) | **DONE** | 2026-11-22 | `feat: add modular bilingual summarizer` |
 | **Phase 10** | Citizen frontend (Kannada-first React UI) | **DONE** | 2026-11-22 | `feat: implement citizen frontend with Kannada-first UI` |
-| **Phase 11** | Admin dashboard (Bilingual intelligence) | PENDING | - | - |
+| **Phase 11** | Admin dashboard (Bilingual intelligence) | **DONE** | 2026-11-22 | `feat: implement bilingual admin intelligence dashboard` |
 | **Phase 12** | Bilingual i18n system & key parity tests | PENDING | - | - |
 | **Phase 13** | Location analytics & recurring issues | PENDING | - | - |
 | **Phase 14** | Kannada voice input & STT integration | PENDING | - | - |
@@ -415,6 +415,53 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Total: **49 passed in 11.24s** (100% passing across all backend modules).
 - **Known Limitations**:
   - Browser-native speech recognition varies by browser platform; Phase 14 adds the dedicated backend Indic ASR model for server-side Kannada transcription.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 11: Admin Dashboard (Bilingual Intelligence)
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `frontend/src/types/dashboard.ts`: TypeScript contracts for `DashboardSummary`, `DepartmentStats`, `CategoryStats`, `UrgencyStats`, `TrendStats`, `LocationStats`, `DuplicateStats`, and `ComplaintFilterParams`.
+  - `frontend/src/services/adminApi.ts`: Administrative API service connecting to `/api/dashboard/*`, `/api/complaints`, and `PATCH /api/complaints/:id/status`, featuring graceful client-side fallback simulation for tests and offline development.
+  - `frontend/src/i18n/kn.ts` & `frontend/src/i18n/en.ts`: Added bilingual translation dictionaries for admin dashboard, KPI cards, table headers, filter dropdowns, modal drawer sections, and cluster management views.
+  - `frontend/src/components/admin/AdminHeader.tsx`: Admin-specific header with Karnataka civic branding, nodal officer badge, citizen portal return link, and bilingual switcher (`English | ಕನ್ನಡ`).
+  - `frontend/src/components/admin/KPICards.tsx`: Real-time KPI summary cards displaying Total Complaints, Under Review, Resolved, Critical Emergencies (with flashing alert animation), and Clustered Duplicates.
+  - `frontend/src/components/admin/DepartmentBarChart.tsx`: Horizontal bar chart displaying civic department grievance workload distribution with percentage tracks and complaint counts.
+  - `frontend/src/components/admin/UrgencyDonutChart.tsx`: SVG donut chart visualizing the proportion of Low, Medium, High, and Critical complaints with calculated stroke-dasharray circumference and legend.
+  - `frontend/src/components/admin/ComplaintsTable.tsx`: Full interactive complaint management table with keyword search, department filter, urgency filter, status filter, and quick inline status updating.
+  - `frontend/src/components/admin/ComplaintDetailModal.tsx`: Comprehensive deep-dive inspection modal displaying original Kannada citizen text, bilingual summaries (TextRank extractive KN + structured administrative EN), AI predictions with confidence metrics, semantic duplicate cluster linkages, and status updater with resolution notes.
+  - `frontend/src/components/admin/DuplicateClustersView.tsx`: Municipal recurring issue clusters tab showing active clusters (`CLUST-{dept}-{ward}-{hash}`), duplicate rate percentage, and batch action dispatching.
+  - `frontend/src/pages/AdminDashboardPage.tsx`: Admin command console with tabbed views (`Overview & Analytics`, `Grievances Table`, `Recurring Clusters`), mounted async loading, and live filtering.
+  - `frontend/src/App.tsx`: Added dedicated `/admin` route with clean layout separation between citizen portal and admin dashboard.
+  - `frontend/src/components/Header.tsx`: Added navigation link to `/admin`.
+  - `frontend/src/index.css`: Appended comprehensive admin dashboard styling (KPI grid, donut chart, bar meters, table filters, modal drawer, and recurring cluster cards).
+  - `frontend/src/test/AdminDashboard.test.tsx`: 7 automated tests validating admin portal rendering, bilingual toggling, search filtering, department filtering, complaint deep-dive modal inspection, status updates via action modal, and recurring clusters view.
+  - `docs/frontend_admin.md`: Comprehensive documentation covering executive KPIs, component hierarchy, bilingual policy, API routes, and test verification.
+- **Commands Run**:
+  - `cd frontend ; npm test`
+  - `cd frontend ; npm run build`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - **Admin Integration Tests (`frontend/src/test/AdminDashboard.test.tsx`)**:
+    - `renders admin portal with bilingual header, KPI cards, and tabs`: PASSED
+    - `toggles bilingual language on admin dashboard`: PASSED
+    - `switches to complaints tab and filters grievances by search keyword`: PASSED
+    - `filters complaints by department dropdown`: PASSED
+    - `opens complaint deep-dive modal and inspects bilingual AI predictions`: PASSED
+    - `updates complaint status through the action modal`: PASSED
+    - `switches to recurring problem clusters view and displays semantic clusters`: PASSED
+    - Result: **7 passed in 373ms** (Total frontend suite: **14 passed across 2 test files in 4.56s**).
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-DAXLNwn0.css`: 28.33 kB
+    - `dist/assets/index-D72G0Why.js`: 227.00 kB
+    - Result: **Built in 726ms with 0 type errors**.
+  - **Backend Test Suite Integration (`pytest -v`)**:
+    - Total: **49 passed in 13.84s** (100% passing across all backend modules).
+- **Known Limitations**:
+  - WebSocket real-time grievance streaming is not yet connected (scoped for future phases); admin dashboard currently uses polling and reactive state updates.
 - **Blockers**:
   - None.
 

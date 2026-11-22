@@ -5,22 +5,40 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SubmitComplaintPage } from './pages/SubmitComplaintPage';
 import { TrackComplaintPage } from './pages/TrackComplaintPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+
+const CitizenLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div className="civic-portal-layout">
+    <Header />
+    <main className="civic-main-content">{children}</main>
+    <Footer />
+  </div>
+);
 
 export const App: React.FC = () => {
   return (
     <LanguageProvider>
       <BrowserRouter>
-        <div className="civic-portal-layout">
-          <Header />
-          <main className="civic-main-content">
-            <Routes>
-              <Route path="/" element={<SubmitComplaintPage />} />
-              <Route path="/track" element={<TrackComplaintPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <Routes>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route
+            path="/"
+            element={
+              <CitizenLayout>
+                <SubmitComplaintPage />
+              </CitizenLayout>
+            }
+          />
+          <Route
+            path="/track"
+            element={
+              <CitizenLayout>
+                <TrackComplaintPage />
+              </CitizenLayout>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </BrowserRouter>
     </LanguageProvider>
   );
