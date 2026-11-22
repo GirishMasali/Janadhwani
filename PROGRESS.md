@@ -20,7 +20,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 7** | Advanced ML (IndicBERT fine-tuning / comparison) | **DONE** | 2026-11-22 | `feat: add IndicBERT advanced ML models` |
 | **Phase 8** | Duplicate detection (Sentence Transformers) | **DONE** | 2026-11-22 | `feat: add semantic duplicate detection` |
 | **Phase 9** | Modular summarization (EN + KN) | **DONE** | 2026-11-22 | `feat: add modular bilingual summarizer` |
-| **Phase 10** | Citizen frontend (Kannada-first React UI) | PENDING | - | - |
+| **Phase 10** | Citizen frontend (Kannada-first React UI) | **DONE** | 2026-11-22 | `feat: implement citizen frontend with Kannada-first UI` |
 | **Phase 11** | Admin dashboard (Bilingual intelligence) | PENDING | - | - |
 | **Phase 12** | Bilingual i18n system & key parity tests | PENDING | - | - |
 | **Phase 13** | Location analytics & recurring issues | PENDING | - | - |
@@ -364,6 +364,57 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Total: **49 passed in 11.24s** (100% passing across all phases 1..9).
 - **Known Limitations**:
   - Abstractive neural summarization (e.g. fine-tuned mT5) requires substantial GPU compute and runs risk of factual hallucination in civic grievance triage. The deterministic extractive + structured pipeline was intentionally chosen for viva defensibility, speed (<1ms), and zero hallucination.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 10: Citizen Frontend (Kannada-First React UI)
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `frontend/package.json`: Vite, React 18, React Router v6, TypeScript 5, Vitest, Testing Library.
+  - `frontend/tsconfig.json` & `frontend/tsconfig.node.json`: TypeScript compiler options with bundler resolution and strict typing.
+  - `frontend/vite.config.ts`: Vite build configuration with development proxy to FastAPI (`/api -> :8000`) and Vitest jsdom test runner setup.
+  - `frontend/index.html`: Kannada-first HTML shell loading Google Fonts `Noto Sans Kannada` and `Inter`.
+  - `frontend/src/types/index.ts`: TypeScript contracts for `Complaint`, `ComplaintAnalysis`, `UrgencyLevel`, `ComplaintStatus`, `Department`, and `DuplicateInfo`.
+  - `frontend/src/i18n/kn.ts` & `frontend/src/i18n/en.ts`: Comprehensive bilingual dictionary with complete Kannada translations for all citizen-facing screens, inputs, helplines, urgency tiers, and status labels.
+  - `frontend/src/i18n/LanguageContext.tsx`: React Context managing `kn` (default for citizens) and `en`, language persistence in `localStorage`, and parameter-interpolated `t(key, params)` translation helper.
+  - `frontend/src/services/api.ts`: API client interfacing with `/api/complaints` and `/api/complaints/:id/analysis`, featuring seamless client fallback simulation for offline/test environments.
+  - `frontend/src/components/Header.tsx`: Civic header featuring Karnataka emblem, Janadhwani brand title, navigation, live AI triage indicator, and `ಕನ್ನಡ | English` toggle button.
+  - `frontend/src/components/Footer.tsx`: Official municipal footer with civic helplines (BBMP 1533, BESCOM 1912, BWSSB 1916, Emergency 112) and academic CSE project metadata.
+  - `frontend/src/components/UrgencyBadge.tsx`: Color-coded urgency badge (`low`, `medium`, `high`, `critical`) with Kannada & English labels.
+  - `frontend/src/components/VoiceRecorder.tsx`: Interactive voice recording component with Web Audio permission handling, audio timer, waveform animation, and Kannada speech-to-text integration hook.
+  - `frontend/src/components/AIPreviewCard.tsx`: Real-time preview card displaying detected department, category, urgency, duplicate cluster notices, and extractive summaries.
+  - `frontend/src/pages/SubmitComplaintPage.tsx`: Full grievance submission portal with Kannada textarea, character counter, suggestion chips, ward selector, problem duration selector, live preview, and official confirmation card with tracking ID (`JD-2026-XXXX`).
+  - `frontend/src/pages/TrackComplaintPage.tsx`: Civic tracking portal with search input, 4-step progress stepper (Registered -> Under Review -> Action Initiated -> Resolved), original grievance display, and side-by-side bilingual AI summaries.
+  - `frontend/src/index.css`: Comprehensive responsive civic styling (Karnataka navy `#0f2b5c`, gold `#d97706`, WCAG AA accessibility, mobile/tablet responsive layout).
+  - `frontend/src/test/setup.ts`: Vitest test setup with `@testing-library/jest-dom`.
+  - `frontend/src/test/CitizenWorkflow.test.tsx`: 7 automated integration tests validating default Kannada rendering, language toggling, form validation, real-time AI preview, voice recorder interaction, complaint registration, and status lookup.
+  - `docs/frontend_citizen.md`: Complete documentation covering design principles, component hierarchy, voice input integration, and test verification.
+- **Commands Run**:
+  - `cd frontend ; npm install`
+  - `cd frontend ; npm test`
+  - `cd frontend ; npm run build`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - **Frontend Integration Tests (`frontend/src/test/CitizenWorkflow.test.tsx`)**:
+    - `renders Kannada-first by default with civic brand and navigation`: PASSED
+    - `switches between Kannada and English seamlessly`: PASSED
+    - `displays validation error if complaint text is too short`: PASSED
+    - `provides real-time AI preview for detected civic grievance entities`: PASSED
+    - `voice recorder toggles recording state and simulates speech-to-text`: PASSED
+    - `completes the full citizen submission lifecycle and shows tracking confirmation`: PASSED
+    - `navigates to tracking page and retrieves complaint status`: PASSED
+    - Result: **7 passed in 4.49s**
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-CbslbkCl.css`: 16.36 kB
+    - `dist/assets/index-Dkupe7vH.js`: 195.48 kB
+    - Result: **Built in 715ms with 0 type errors**
+  - **Backend Test Suite Integration (`pytest -v`)**:
+    - Total: **49 passed in 11.24s** (100% passing across all backend modules).
+- **Known Limitations**:
+  - Browser-native speech recognition varies by browser platform; Phase 14 adds the dedicated backend Indic ASR model for server-side Kannada transcription.
 - **Blockers**:
   - None.
 

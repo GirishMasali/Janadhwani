@@ -1,0 +1,89 @@
+export const kn = {
+  // Brand & Header
+  app_name: 'ಜನಧ್ವನಿ',
+  app_tagline: 'ಕರ್ನಾಟಕ ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ ಬುದ್ಧಿವಂತ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ',
+  nav_submit: 'ಹೊಸ ದೂರು ಸಲ್ಲಿಸಿ',
+  nav_track: 'ದೂರು ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ',
+  nav_admin: 'ಅಧಿಕಾರಿ ಲಾಗಿನ್',
+  switch_language: 'English',
+
+  // Submission Page
+  submit_title: 'ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ ದಾಖಲಿಸಿ',
+  submit_subtitle: 'ನಿಮ್ಮ ಸಮಸ್ಯೆ ಅಥವಾ ದೂರನ್ನು ಕನ್ನಡದಲ್ಲಿ ಧ್ವನಿ ಅಥವಾ ಪಠ್ಯದ ಮೂಲಕ ದಾಖಲಿಸಿ. ನಮ್ಮ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ (AI) ತಂತ್ರಜ್ಞಾನವು ತಕ್ಷಣವೇ ಸೂಕ್ತ ಇಲಾಖೆಗೆ ವರ್ಗಾಯಿಸುತ್ತದೆ.',
+  label_complaint_text: 'ದೂರಿನ ವಿವರಣೆ (ಕನ್ನಡದಲ್ಲಿ ಬರೆಯಿರಿ)',
+  placeholder_complaint_text: 'ಉದಾ: ನಮ್ಮ ಬಡಾವಣೆಯಲ್ಲಿ ಕಳೆದ ೪ ದಿನಗಳಿಂದ ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ, ಪೈಪ್ ಒಡೆದು ನೀರು ರಸ್ತೆಯಲ್ಲಿ ವ್ಯರ್ಥವಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಕೂಡಲೇ ಸರಿಪಡಿಸಿ...',
+  label_ward: 'ವಾರ್ಡ್ / ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ',
+  select_ward_placeholder: '-- ವಾರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ --',
+  label_area: 'ಬಡಾವಣೆ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ (ಐಚ್ಛಿಕ)',
+  placeholder_area: 'ಉದಾ: 5ನೇ ಮುಖ್ಯರಸ್ತೆ, ಮಾರತ್‌ಹಳ್ಳಿ',
+  label_duration: 'ಸಮಸ್ಯೆಯ ಅವಧಿ',
+  duration_today: 'ಇಂದು ಪ್ರಾರಂಭವಾಯಿತು',
+  duration_2_3_days: '೨-೩ ದಿನಗಳಿಂದ',
+  duration_week: 'ಒಂದು ವಾರದಿಂದ',
+  duration_month: 'ಒಂದು ತಿಂಗಳಿಗಿಂತ ಹೆಚ್ಚು',
+
+  // Voice Input
+  voice_button_start: 'ಧ್ವನಿ ಮೂಲಕ ದೂರು ನೀಡಿ (ಮಾತನಾಡಿ)',
+  voice_button_stop: 'ಧ್ವನಿ ಮುಕ್ತಾಯಗೊಳಿಸಿ',
+  voice_listening: 'ಆಲಿಸಲಾಗುತ್ತಿದೆ... ಕನ್ನಡದಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಮಾತನಾಡಿ',
+  voice_mic_denied: 'ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಸಕ್ರಿಯಗೊಳಿಸಿ.',
+  voice_transcribed_success: 'ಧ್ವನಿ ಯಶಸ್ವಿಯಾಗಿ ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತನೆಯಾಗಿದೆ',
+
+  // AI Instant Detection / Preview
+  ai_preview_title: 'AI ವಿಶ್ಲೇಷಣಾ ಮುನ್ನೋಟ',
+  ai_detecting: 'ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...',
+  ai_department: 'ಗುರುತಿಸಲಾದ ಇಲಾಖೆ',
+  ai_category: 'ಸಮಸ್ಯೆಯ ವರ್ಗ',
+  ai_urgency: 'ತುರ್ತು ಮಟ್ಟ',
+  ai_duplicate_alert: 'ಸೂಚನೆ: ಈ ಪ್ರದೇಶದಲ್ಲಿ ಈಗಾಗಲೇ ಇದೇ ರೀತಿಯ ದೂರು ದಾಖಲಾಗಿದೆ (ಕ್ಲಸ್ಟರ್ ID: {cluster_id}). ನಿಮ್ಮ ದೂರನ್ನು ಇದರೊಂದಿಗೆ ಲಿಂಕ್ ಮಾಡಲಾಗುತ್ತದೆ.',
+
+  // Action Buttons
+  btn_submit: 'ದೂರು ಸಲ್ಲಿಸಿ',
+  btn_submitting: 'ದಾಖಲಾಗುತ್ತಿದೆ...',
+  btn_clear: 'ಮರುಹೊಂದಿಸಿ',
+
+  // Success Modal
+  success_title: 'ದೂರು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿದೆ!',
+  success_msg: 'ನಿಮ್ಮ ದೂರು ಸ್ವೀಕರಿಸಲ್ಪಟ್ಟಿದೆ ಮತ್ತು ಸಂಬಂಧಪಟ್ಟ ಮುನ್ಸಿಪಲ್ ಅಧಿಕಾರಿಗಳಿಗೆ ತಕ್ಷಣವೇ ರವಾನಿಸಲಾಗಿದೆ.',
+  label_tracking_id: 'ದೂರು ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ',
+  btn_copy: 'ನಕಲಿಸಿ',
+  btn_copied: 'ನಕಲಿಸಲಾಗಿದೆ!',
+  btn_track_now: 'ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ',
+  btn_submit_another: 'ಮತ್ತೊಂದು ದೂರು ದಾಖಲಿಸಿ',
+
+  // Tracking Page
+  track_title: 'ದೂರಿನ ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ',
+  track_subtitle: 'ನಿಮ್ಮ ದೂರಿನ ಪ್ರಸ್ತುತ ಹಂತ ಮತ್ತು ಕೈಗೊಂಡ ಕ್ರಮಗಳನ್ನು ತಿಳಿಯಲು ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+  placeholder_tracking_input: 'ಉದಾ: JD-2026-8891 ಅಥವಾ UUID',
+  btn_search: 'ಪರಿಶೀಲಿಸಿ',
+  track_not_found: 'ಈ ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆಯ ಯಾವುದೇ ದೂರು ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಸಂಖ್ಯೆಯನ್ನು ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸಿ.',
+  
+  // Status Labels
+  status_registered: 'ದಾಖಲಾಗಿದೆ',
+  status_in_progress: 'ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ',
+  status_resolved: 'ಪರಿಹರಿಸಲಾಗಿದೆ',
+  status_rejected: 'ತಿರಸ್ಕರಿಸಲಾಗಿದೆ',
+
+  // Urgency Labels
+  urgency_low: 'ಸಾಮಾನ್ಯ (Low)',
+  urgency_medium: 'ಮಧ್ಯಮ (Medium)',
+  urgency_high: 'ಹೆಚ್ಚಿನ ತುರ್ತು (High)',
+  urgency_critical: 'ಅತ್ಯಂತ ಗಂಭೀರ (Critical)',
+
+  // Departments (Kannada)
+  dept_water_supply: 'ಜಲಮಂಡಳಿ ಮತ್ತು ಒಳಚರಂಡಿ (BWSSB)',
+  dept_electricity: 'ವಿದ್ಯುತ್ ಸರಬರಾಜು (BESCOM)',
+  dept_roads: 'ರಸ್ತೆ ಮತ್ತು ಮೂಲಸೌಕರ್ಯ (BBMP)',
+  dept_sanitation: 'ಘನತ್ಯಾಜ್ಯ ಮತ್ತು ನೈರ್ಮಲ್ಯ',
+  dept_street_lights: 'ಬೀದಿದೀಪಗಳ ನಿರ್ವಹಣೆ',
+  dept_public_transport: 'ಸಾರಿಗೆ ನಿಗಮ (BMTC/KSRTC)',
+  dept_other: 'ಇತರ ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು',
+
+  // Summary sections
+  summary_kn_title: 'ದೂರಿನ ಸಾರಾಂಶ (ಕನ್ನಡ)',
+  summary_en_title: 'Administrative Executive Summary (English)',
+
+  // Validation
+  err_required_text: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ದೂರನ್ನು ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳಲ್ಲಿ ವಿವರವಾಗಿ ನಮೂದಿಸಿ.',
+  err_api_failure: 'ದೂರು ದಾಖಲಿಸುವಾಗ ದೋಷ ಸಂಭವಿಸಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
+};

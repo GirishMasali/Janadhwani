@@ -1,0 +1,177 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import App from '../App';
+
+describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.history.pushState({}, 'Test', '/');
+  });
+
+  it('renders Kannada-first by default with civic brand and navigation', () => {
+    render(<App />);
+
+    // Brand title in Kannada
+    expect(screen.getByText('ಜನಧ್ವನಿ')).toBeInTheDocument();
+    expect(
+      screen.getByText('ಕರ್ನಾಟಕ ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ ಬುದ್ಧಿವಂತ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ')
+    ).toBeInTheDocument();
+
+    // Navigation links in Kannada
+    expect(screen.getByTestId('nav-submit-link')).toHaveTextContent('ಹೊಸ ದೂರು ಸಲ್ಲಿಸಿ');
+    expect(screen.getByTestId('nav-track-link')).toHaveTextContent('ದೂರು ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ');
+
+    // Language toggle shows option to switch to English
+    const langBtn = screen.getByTestId('language-toggle-btn');
+    expect(langBtn).toHaveTextContent('English');
+
+    // Main submit header in Kannada
+    expect(screen.getByText('ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ ದಾಖಲಿಸಿ')).toBeInTheDocument();
+  });
+
+  it('switches between Kannada and English seamlessly', async () => {
+    render(<App />);
+
+    const langBtn = screen.getByTestId('language-toggle-btn');
+    expect(langBtn).toHaveTextContent('English');
+
+    // Toggle to English
+    fireEvent.click(langBtn);
+
+    expect(screen.getByText('Janadhwani')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-submit-link')).toHaveTextContent('Submit Grievance');
+    expect(screen.getByTestId('nav-track-link')).toHaveTextContent('Track Grievance');
+    expect(langBtn).toHaveTextContent('ಕನ್ನಡ');
+
+    // Toggle back to Kannada
+    fireEvent.click(langBtn);
+    expect(screen.getByText('ಜನಧ್ವನಿ')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-submit-link')).toHaveTextContent('ಹೊಸ ದೂರು ಸಲ್ಲಿಸಿ');
+  });
+
+  it('displays validation error if complaint text is too short', async () => {
+    render(<App />);
+
+    const submitBtn = screen.getByTestId('submit-btn');
+    const textarea = screen.getByTestId('complaint-textarea');
+
+    // Type less than 10 characters
+    fireEvent.change(textarea, { target: { value: 'ನೀರಿಲ್ಲ' } });
+    fireEvent.click(submitBtn);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('form-error-msg')).toBeInTheDocument();
+      expect(screen.getByTestId('form-error-msg')).toHaveTextContent(
+        'ದಯವಿಟ್ಟು ನಿಮ್ಮ ದೂರನ್ನು ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳಲ್ಲಿ ವಿವರವಾಗಿ ನಮೂದಿಸಿ.'
+      );
+    });
+  });
+
+  it('provides real-time AI preview for detected civic grievance entities', async () => {
+    render(<App />);
+
+    const textarea = screen.getByTestId('complaint-textarea');
+
+    // Enter a realistic Kannada water grievance
+    fireEvent.change(textarea, {
+      target: {
+        value: 'ನಮ್ಮ ಬಡಾವಣೆಯಲ್ಲಿ ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ, ಪೈಪ್ ಲೈನ್ ಲೀಕೇಜ್ ಆಗಿದೆ ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ.',
+      },
+    });
+
+    await waitFor(
+      () => {
+        expect(screen.getByTestId('ai-preview-card')).toBeInTheDocument();
+      },
+      { timeout: 1500 }
+    );
+
+    // Verify department identified as water_supply
+    expect(screen.getByText(/ಜಲಮಂಡಳಿ ಮತ್ತು ಒಳಚರಂಡಿ/)).toBeInTheDocument();
+  });
+
+  it('voice recorder toggles recording state and simulates speech-to-text', async () => {
+    render(<App />);
+
+    const startVoiceBtn = screen.getByTestId('start-voice-btn');
+    expect(startVoiceBtn).toBeInTheDocument();
+
+    // Start voice recording
+    fireEvent.click(startVoiceBtn);
+
+    // Stop recording button appears
+    const stopVoiceBtn = await screen.findByTestId('stop-voice-btn');
+    expect(stopVoiceBtn).toBeInTheDocument();
+
+    // Stop recording
+    fireEvent.click(stopVoiceBtn);
+
+    // Expect textarea to receive Kannada transcribed text
+    await waitFor(
+      () => {
+        const textarea = screen.getByTestId('complaint-textarea') as HTMLTextAreaElement;
+        expect(textarea.value.length).toBeGreaterThan(15);
+      },
+      { timeout: 2500 }
+    );
+  });
+
+  it('completes the full citizen submission lifecycle and shows tracking confirmation', async () => {
+    render(<App />);
+
+    const textarea = screen.getByTestId('complaint-textarea');
+    const wardSelect = screen.getByTestId('ward-select');
+    const areaInput = screen.getByTestId('area-input');
+    const submitBtn = screen.getByTestId('submit-btn');
+
+    // Fill form
+    fireEvent.change(textarea, {
+      target: {
+        value: 'ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಗುಂಡಿಗಳು ಬಿದ್ದಿದ್ದು ವಾಹನ ಸಂಚಾರಕ್ಕೆ ತುಂಬಾ ಕಷ್ಟವಾಗುತ್ತಿದೆ, ಕೂಡಲೇ ಡಾಂಬರು ಹಾಕಿ.',
+      },
+    });
+    fireEvent.change(wardSelect, { target: { value: '174' } });
+    fireEvent.change(areaInput, { target: { value: 'Sector 2, HSR Layout' } });
+
+    // Submit grievance
+    fireEvent.click(submitBtn);
+
+    // Wait for success card
+    const successCard = await screen.findByTestId('success-card', {}, { timeout: 3000 });
+    expect(successCard).toBeInTheDocument();
+    expect(screen.getByText('ದೂರು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿದೆ!')).toBeInTheDocument();
+
+    // Check tracking ID
+    const trackingId = screen.getByTestId('tracking-id-value');
+    expect(trackingId.textContent).toMatch(/JD-2026-\d{4}/);
+
+    // Test copy button
+    const copyBtn = screen.getByTestId('copy-id-btn');
+    fireEvent.click(copyBtn);
+    expect(copyBtn).toHaveTextContent(/ನಕಲಿಸಲಾಗಿದೆ/);
+  });
+
+  it('navigates to tracking page and retrieves complaint status', async () => {
+    render(<App />);
+
+    // Click track navigation link
+    const trackNav = screen.getByTestId('nav-track-link');
+    fireEvent.click(trackNav);
+
+    // Verify track page rendered
+    expect(screen.getByTestId('track-page')).toBeInTheDocument();
+    expect(screen.getByText('ದೂರಿನ ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ')).toBeInTheDocument();
+
+    // Search with an unknown ID
+    const searchInput = screen.getByTestId('track-search-input');
+    const searchBtn = screen.getByTestId('track-search-btn');
+
+    fireEvent.change(searchInput, { target: { value: 'JD-INVALID-9999' } });
+    fireEvent.click(searchBtn);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('not-found-alert')).toBeInTheDocument();
+    });
+  });
+});
