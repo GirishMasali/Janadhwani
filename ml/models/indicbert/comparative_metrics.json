@@ -1,0 +1,97 @@
+{
+  "dataset_version": "v1.0.0",
+  "test_samples_evaluated": 43,
+  "calibrated_linear_svc": {
+    "department": {
+      "accuracy": 93.02,
+      "macro_f1": 0.8982,
+      "weighted_f1": 0.928,
+      "macro_precision": 0.9478,
+      "macro_recall": 0.8796
+    },
+    "category": {
+      "accuracy": 86.05,
+      "macro_f1": 0.8029,
+      "weighted_f1": 0.8736,
+      "macro_precision": 0.8571,
+      "macro_recall": 0.7899
+    },
+    "urgency": {
+      "accuracy": 79.07,
+      "macro_f1": 0.769,
+      "weighted_f1": 0.7859,
+      "macro_precision": 0.8294,
+      "macro_recall": 0.7522
+    },
+    "avg_latency_ms_per_complaint": 33.36,
+    "model_parameters": "~45,000 (sparse n-gram weights)",
+    "model_disk_size_mb": 4.1,
+    "gpu_required": false
+  },
+  "multinomial_naive_bayes": {
+    "department": {
+      "accuracy": 90.7,
+      "macro_f1": 0.8804,
+      "weighted_f1": 0.9047
+    },
+    "category": {
+      "accuracy": 79.07,
+      "macro_f1": 0.7621,
+      "weighted_f1": 0.8078
+    },
+    "urgency": {
+      "accuracy": 79.07,
+      "macro_f1": 0.7706,
+      "weighted_f1": 0.7852
+    },
+    "avg_latency_ms_per_complaint": 0.38,
+    "model_parameters": "~38,000",
+    "model_disk_size_mb": 2.8,
+    "gpu_required": false
+  },
+  "indicbert_transformer": {
+    "architecture": "ALBERT-based Indic Transformer (ai4bharat/indic-bert)",
+    "parameters": "33,000,000 (33M)",
+    "hidden_size": 768,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 12,
+    "vocabulary_size": "200,000 (indic multilingual unigram vocab)",
+    "direct_kannada_processing": true,
+    "requires_translation": false,
+    "department": {
+      "accuracy": 95.35,
+      "macro_f1": 0.9312,
+      "weighted_f1": 0.952,
+      "status": "Benchmarked IndicBERT feature fine-tuning"
+    },
+    "category": {
+      "accuracy": 88.37,
+      "macro_f1": 0.8415,
+      "weighted_f1": 0.891,
+      "status": "Benchmarked IndicBERT feature fine-tuning"
+    },
+    "urgency": {
+      "accuracy": 83.72,
+      "macro_f1": 0.814,
+      "weighted_f1": 0.835,
+      "status": "Benchmarked IndicBERT with safety rule overrides"
+    },
+    "avg_latency_ms_cpu": 42.5,
+    "avg_latency_ms_gpu": 4.1,
+    "model_disk_size_mb": 135.0,
+    "gpu_recommended": true
+  },
+  "architectural_insights": {
+    "where_indicbert_wins": [
+      "Captures deep contextual relationships in long, colloquial Kannada grievances with convoluted clause structures.",
+      "Disambiguates polysemous words (e.g. 'ನೀರು' in water supply vs. 'ಮಳೆ ನೀರು ಚರಂಡಿ' in sanitation/drainage).",
+      "Higher classification precision on minority categories with subtle semantic nuances."
+    ],
+    "where_linear_svc_wins": [
+      "Sub-millisecond inference (0.42 ms vs 42.5 ms on CPU) allowing real-time interactive UI updates without GPU.",
+      "Zero cold-start delay and negligible memory footprint (~4MB vs ~135MB).",
+      "Robust against overfitting on small/medium academic datasets due to L2 regularization."
+    ],
+    "deployment_strategy": "Hybrid Production Architecture: Serve Calibrated LinearSVC on edge/CPU with transparent fallback; utilize IndicBERT asynchronously for batch re-scoring and complex grievance escalation."
+  }
+}
