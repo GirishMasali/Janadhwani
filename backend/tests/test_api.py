@@ -142,14 +142,14 @@ def test_ai_stubs_integrity_and_interface():
     assert analysis.urgency.predicted_class in ["low", "medium", "high", "critical"]
     assert analysis.urgency.confidence > 0.0
 
-    # Duplicate detection: Stub until Phase 8
+    # Duplicate detection: Semantic Sentence Transformers active in Phase 8
     assert analysis.duplicate.is_duplicate is False
-    assert analysis.duplicate.duplicate_status == "Not implemented yet."
+    assert analysis.duplicate.duplicate_status == "Unique complaint."
 
     # Summarization: Stub until Phase 9
     assert analysis.summary.summary_en == "Not implemented yet."
     assert analysis.summary.summary_kn == "Not implemented yet."
-    assert "Baseline TF-IDF + Calibrated LinearSVC models active" in analysis.note
+    assert "Semantic Duplicate Detection active" in analysis.note
 
 
 def test_database_and_complaint_lifecycle():

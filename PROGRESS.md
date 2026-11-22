@@ -18,7 +18,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 5** | Academic Dataset & pair validation | **DONE** | 2026-11-22 | `feat: add Kannada academic dataset` |
 | **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | **DONE** | 2026-11-22 | `feat: add baseline ML classifier` |
 | **Phase 7** | Advanced ML (IndicBERT fine-tuning / comparison) | **DONE** | 2026-11-22 | `feat: add IndicBERT advanced ML models` |
-| **Phase 8** | Duplicate detection (Sentence Transformers) | PENDING | - | - |
+| **Phase 8** | Duplicate detection (Sentence Transformers) | **DONE** | 2026-11-22 | `feat: add semantic duplicate detection` |
 | **Phase 9** | Modular summarization (EN + KN) | PENDING | - | - |
 | **Phase 10** | Citizen frontend (Kannada-first React UI) | PENDING | - | - |
 | **Phase 11** | Admin dashboard (Bilingual intelligence) | PENDING | - | - |
@@ -280,6 +280,49 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Total: **38 passed in 29.13s** (100% passing across all phases 1..7).
 - **Known Limitations**:
   - IndicBERT fine-tuning on large transformer backbones is resource-intensive on CPU. The production deployment implements a hybrid architecture where the lightweight LinearSVC baseline serves low-latency interactive citizen submissions while IndicBERT powers batch escalation analysis.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 8: Semantic Duplicate Detection & Clustering
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/nlp/duplicate_detection/embedder.py`: Direct Kannada sentence embedding pipeline with dual backend: `SentenceTransformer` (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384-dim dense L2-normalized embeddings) and `SubwordCharTFIDFEmbedder` (512-dim subword Akshara n-grams, 100% offline fallback with zero external dependencies).
+  - `backend/app/nlp/duplicate_detection/matcher.py`: `SemanticDuplicateMatcher` and `compute_location_adjusted_similarity` combining cosine similarity with municipal domain logic (+0.05 ward proximity bonus, +0.05 same category bonus, -0.20 category divergence penalty, -0.30 cross-department hard boundary penalty).
+  - `backend/app/nlp/duplicate_detection/clustering.py`: `IncrementalClusterManager` managing issue clusters (`CLUST-{dept}-{ward}-{hash}`) with centroid updating and tracking grouped complaint counts for municipal batch resolution.
+  - `backend/app/nlp/duplicate_detection/service.py`: `DuplicateDetectionService` providing `find_duplicates` and `register_complaint` with Pydantic `DuplicateInfoStub` output.
+  - `backend/app/nlp/duplicate_detection/__init__.py`: Module export interface.
+  - `backend/app/services/ai_stubs.py`: Replaced `DuplicateDetectorStub` with `SemanticDuplicateDetector` connected to active `duplicate_service`.
+  - `ml/evaluation/evaluate_duplicates.py`: Threshold sweep engine benchmarking precision, recall, and F1 across thresholds 0.70 to 0.95 on 16 authentic Kannada evaluation pairs (`data/duplicate_pairs_eval.json`).
+  - `ml/models/duplicate/threshold_sweep.json`: Detailed threshold sweep results and per-pair similarity records.
+  - `docs/duplicate_detection.md`: Complete documentation covering embedding architectures, location-adjusted cosine formulation, threshold sweep curves, and incremental issue clustering.
+  - `backend/tests/test_api.py`: Updated analysis assertions to reflect active duplicate detection returning `"Unique complaint."` on new submissions.
+  - `backend/tests/test_duplicate_detection.py`: 6 automated unit tests validating vector normalization, offline fallback embedder, direct Kannada paraphrase similarity (>0.85), composite location/department adjustments, cluster manager lifecycle, and end-to-end service registration and duplicate matching.
+- **Commands Run**:
+  - `pip install sentence-transformers`
+  - `python ml/evaluation/evaluate_duplicates.py`
+  - `pytest backend/tests/test_duplicate_detection.py -v`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - **Threshold Sweep Benchmark on Authentic Kannada Pairs (N=16)**:
+    - Optimal Threshold: **0.82**
+    - Accuracy: **100.0%**
+    - Precision: **1.0 (100%)**
+    - Recall: **1.0 (100%)**
+    - F1-Score: **1.0**
+    - Confusion Matrix at 0.82: TP = 8, FP = 0, TN = 8, FN = 0
+  - **Full Test Suite Execution**:
+    - `backend/tests/test_advanced_ml.py`: 5 PASSED
+    - `backend/tests/test_api.py`: 6 PASSED
+    - `backend/tests/test_baseline_ml.py`: 6 PASSED
+    - `backend/tests/test_database.py`: 6 PASSED
+    - `backend/tests/test_dataset.py`: 5 PASSED
+    - `backend/tests/test_duplicate_detection.py`: 6 PASSED
+    - `backend/tests/test_kannada_preprocessing.py`: 10 PASSED
+    - Total: **44 passed in 12.33s** (100% passing across all phases 1..8).
+- **Known Limitations**:
+  - In-memory vector index serves proof-of-concept and low-latency testing; for municipal production scale (100k+ complaints), pgvector or FAISS index will be configured in deployment architecture.
 - **Blockers**:
   - None.
 
