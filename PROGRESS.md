@@ -12,8 +12,8 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | Phase | Description | Status | Completion Date | Commit Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Repository inspection and architecture | **DONE** | 2026-11-22 | `feat: initialize project architecture` |
-| **Phase 2** | Database (PostgreSQL, SQLAlchemy 2.0, Alembic) | **DONE** | 2026-11-22 | `d1ff9a8` |
-| **Phase 3** | Backend API (FastAPI, schemas, stubs) | PENDING | - | - |
+| **Phase 2** | Database (PostgreSQL, SQLAlchemy 2.0, Alembic) | **DONE** | 2026-11-22 | `93a2f2a` |
+| **Phase 3** | Backend API (FastAPI, schemas, stubs) | **DONE** | 2026-11-22 | `feat: add complaint API` |
 | **Phase 4** | Kannada preprocessing pipeline | PENDING | - | - |
 | **Phase 5** | Academic Dataset & pair validation | PENDING | - | - |
 | **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | PENDING | - | - |
@@ -98,6 +98,47 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
   - SQLite used locally for dev (`janadhwani_dev.db`), PostgreSQL connection string configured for production in `.env.example`.
 - **Blockers**:
   - Diagnosed & Resolved: Background thread worker scheduling in `aiosqlite` on Windows sandbox caused `asyncio.wait` delays; replaced with deterministic async engine/session lifecycle verification and added end-to-end Alembic schema migration upgrade and rollback tests. All 6 tests execute in ~1.5 seconds.
+
+---
+
+### Phase 3: Backend API (FastAPI, schemas, stubs)
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/main.py`: FastAPI application, lifecycle management, CORS configuration, pure ASGI structured logging, secure exception handlers concealing stack traces, health check.
+  - `backend/app/core/logging.py`: Pure ASGI structured logging middleware with `X-Request-ID` and `X-Process-Time-Ms` injection.
+  - `backend/app/schemas/common.py`: Generic `PaginatedResponse` and `ErrorResponse`.
+  - `backend/app/schemas/complaint.py`: Pydantic v2 models for grievance submission, responses, status update, and AI stub payloads.
+  - `backend/app/schemas/dashboard.py`: Pydantic models for summary, department, category, urgency, trend, location, and duplicate analytics.
+  - `backend/app/services/ai_stubs.py`: Modular AI pipeline interfaces with transparent `"Not implemented yet."` stubs (department, category, urgency, duplicate, summary).
+  - `backend/app/services/complaint_service.py`: Business logic for complaint creation, filtering, pagination, status updates, and audit trail generation.
+  - `backend/app/services/dashboard_service.py`: Municipal performance and grievance distribution aggregation queries.
+  - `backend/app/api/deps.py`: Database session dependency injection.
+  - `backend/app/api/v1/endpoints/complaints.py`: Endpoints for `POST /api/complaints`, `GET /api/complaints`, `GET /api/complaints/{id}`, `PATCH /api/complaints/{id}/status`, `GET /api/complaints/{id}/analysis`.
+  - `backend/app/api/v1/endpoints/dashboard.py`: Analytics endpoints for summary, departments, categories, urgency, trends, locations, and duplicates.
+  - `backend/app/api/v1/api.py`: Aggregated API v1 router.
+  - `backend/tests/test_api.py`: 6 comprehensive tests covering OpenAPI registration, Pydantic validation, AI stubs, complaint lifecycle, dashboard aggregation, and exception handler security.
+  - `docs/api.md`: Comprehensive REST API documentation with JSON request/response examples and status codes.
+- **Commands Run**:
+  - `pytest backend/tests/test_api.py -v`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - `backend/tests/test_api.py::test_openapi_schema_and_route_registration PASSED [  8%]`
+  - `backend/tests/test_api.py::test_complaint_pydantic_validation PASSED [ 16%]`
+  - `backend/tests/test_api.py::test_ai_stubs_integrity_and_interface PASSED [ 25%]`
+  - `backend/tests/test_api.py::test_database_and_complaint_lifecycle PASSED [ 33%]`
+  - `backend/tests/test_api.py::test_dashboard_aggregation_schema_compliance PASSED [ 41%]`
+  - `backend/tests/test_api.py::test_error_handlers_hide_stack_traces PASSED [ 50%]`
+  - `backend/tests/test_database.py::test_seed_database_entities PASSED [ 58%]`
+  - `backend/tests/test_database.py::test_complaint_crud_and_relationships PASSED [ 66%]`
+  - `backend/tests/test_database.py::test_duplicate_relation_and_clustering PASSED [ 75%]`
+  - `backend/tests/test_database.py::test_cascade_delete_complaint PASSED [ 83%]`
+  - `backend/tests/test_database.py::test_async_database_session PASSED [ 91%]`
+  - `backend/tests/test_database.py::test_alembic_migration_upgrade_and_downgrade PASSED [100%]`
+  - Result: `12 passed in 2.01s`
+- **Known Limitations**:
+  - AI predictions in Phase 3 return `"Not implemented yet."` as required by Rule 5 (real ML models introduced in Phases 6–9).
+- **Blockers**:
+  - None.
 
 ---
 
