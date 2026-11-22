@@ -13,8 +13,8 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Repository inspection and architecture | **DONE** | 2026-11-22 | `feat: initialize project architecture` |
 | **Phase 2** | Database (PostgreSQL, SQLAlchemy 2.0, Alembic) | **DONE** | 2026-11-22 | `93a2f2a` |
-| **Phase 3** | Backend API (FastAPI, schemas, stubs) | **DONE** | 2026-11-22 | `feat: add complaint API` |
-| **Phase 4** | Kannada preprocessing pipeline | PENDING | - | - |
+| **Phase 3** | Backend API (FastAPI, schemas, stubs) | **DONE** | 2026-11-22 | `d563e39` |
+| **Phase 4** | Kannada preprocessing pipeline | **DONE** | 2026-11-22 | `feat: add Kannada preprocessing` |
 | **Phase 5** | Academic Dataset & pair validation | PENDING | - | - |
 | **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | PENDING | - | - |
 | **Phase 7** | Advanced ML (IndicBERT fine-tuning / comparison) | PENDING | - | - |
@@ -137,6 +137,38 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
   - Result: `12 passed in 2.01s`
 - **Known Limitations**:
   - AI predictions in Phase 3 return `"Not implemented yet."` as required by Rule 5 (real ML models introduced in Phases 6–9).
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 4: Kannada Preprocessing Pipeline
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/nlp/preprocessing/normalize.py`: Unicode NFC normalization, zero-width joiner/non-joiner (ZWJ/ZWNJ) sanitization, Kannada numeral standardization (೦-೯ -> 0-9), repeated character/Akshara cluster collapse, whitespace and punctuation normalization.
+  - `backend/app/nlp/preprocessing/tokenizer.py`: `KannadaTokenizer` with syllabic Akshara word tokenization, hyphenated compound term preservation, and sentence tokenization covering Indic dandas (`।`, `॥`) and standard punctuation.
+  - `backend/app/nlp/preprocessing/stopwords.py`: Curated grammatical stopword list with explicit protected grievance keywords (negations like "ಇಲ್ಲ", "ಬರುತ್ತಿಲ್ಲ", "ಆಗಿಲ್ಲ", "ಕೆಟ್ಟಿದೆ" and domain entities are strictly preserved).
+  - `backend/app/nlp/preprocessing/pipeline.py`: `KannadaPreprocessingPipeline` versioned as `v1.0.0` with `preprocess()`, `storage_clean()`, and `get_model_input_text()` utilities.
+  - `backend/app/nlp/preprocessing/__init__.py`: Package export interface.
+  - `backend/app/services/complaint_service.py`: Integrated `kannada_pipeline.storage_clean()` into complaint registration to ensure verbatim storage with normalized Unicode.
+  - `backend/tests/test_kannada_preprocessing.py`: 10 comprehensive unit tests covering Unicode normalization, zero-width character handling, numeral standardization, repeated Aksharas, sentence and word tokenization, stopword preservation of negations, end-to-end pipeline on real civic grievances, and verbatim storage cleaning.
+- **Commands Run**:
+  - `pytest backend/tests/test_kannada_preprocessing.py -v`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - `backend/tests/test_kannada_preprocessing.py::test_unicode_nfc_normalization PASSED [ 59%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_zero_width_character_sanitization PASSED [ 63%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_kannada_digit_normalization PASSED [ 68%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_repeated_character_normalization PASSED [ 72%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_whitespace_and_punctuation_handling PASSED [ 77%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_kannada_word_tokenization PASSED [ 81%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_kannada_sentence_tokenization PASSED [ 86%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_stopword_preservation_of_negations PASSED [ 90%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_full_preprocessing_pipeline_real_grievances PASSED [ 95%]`
+  - `backend/tests/test_kannada_preprocessing.py::test_storage_cleaning_preserves_original_verbatim PASSED [100%]`
+  - Total Suite: `22 passed in 2.04s`
+- **Known Limitations**:
+  - Preprocessing pipeline is established and tested; downstream model feature extractors (TF-IDF, IndicBERT embeddings) will consume it in Phases 6–8.
 - **Blockers**:
   - None.
 

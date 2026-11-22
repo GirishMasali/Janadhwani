@@ -16,6 +16,7 @@ from backend.app.schemas.complaint import (
 )
 from backend.app.schemas.common import PaginatedResponse
 from backend.app.services.ai_stubs import ai_pipeline
+from backend.app.nlp.preprocessing import kannada_pipeline
 
 
 class ComplaintService:
@@ -53,7 +54,7 @@ class ComplaintService:
         complaint_id = str(uuid.uuid4())
         complaint = Complaint(
             id=complaint_id,
-            complaint_text=complaint_in.complaint_text.strip(),
+            complaint_text=kannada_pipeline.storage_clean(complaint_in.complaint_text),
             language=complaint_in.language,
             area=complaint_in.area.strip() if complaint_in.area else None,
             ward=complaint_in.ward.strip() if complaint_in.ward else None,
