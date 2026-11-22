@@ -87,14 +87,30 @@ class SemanticDuplicateDetector(BaseAIComponent):
         )
 
 
-class SummarizerStub(BaseAIComponent):
-    """Stub for Bilingual Extractive Summarizer (Replaced in Phase 9)."""
-    def summarize(self, text: str, department: Optional[str] = None, category: Optional[str] = None) -> ComplaintSummaryStub:
-        return ComplaintSummaryStub(
-            summary_en="Not implemented yet.",
-            summary_kn="Not implemented yet.",
-            model_name="stub",
-            model_version="v0.0"
+from backend.app.nlp.summarization.service import summarization_service
+
+
+class BilingualSummarizer(BaseAIComponent):
+    """Bilingual Summarizer combining Kannada TextRank and English structured briefs."""
+    def is_ready(self) -> bool:
+        return True
+
+    def summarize(
+        self,
+        text: str,
+        department: Optional[str] = None,
+        category: Optional[str] = None,
+        ward: Optional[str] = None,
+        area: Optional[str] = None,
+        urgency: Optional[str] = None
+    ) -> ComplaintSummaryStub:
+        return summarization_service.summarize(
+            text=text,
+            department=department,
+            category=category,
+            ward=ward,
+            area=area,
+            urgency=urgency
         )
 
 
@@ -105,7 +121,7 @@ class AIServicePipeline:
         self.category_classifier = BaselineCategoryClassifier()
         self.urgency_predictor = BaselineUrgencyPredictor()
         self.duplicate_detector = SemanticDuplicateDetector()
-        self.summarizer = SummarizerStub()
+        self.summarizer = BilingualSummarizer()
         self.loaded = False
 
     def load_models(self):
@@ -120,7 +136,7 @@ class AIServicePipeline:
         cat = self.category_classifier.predict(text, dept.predicted_class)
         urg = self.urgency_predictor.predict(text)
         dup = self.duplicate_detector.find_duplicates(complaint_id, text, department=dept.predicted_class)
-        summ = self.summarizer.summarize(text, dept.predicted_class, cat.predicted_class)
+        summ = self.summarizer.summarize(text, dept.predicted_class, cat.predicted_class, urgency=urg.predicted_class)
 
         return ComplaintAnalysisResponse(
             complaint_id=complaint_id,
@@ -130,7 +146,7 @@ class AIServicePipeline:
             urgency=urg,
             duplicate=dup,
             summary=summ,
-            note="Baseline TF-IDF + Calibrated LinearSVC models active for department, category, urgency; Semantic Duplicate Detection active."
+            note="All AI components active: Baseline ML (Department, Category, Urgency), Semantic Duplicate Detection, and Bilingual Summarization."
         )
 
 

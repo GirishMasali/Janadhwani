@@ -146,10 +146,13 @@ def test_ai_stubs_integrity_and_interface():
     assert analysis.duplicate.is_duplicate is False
     assert analysis.duplicate.duplicate_status == "Unique complaint."
 
-    # Summarization: Stub until Phase 9
-    assert analysis.summary.summary_en == "Not implemented yet."
-    assert analysis.summary.summary_kn == "Not implemented yet."
-    assert "Semantic Duplicate Detection active" in analysis.note
+    # Summarization: Active in Phase 9
+    assert analysis.summary.summary_en is not None
+    assert "Water" in analysis.summary.summary_en or "water" in analysis.summary.summary_en.lower()
+    # Kannada summary is None for short 1-sentence complaints (< 18 words)
+    assert analysis.summary.summary_kn is None
+    assert "textrank" in analysis.summary.model_name.lower() or "structured" in analysis.summary.model_name.lower()
+    assert "All AI components active" in analysis.note
 
 
 def test_database_and_complaint_lifecycle():

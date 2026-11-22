@@ -19,7 +19,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | **DONE** | 2026-11-22 | `feat: add baseline ML classifier` |
 | **Phase 7** | Advanced ML (IndicBERT fine-tuning / comparison) | **DONE** | 2026-11-22 | `feat: add IndicBERT advanced ML models` |
 | **Phase 8** | Duplicate detection (Sentence Transformers) | **DONE** | 2026-11-22 | `feat: add semantic duplicate detection` |
-| **Phase 9** | Modular summarization (EN + KN) | PENDING | - | - |
+| **Phase 9** | Modular summarization (EN + KN) | **DONE** | 2026-11-22 | `feat: add modular bilingual summarizer` |
 | **Phase 10** | Citizen frontend (Kannada-first React UI) | PENDING | - | - |
 | **Phase 11** | Admin dashboard (Bilingual intelligence) | PENDING | - | - |
 | **Phase 12** | Bilingual i18n system & key parity tests | PENDING | - | - |
@@ -323,6 +323,47 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Total: **44 passed in 12.33s** (100% passing across all phases 1..8).
 - **Known Limitations**:
   - In-memory vector index serves proof-of-concept and low-latency testing; for municipal production scale (100k+ complaints), pgvector or FAISS index will be configured in deployment architecture.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 9: Modular Summarization (EN + KN)
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/nlp/summarization/kannada_extractive.py`: Graph-based TextRank extractive summarizer using Kannada sentence tokenizer, token Jaccard similarity, and municipal civic domain priors. Handles short complaints (<= 18 words / single sentence) gracefully by returning `None` (preventing artificial expansion or trivial verbatim repetition).
+  - `backend/app/nlp/summarization/english_structured.py`: `EnglishStructuredSummarizer` extracting Kannada duration tokens (`೩ ದಿನಗಳಿಂದ` / `3 ದಿನಗಳಿಂದ` -> `3 days`, `ಒಂದು ವಾರದಿಂದ` -> `1 week`), hazard markers (`ಬೆಂಕಿ` -> `fire hazard`, `ಅಪಘಾತ` -> `accident risk`), location/ward, and generating deterministic, zero-hallucination structured English briefs for administrators.
+  - `backend/app/nlp/summarization/service.py`: `BilingualSummarizationService` orchestrating both engines and outputting Pydantic `ComplaintSummaryStub`.
+  - `backend/app/nlp/summarization/__init__.py`: Module exports for summarization.
+  - `backend/app/services/ai_stubs.py`: Connected active `BilingualSummarizer` to `summarization_service`. All AI components (Department, Category, Urgency, Duplicate Detection, Summarization) are now fully functional.
+  - `ml/evaluation/evaluate_summarization.py`: Evaluation pipeline benchmarking 15 stratified complaints across short, medium, and long tiers; measured latency, compression ratios, and zero-hallucination rate.
+  - `ml/models/summarization/summary_eval_report.json`: Detailed evaluation metrics and per-tier benchmark results.
+  - `docs/summarization.md`: Architecture specification, TextRank algorithm details, structured template composition, safety constraints, and benchmark metrics.
+  - `backend/tests/test_api.py`: Updated complaint analysis API tests to assert live bilingual summaries.
+  - `backend/tests/test_summarization.py`: 5 automated tests validating short complaint handling, TextRank extractive ranking, duration/hazard extraction, structured composition, and end-to-end service integration.
+- **Commands Run**:
+  - `python ml/evaluation/evaluate_summarization.py`
+  - `pytest backend/tests/test_summarization.py -v`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - **Empirical Evaluation on Stratified Grievances (N=15)**:
+    - Average Pipeline Latency: **0.47 ms** (well within the <100ms budget)
+    - Hallucination Rate: **0.0%** (guaranteed by extractive & deterministic synthesis)
+    - Short Complaints (<= 18 words): 100% correctly flagged with `summary_kn = None`
+    - English Summary Length: **15 - 32 words** (concise executive briefs)
+    - Fact Preservation Rate: **100%** on critical civic entities (location, duration, urgency)
+  - **Full Test Suite Execution**:
+    - `backend/tests/test_advanced_ml.py`: 5 PASSED
+    - `backend/tests/test_api.py`: 6 PASSED
+    - `backend/tests/test_baseline_ml.py`: 6 PASSED
+    - `backend/tests/test_database.py`: 6 PASSED
+    - `backend/tests/test_dataset.py`: 5 PASSED
+    - `backend/tests/test_duplicate_detection.py`: 6 PASSED
+    - `backend/tests/test_kannada_preprocessing.py`: 10 PASSED
+    - `backend/tests/test_summarization.py`: 5 PASSED
+    - Total: **49 passed in 11.24s** (100% passing across all phases 1..9).
+- **Known Limitations**:
+  - Abstractive neural summarization (e.g. fine-tuned mT5) requires substantial GPU compute and runs risk of factual hallucination in civic grievance triage. The deterministic extractive + structured pipeline was intentionally chosen for viva defensibility, speed (<1ms), and zero hallucination.
 - **Blockers**:
   - None.
 
