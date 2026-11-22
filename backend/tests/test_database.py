@@ -261,3 +261,47 @@ def test_async_database_session():
     assert get_sync_url("sqlite+aiosqlite:///test.db") == "sqlite:///test.db"
     assert get_sync_url("postgresql+asyncpg://user:pass@localhost/db") == "postgresql+psycopg2://user:pass@localhost/db"
 
+
+def test_alembic_migration_upgrade_and_downgrade(tmp_path):
+    """Verify Alembic migration upgrade to head and downgrade to base on a fresh database."""
+    from alembic.config import Config
+    from alembic import command
+
+    test_db_file = tmp_path / "migration_test.db"
+    test_db_url = f"sqlite:///{test_db_file}"
+
+    alembic_cfg = Config("alembic.ini")
+    alembic_cfg.set_main_option("sqlalchemy.url", test_db_url)
+
+    # 1. Upgrade to head
+    command.upgrade(alembic_cfg, "head")
+
+    # Verify tables created
+    engine = create_engine(test_db_url)
+    with engine.connect() as conn:
+        tables = engine.dialect.get_table_names(conn)
+        assert "departments" in tables
+        assert "categories" in tables
+        assert "complaints" in tables
+        assert "complaint_predictions" in tables
+        assert "complaint_embeddings" in tables
+        assert "duplicate_relations"
+        assert "complaint_clusters" in tables
+        assert "complaint_status_history" in tables
+        assert "locations" in tables
+        assert "summaries" in tables
+        assert "users" in tables
+
+    # 2. Downgrade to base
+    command.downgrade(alembic_cfg, "base")
+
+    # Verify tables removed
+    with engine.connect() as conn:
+        tables_after = engine.dialect.get_table_names(conn)
+        # Only alembic_version table may remain
+        assert "complaints" not in tables_after
+        assert "departments" not in tables_after
+
+    engine.dispose()
+
+

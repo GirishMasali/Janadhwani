@@ -25,7 +25,7 @@ target_metadata = Base.metadata
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode."""
-    url = sync_database_url
+    url = config.get_main_option("sqlalchemy.url") or sync_database_url
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -39,8 +39,9 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
+    target_url = config.get_main_option("sqlalchemy.url") or sync_database_url
     configuration = config.get_section(config.config_ini_section) or {}
-    configuration["sqlalchemy.url"] = sync_database_url
+    configuration["sqlalchemy.url"] = target_url
 
     connectable = engine_from_config(
         configuration,

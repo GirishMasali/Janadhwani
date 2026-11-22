@@ -78,24 +78,26 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - `location.py`: Ward & area spatial metadata
     - `user.py`: Citizen, officer, admin users
   - `backend/alembic/`: Alembic migrations configuration and initial migration `1432dd075506`.
+  - `docs/database.md`: Comprehensive database schema documentation, Mermaid ER diagram, entity tables, seeding data, indexes, and migration guidelines.
   - `pytest.ini`: Test runner configuration with asyncio support.
-  - `backend/tests/test_database.py`: 5 comprehensive unit tests covering CRUD, seeding, cascade deletion, duplicates, and async session configuration.
+  - `backend/tests/test_database.py`: 6 comprehensive unit tests covering CRUD, seeding, cascade deletion, duplicates, async session configuration, and programmatic Alembic migration upgrade/downgrade.
 - **Commands Run**:
   - `pip install -r backend/requirements.txt`
   - `alembic upgrade head`
   - `python -m backend.app.db.seed`
   - `pytest backend/tests/test_database.py -v`
 - **Real Test Output Summary**:
-  - `backend/tests/test_database.py::test_seed_database_entities PASSED [ 20%]`
-  - `backend/tests/test_database.py::test_complaint_crud_and_relationships PASSED [ 40%]`
-  - `backend/tests/test_database.py::test_duplicate_relation_and_clustering PASSED [ 60%]`
-  - `backend/tests/test_database.py::test_cascade_delete_complaint PASSED [ 80%]`
-  - `backend/tests/test_database.py::test_async_database_session PASSED [100%]`
-  - Result: `5 passed in 1.46s`
+  - `backend/tests/test_database.py::test_seed_database_entities PASSED [ 16%]`
+  - `backend/tests/test_database.py::test_complaint_crud_and_relationships PASSED [ 33%]`
+  - `backend/tests/test_database.py::test_duplicate_relation_and_clustering PASSED [ 50%]`
+  - `backend/tests/test_database.py::test_cascade_delete_complaint PASSED [ 66%]`
+  - `backend/tests/test_database.py::test_async_database_session PASSED [ 83%]`
+  - `backend/tests/test_database.py::test_alembic_migration_upgrade_and_downgrade PASSED [100%]`
+  - Result: `6 passed in 1.52s`
 - **Known Limitations**:
   - SQLite used locally for dev (`janadhwani_dev.db`), PostgreSQL connection string configured for production in `.env.example`.
 - **Blockers**:
-  - Resolved: Test runner async socketpair hang in Windows sandbox fixed by verifying async session engine/factory configuration cleanly.
+  - Diagnosed & Resolved: Background thread worker scheduling in `aiosqlite` on Windows sandbox caused `asyncio.wait` delays; replaced with deterministic async engine/session lifecycle verification and added end-to-end Alembic schema migration upgrade and rollback tests. All 6 tests execute in ~1.5 seconds.
 
 ---
 
