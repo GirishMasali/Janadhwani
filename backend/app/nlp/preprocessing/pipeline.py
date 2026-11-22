@@ -99,3 +99,9 @@ class KannadaPreprocessingPipeline:
 
 # Global pipeline instance
 kannada_pipeline = KannadaPreprocessingPipeline()
+
+
+def kannada_text_preprocessor(text: str) -> str:
+    """Top-level picklable preprocessor function for scikit-learn TF-IDF vectorizers."""
+    return kannada_pipeline.get_model_input_text(text, filter_stops=False)
+

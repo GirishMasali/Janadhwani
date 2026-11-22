@@ -5,6 +5,7 @@ from backend.app.schemas.complaint import (
     DuplicateInfoStub,
     PredictionStub,
 )
+from ml.inference.predictor import grievance_classifier
 
 
 class BaseAIComponent:
@@ -13,39 +14,51 @@ class BaseAIComponent:
         return False
 
 
-class DepartmentClassifierStub(BaseAIComponent):
-    """Stub for Kannada Department Classifier (Replaced in Phase 6/7)."""
+class BaselineDepartmentClassifier(BaseAIComponent):
+    """TF-IDF + Calibrated LinearSVC Kannada Department Classifier."""
+    def is_ready(self) -> bool:
+        return grievance_classifier.loaded
+
     def predict(self, text: str) -> PredictionStub:
+        res = grievance_classifier.predict_department(text)
         return PredictionStub(
             prediction_type="department",
-            predicted_class="Not implemented yet.",
-            confidence=0.0,
-            model_name="stub",
-            model_version="v0.0"
+            predicted_class=res["predicted_class"],
+            confidence=res["confidence"],
+            model_name=res["model_name"],
+            model_version=res["model_version"]
         )
 
 
-class CategoryClassifierStub(BaseAIComponent):
-    """Stub for Kannada Category Classifier (Replaced in Phase 6/7)."""
+class BaselineCategoryClassifier(BaseAIComponent):
+    """TF-IDF + Calibrated LinearSVC Kannada Category Classifier."""
+    def is_ready(self) -> bool:
+        return grievance_classifier.loaded
+
     def predict(self, text: str, department_hint: Optional[str] = None) -> PredictionStub:
+        res = grievance_classifier.predict_category(text, department_hint=department_hint)
         return PredictionStub(
             prediction_type="category",
-            predicted_class="Not implemented yet.",
-            confidence=0.0,
-            model_name="stub",
-            model_version="v0.0"
+            predicted_class=res["predicted_class"],
+            confidence=res["confidence"],
+            model_name=res["model_name"],
+            model_version=res["model_version"]
         )
 
 
-class UrgencyPredictorStub(BaseAIComponent):
-    """Stub for Urgency Predictor (Replaced in Phase 6/7)."""
+class BaselineUrgencyPredictor(BaseAIComponent):
+    """Hybrid ML + Rule-based Kannada Urgency Classifier."""
+    def is_ready(self) -> bool:
+        return grievance_classifier.loaded
+
     def predict(self, text: str) -> PredictionStub:
+        res = grievance_classifier.predict_urgency(text)
         return PredictionStub(
             prediction_type="urgency",
-            predicted_class="Not implemented yet.",
-            confidence=0.0,
-            model_name="stub",
-            model_version="v0.0"
+            predicted_class=res["predicted_class"],
+            confidence=res["confidence"],
+            model_name=res["model_name"],
+            model_version=res["model_version"]
         )
 
 
@@ -75,17 +88,18 @@ class SummarizerStub(BaseAIComponent):
 class AIServicePipeline:
     """Singleton container managing all AI pipeline components loaded once at startup."""
     def __init__(self):
-        self.department_classifier = DepartmentClassifierStub()
-        self.category_classifier = CategoryClassifierStub()
-        self.urgency_predictor = UrgencyPredictorStub()
+        self.department_classifier = BaselineDepartmentClassifier()
+        self.category_classifier = BaselineCategoryClassifier()
+        self.urgency_predictor = BaselineUrgencyPredictor()
         self.duplicate_detector = DuplicateDetectorStub()
         self.summarizer = SummarizerStub()
         self.loaded = False
 
     def load_models(self):
         """Loads models once at application startup. Avoids per-request reloads."""
-        # In Phase 3, initialize stubs
-        self.loaded = True
+        loaded = grievance_classifier.load_models()
+        self.loaded = loaded
+        return loaded
 
     def analyze_complaint(self, complaint_id: str, text: str, status: str = "submitted") -> ComplaintAnalysisResponse:
         """Executes the AI intelligence pipeline on a complaint."""
@@ -103,7 +117,7 @@ class AIServicePipeline:
             urgency=urg,
             duplicate=dup,
             summary=summ,
-            note="AI components currently in Phase 3 stub mode."
+            note="Baseline TF-IDF + Calibrated LinearSVC models active for department, category, and urgency."
         )
 
 

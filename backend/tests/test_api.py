@@ -117,7 +117,7 @@ def test_complaint_pydantic_validation():
 
 
 def test_ai_stubs_integrity_and_interface():
-    """Verify that all AI components in Phase 3 return 'Not implemented yet.' stubs."""
+    """Verify that Phase 6 baseline ML models predict department, category, and urgency, while duplicates and summary remain stubs."""
     ai_pipeline.load_models()
     assert ai_pipeline.loaded is True
 
@@ -125,24 +125,31 @@ def test_ai_stubs_integrity_and_interface():
     analysis = ai_pipeline.analyze_complaint("test-uuid-1", sample_text)
 
     assert analysis.complaint_id == "test-uuid-1"
+    
+    # Department: Baseline ML predicted
     assert analysis.department.prediction_type == "department"
-    assert analysis.department.predicted_class == "Not implemented yet."
-    assert analysis.department.confidence == 0.0
+    assert analysis.department.predicted_class == "water_supply"
+    assert analysis.department.confidence > 0.5
+    assert any(term in analysis.department.model_name.lower() for term in ["svm", "linear_svc", "tfidf", "baseline"])
 
+    # Category: Baseline ML predicted
     assert analysis.category.prediction_type == "category"
-    assert analysis.category.predicted_class == "Not implemented yet."
-    assert analysis.category.confidence == 0.0
+    assert analysis.category.predicted_class == "no_supply"
+    assert analysis.category.confidence > 0.3
 
+    # Urgency: Baseline ML predicted (Medium / High)
     assert analysis.urgency.prediction_type == "urgency"
-    assert analysis.urgency.predicted_class == "Not implemented yet."
-    assert analysis.urgency.confidence == 0.0
+    assert analysis.urgency.predicted_class in ["low", "medium", "high", "critical"]
+    assert analysis.urgency.confidence > 0.0
 
+    # Duplicate detection: Stub until Phase 8
     assert analysis.duplicate.is_duplicate is False
     assert analysis.duplicate.duplicate_status == "Not implemented yet."
 
+    # Summarization: Stub until Phase 9
     assert analysis.summary.summary_en == "Not implemented yet."
     assert analysis.summary.summary_kn == "Not implemented yet."
-    assert "Phase 3 stub mode" in analysis.note
+    assert "Baseline TF-IDF + Calibrated LinearSVC models active" in analysis.note
 
 
 def test_database_and_complaint_lifecycle():

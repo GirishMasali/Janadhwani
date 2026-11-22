@@ -16,7 +16,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 3** | Backend API (FastAPI, schemas, stubs) | **DONE** | 2026-11-22 | `d563e39` |
 | **Phase 4** | Kannada preprocessing pipeline | **DONE** | 2026-11-22 | `a90acab` |
 | **Phase 5** | Academic Dataset & pair validation | **DONE** | 2026-11-22 | `feat: add Kannada academic dataset` |
-| **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | PENDING | - | - |
+| **Phase 6** | Baseline ML (TF-IDF + SVM, Naive Bayes) | **DONE** | 2026-11-22 | `feat: add baseline ML classifier` |
 | **Phase 7** | Advanced ML (IndicBERT fine-tuning / comparison) | PENDING | - | - |
 | **Phase 8** | Duplicate detection (Sentence Transformers) | PENDING | - | - |
 | **Phase 9** | Modular summarization (EN + KN) | PENDING | - | - |
@@ -201,6 +201,46 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
   - Total Suite: `27 passed in 3.04s`
 - **Known Limitations**:
   - Dataset size is 283 manually authored academic records suitable for final-year project proof-of-concept; production municipal scale would encompass hundreds of thousands of records.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 6: Baseline ML (TF-IDF + LinearSVC, Naive Bayes)
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `ml/training/train_baseline.py`: Multi-target training pipeline featuring word (1-2) and subword character n-grams (2-5) TF-IDF feature extraction with `CalibratedClassifierCV(LinearSVC)` and `MultinomialNB` for Department, Category, and Urgency tasks. Generates serialized joblib models under `ml/models/`.
+  - `ml/evaluation/evaluate_baseline.py`: Rigorous evaluation script assessing accuracy, macro/weighted precision, recall, and F1 across the held-out test split (43 samples). Outputs classification reports, confusion matrix JSONs, PNG heatmaps, `metadata.json`, and comprehensive markdown documentation.
+  - `ml/inference/predictor.py`: `KannadaGrievanceClassifier` inference engine supporting dynamic model loading, real-time prediction, confidence scoring, category prediction with optional department priors, and hybrid urgency classification with safety override rules for life-threatening civic emergencies (fires, fallen live power lines, contaminated water outbreaks).
+  - `backend/app/nlp/preprocessing/pipeline.py`: Added top-level pickle-compatible `kannada_text_preprocessor()` for scikit-learn pipeline serialization.
+  - `backend/app/services/ai_stubs.py`: Wired real `BaselineDepartmentClassifier`, `BaselineCategoryClassifier`, and `BaselineUrgencyPredictor` to the active baseline models while preserving Phase 8 duplicate and Phase 9 summarizer stubs.
+  - `docs/ml.md`: Complete documentation of ML architecture, feature extraction, cross-validation, baseline comparison (Calibrated LinearSVC vs MultinomialNB), per-class metrics, confusion matrices, and hybrid safety rules.
+  - `backend/tests/test_api.py`: Updated AI pipeline analysis assertion to verify live baseline predictions on Kannada complaints.
+  - `backend/tests/test_baseline_ml.py`: 6 automated unit tests validating model loading, metadata integrity, multi-class department prediction, fine-grained category prediction, hybrid urgency classification with critical safety overrides, real-time latency budget (< 50ms), and empty/whitespace fallback handling.
+- **Commands Run**:
+  - `python ml/training/train_baseline.py`
+  - `python ml/evaluation/evaluate_baseline.py`
+  - `pytest backend/tests/test_baseline_ml.py -v`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - **Department Classification (7 classes, Test Split N=43)**:
+    - Calibrated LinearSVC: **Accuracy = 93.02%**, Macro F1 = 0.8982, Weighted F1 = 0.9280
+    - Multinomial Naive Bayes: Accuracy = 90.70%, Macro F1 = 0.8804, Weighted F1 = 0.9047
+  - **Category Classification (24 classes, Test Split N=43)**:
+    - Calibrated LinearSVC: **Accuracy = 86.05%**, Macro F1 = 0.8029, Weighted F1 = 0.8736
+    - Multinomial Naive Bayes: Accuracy = 79.07%, Macro F1 = 0.7621, Weighted F1 = 0.8078
+  - **Urgency Classification (4 classes, Test Split N=43)**:
+    - Calibrated LinearSVC: **Accuracy = 79.07%**, Macro F1 = 0.7690, Weighted F1 = 0.7859
+    - Multinomial Naive Bayes: Accuracy = 79.07%, Macro F1 = 0.7706, Weighted F1 = 0.7852
+  - **Full Test Suite Execution**:
+    - `backend/tests/test_api.py`: 6 PASSED
+    - `backend/tests/test_baseline_ml.py`: 6 PASSED
+    - `backend/tests/test_database.py`: 6 PASSED
+    - `backend/tests/test_dataset.py`: 5 PASSED
+    - `backend/tests/test_kannada_preprocessing.py`: 10 PASSED
+    - Total: **33 passed in 8.82s** (100% passing across all phases 1..6).
+- **Known Limitations**:
+  - TF-IDF + n-grams captures lexical and subword cues effectively but lacks deep contextual semantics for complex syntactic structures. Transformer-based IndicBERT fine-tuning will be evaluated and benchmarked in Phase 7.
 - **Blockers**:
   - None.
 

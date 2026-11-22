@@ -1,0 +1,84 @@
+{
+  "accuracy": 0.9302,
+  "precision_macro": 0.9478,
+  "precision_weighted": 0.9406,
+  "recall_macro": 0.8796,
+  "recall_weighted": 0.9302,
+  "f1_macro": 0.8982,
+  "f1_weighted": 0.928,
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8
+    ]
+  ],
+  "labels": [
+    "electricity",
+    "other",
+    "public_transport",
+    "roads",
+    "sanitation",
+    "street_lights",
+    "water_supply"
+  ],
+  "sample_count": 43
+}
