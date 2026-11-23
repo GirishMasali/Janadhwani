@@ -47,6 +47,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.lang = language;
   }, [language]);
 
+  // Cross-tab storage synchronization
+  useEffect(() => {
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && (e.newValue === 'kn' || e.newValue === 'en')) {
+        setLanguageState(e.newValue);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
   const t = (key: TranslationKey, params?: Record<string, string | number>): string => {
     const dict = (language === 'kn' ? kn : en) as Record<string, string>;
     const defaultDict = kn as Record<string, string>;
