@@ -108,16 +108,8 @@ export const SubmitComplaintPage: React.FC = () => {
 
   const handleVoiceTranscribe = (text: string) => {
     if (!text || !text.trim()) return;
-    const cleanNew = text.trim();
-    setComplaintText((prev) => {
-      const cleanPrev = prev.trim();
-      if (!cleanPrev) return cleanNew;
-      // If the incoming text already contains the previous text, use the fresh complete sentence
-      if (cleanNew.startsWith(cleanPrev) || cleanNew.includes(cleanPrev)) {
-        return cleanNew;
-      }
-      return `${cleanPrev} ${cleanNew}`;
-    });
+    // Replace complaint text with the freshly spoken sentence
+    setComplaintText(text.trim());
   };
 
   const handleQuickChip = (chipText: string) => {
@@ -294,6 +286,21 @@ export const SubmitComplaintPage: React.FC = () => {
                 />
                 <div className="form-help-row">
                   <span className="char-count">{complaintText.length} ಅಕ್ಷರಗಳು</span>
+                  {complaintText.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setComplaintText('');
+                        setArea('');
+                        setAutoDetectedLoc(null);
+                      }}
+                      className="text-xs text-rose-600 hover:text-rose-700 font-medium underline cursor-pointer"
+                      style={{ marginLeft: 'auto', background: 'none', border: 'none' }}
+                      data-testid="clear-text-btn"
+                    >
+                      {language === 'kn' ? '🗑️ ಪಠ್ಯ ಅಳಿಸಿ' : '🗑️ Clear Text'}
+                    </button>
+                  )}
                   <span className="ai-hint">⚡ AI ನೇರವಾಗಿ ಕನ್ನಡದಲ್ಲೇ ವರ್ಗೀಕರಿಸುತ್ತದೆ</span>
                 </div>
                 {autoDetectedLoc && (
