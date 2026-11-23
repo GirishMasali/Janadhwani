@@ -7,6 +7,7 @@ import { UrgencyDonutChart } from '../components/admin/UrgencyDonutChart';
 import { ComplaintsTable } from '../components/admin/ComplaintsTable';
 import { ComplaintDetailModal } from '../components/admin/ComplaintDetailModal';
 import { DuplicateClustersView } from '../components/admin/DuplicateClustersView';
+import { LocationHotspotsView } from '../components/admin/LocationHotspotsView';
 import { adminApi } from '../services/adminApi';
 import {
   DashboardSummary,
@@ -20,7 +21,7 @@ import { Complaint, ComplaintStatus } from '../types';
 export const AdminDashboardPage: React.FC = () => {
   const { language, t } = useLanguage();
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'complaints' | 'clusters'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'complaints' | 'clusters' | 'locations'>('overview');
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [departmentStats, setDepartmentStats] = useState<DepartmentStats | null>(null);
   const [urgencyStats, setUrgencyStats] = useState<UrgencyStats | null>(null);
@@ -126,6 +127,14 @@ export const AdminDashboardPage: React.FC = () => {
           >
             🔗 {t('admin_tab_clusters')} ({duplicateStats?.total_clusters || 6})
           </button>
+          <button
+            type="button"
+            className={`admin-tab-btn ${activeTab === 'locations' ? 'active' : ''}`}
+            onClick={() => setActiveTab('locations')}
+            data-testid="tab-locations"
+          >
+            📍 {t('admin_tab_locations')}
+          </button>
         </div>
 
         {/* Tab 1: Overview & Analytics */}
@@ -179,6 +188,13 @@ export const AdminDashboardPage: React.FC = () => {
         {activeTab === 'clusters' && (
           <div className="tab-pane-clusters">
             <DuplicateClustersView stats={duplicateStats} />
+          </div>
+        )}
+
+        {/* Tab 4: Ward Hotspots & Spatial Analytics */}
+        {activeTab === 'locations' && (
+          <div className="tab-pane-locations">
+            <LocationHotspotsView />
           </div>
         )}
       </main>

@@ -144,4 +144,11 @@ export const en = {
   th_cluster_count: 'Grouped Reports',
   th_cluster_ward: 'Ward / Area',
   btn_batch_resolve: 'Batch Action',
+
+  // Location Hotspots & Spatial Analytics
+  admin_tab_locations: 'Ward Hotspots',
+  hotspots_title: 'Ward-Level Grievance Density & Hotspots',
+  hotspots_subtitle: 'Spatial severity index and chronic recurring infrastructure failure analysis across BBMP wards.',
+  th_severity_index: 'Severity Index',
+  chronic_badge: 'Chronic Failure',
 };

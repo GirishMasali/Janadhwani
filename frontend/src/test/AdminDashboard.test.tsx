@@ -186,4 +186,19 @@ describe('Janadhwani Admin Intelligence Dashboard (Phase 11)', () => {
       screen.getByText('8 reports')
     ).toBeInTheDocument();
   });
+
+  it('switches to ward hotspots tab and renders spatial severity hotspots', async () => {
+    render(<App />);
+
+    const tabLocations = screen.getByTestId('tab-locations');
+    fireEvent.click(tabLocations);
+
+    const hotspotsView = await screen.findByTestId('location-hotspots-view');
+    expect(hotspotsView).toBeInTheDocument();
+
+    // Verify hotspot cards and chronic flags
+    expect(screen.getByTestId('hotspot-card-0')).toBeInTheDocument();
+    expect(screen.getAllByTestId('chronic-tag').length).toBeGreaterThan(0);
+    expect(screen.getByText(/Bellandur/i)).toBeInTheDocument();
+  });
 });

@@ -23,7 +23,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 10** | Citizen frontend (Kannada-first React UI) | **DONE** | 2026-11-22 | `feat: implement citizen frontend with Kannada-first UI` |
 | **Phase 11** | Admin dashboard (Bilingual intelligence) | **DONE** | 2026-11-22 | `feat: implement bilingual admin intelligence dashboard` |
 | **Phase 12** | Bilingual i18n system & key parity tests | **DONE** | 2026-11-23 | `feat: add bilingual i18n parity validation and persistence` |
-| **Phase 13** | Location analytics & recurring issues | PENDING | - | - |
+| **Phase 13** | Location analytics & recurring issues | **DONE** | 2026-11-23 | `feat: add location analytics and recurring civic issue hot-spots` |
 | **Phase 14** | Kannada voice input & STT integration | PENDING | - | - |
 | **Phase 15** | End-to-end integration & pipeline wiring | PENDING | - | - |
 | **Phase 16** | Comprehensive testing suite & coverage | PENDING | - | - |
@@ -502,6 +502,53 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Total: **49 passed in 13.84s** (100% passing across all backend modules).
 - **Known Limitations**:
   - Pluralization rules in Kannada (e.g. `ದಿನ / ದಿನಗಳು`) are handled via explicit structured strings or conditional templates rather than complex ICU MessageFormat syntax, keeping the viva explanation lightweight and completely explainable.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 13: Location Analytics & Recurring Issues
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/nlp/preprocessing/location_extractor.py`: Built-in gazetteer and Kannada entity extractor handling morphological inflections (`ನಲ್ಲಿ`, `ಯಿಂದ`, `ಗೆ`, `ದ`, `ರಲ್ಲಿ`), ward numbers, and spatial centroids for Bengaluru BBMP wards (Bellandur, HSR Layout, Varthur, Domlur, Doddanekkundi, J.P. Nagar, Hemmigepura, Marathahalli, Whitefield, Koramangala).
+  - `backend/app/services/location_service.py`: Spatial analytics service computing the Hotspot Severity Index ($S = \text{Total} \times 1.0 + \text{Critical} \times 3.0 + \text{High} \times 1.5$), flagging chronic recurring failures, and exporting GIS-compatible GeoJSON `FeatureCollection`.
+  - `backend/app/api/v1/endpoints/locations.py`: REST endpoints `/api/locations/hotspots`, `/api/locations/geojson`, `/api/locations/wards`, and `/api/locations/extract`.
+  - `backend/app/api/v1/api.py`: Registered `locations` router with prefix `/locations`.
+  - `backend/app/services/complaint_service.py`: Automated location entity extraction during complaint creation, populating `ward`, `area`, `latitude`, and `longitude` from citizen text when omitted.
+  - `frontend/src/components/admin/LocationHotspotsView.tsx`: Interactive admin geospatial visualizer displaying ranked ward distress cards, severity meters, and chronic problem indicators.
+  - `frontend/src/pages/AdminDashboardPage.tsx`: Added `admin_tab_locations` ("Ward Hotspots") navigation tab and pane.
+  - `frontend/src/i18n/kn.ts` & `frontend/src/i18n/en.ts`: Added bilingual location intelligence keys preserving 100% key parity.
+  - `frontend/src/index.css`: Appended styles for hotspot cards, chronic tags, and severity meters.
+  - `backend/tests/test_location_analytics.py`: 5 automated tests validating entity extraction, ward hotspot aggregation, GeoJSON export, REST endpoints, and auto-location extraction during complaint creation.
+  - `frontend/src/test/AdminDashboard.test.tsx`: Added test verifying the ward hotspots view tab and chronic tag rendering.
+  - `docs/location_analytics.md`: Comprehensive documentation covering Kannada morphological handling, gazetteer centroids, Hotspot Severity formula, and GeoJSON integration.
+- **Commands Run**:
+  - `pytest backend/tests/test_location_analytics.py -v`
+  - `cd frontend ; npm test`
+  - `cd frontend ; npm run build`
+  - `pytest -v`
+- **Real Test Output Summary**:
+  - **Backend Location Analytics Tests (`test_location_analytics.py`)**:
+    - `test_kannada_location_extraction_gazetteer`: PASSED
+    - `test_ward_hotspots_aggregation_and_severity`: PASSED
+    - `test_geojson_feature_collection`: PASSED
+    - `test_api_locations_endpoints`: PASSED
+    - `test_complaint_auto_location_extraction_lifecycle`: PASSED
+    - Result: **5 passed in 9.79s**.
+  - **Total Backend Test Suite (`pytest -v`)**:
+    - Total: **54 passed in 12.13s** (100% passing across all backend modules).
+  - **Total Frontend Test Suite (`vitest run`)**:
+    - `src/test/i18n.test.ts`: 6 PASSED
+    - `src/test/AdminDashboard.test.tsx`: 8 PASSED
+    - `src/test/CitizenWorkflow.test.tsx`: 7 PASSED
+    - Total: **21 passed across 3 test files in 11.16s**.
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-z8u5iaNY.css`: 31.08 kB
+    - `dist/assets/index-DXw2sMTk.js`: 231.97 kB
+    - Result: **Built in 691ms with 0 type errors**.
+- **Known Limitations**:
+  - Gazetteer currently focuses on Greater Bengaluru (BBMP); additional Karnataka district municipal council coordinates (Mysuru, Hubballi-Dharwad, Mangaluru) can be added to the gazetteer config without changing core architecture.
 - **Blockers**:
   - None.
 

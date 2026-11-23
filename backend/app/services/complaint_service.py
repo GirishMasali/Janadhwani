@@ -52,15 +52,34 @@ class ComplaintService:
         cls, db: AsyncSession, complaint_in: ComplaintCreate
     ) -> ComplaintResponse:
         complaint_id = str(uuid.uuid4())
+
+        # Resolve location from inputs or extract from Kannada text
+        ward_val = complaint_in.ward.strip() if complaint_in.ward else None
+        area_val = complaint_in.area.strip() if complaint_in.area else None
+        lat_val = complaint_in.latitude
+        lon_val = complaint_in.longitude
+
+        if not ward_val or not lat_val:
+            from backend.app.nlp.preprocessing.location_extractor import kannada_location_extractor
+            extracted = kannada_location_extractor.extract_from_text(complaint_in.complaint_text)
+            if extracted:
+                if not ward_val and extracted.ward_name_en:
+                    ward_val = extracted.ward_name_en
+                if not area_val and extracted.area_en:
+                    area_val = extracted.area_en
+                if not lat_val and extracted.latitude:
+                    lat_val = extracted.latitude
+                    lon_val = extracted.longitude
+
         complaint = Complaint(
             id=complaint_id,
             complaint_text=kannada_pipeline.storage_clean(complaint_in.complaint_text),
             language=complaint_in.language,
-            area=complaint_in.area.strip() if complaint_in.area else None,
-            ward=complaint_in.ward.strip() if complaint_in.ward else None,
+            area=area_val,
+            ward=ward_val,
             address=complaint_in.address.strip() if complaint_in.address else None,
-            latitude=complaint_in.latitude,
-            longitude=complaint_in.longitude,
+            latitude=lat_val,
+            longitude=lon_val,
             citizen_name=complaint_in.citizen_name.strip() if complaint_in.citizen_name else None,
             citizen_contact=complaint_in.citizen_contact.strip() if complaint_in.citizen_contact else None,
             status="submitted",

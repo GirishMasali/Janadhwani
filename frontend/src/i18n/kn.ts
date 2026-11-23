@@ -144,4 +144,11 @@ export const kn = {
   th_cluster_count: 'ಒಟ್ಟು ದೂರುಗಳು',
   th_cluster_ward: 'ವಾರ್ಡ್ / ಸ್ಥಳ',
   btn_batch_resolve: 'ಗುಂಪಾಗಿ ಪರಿಹರಿಸಿ',
+
+  // Location Hotspots & Spatial Analytics
+  admin_tab_locations: 'ವಾರ್ಡ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',
+  hotspots_title: 'ನಗರ ಪ್ರದೇಶವಾರು ದೂರು ಸಾಂದ್ರತೆ & ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',
+  hotspots_subtitle: 'ಬೆಂಗಳೂರು ಮಹಾನಗರ ಪಾಲಿಕೆಯ ವಾರ್ಡ್‌ವಾರು ದೂರು ತೀವ್ರತೆ ಮತ್ತು ನಿರಂತರ ವೈಫಲ್ಯ ಪ್ರದೇಶಗಳ ವಿಶ್ಲೇಷಣೆ.',
+  th_severity_index: 'ತೀವ್ರತೆಯ ಸೂಚ್ಯಂಕ',
+  chronic_badge: 'ನಿರಂತರ ಸಮಸ್ಯೆ',
 };
