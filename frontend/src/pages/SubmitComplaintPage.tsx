@@ -8,13 +8,22 @@ import { api, createClientFallbackAnalysis } from '../services/api';
 import { Complaint, ComplaintAnalysis } from '../types';
 
 const WARDS = [
-  { id: '150', name_en: 'Ward 150 - Bellandur', name_kn: 'ವಾರ್ಡ್ ೧೫೦ - ಬೆಳ್ಳಂದೂರು' },
+  { id: '153', name_en: 'Ward 153 - Jayanagar', name_kn: 'ವಾರ್ಡ್ ೧೫೩ - ಜಯನಗರ' },
+  { id: '107', name_en: 'Ward 107 - Rajajinagar', name_kn: 'ವಾರ್ಡ್ ೧೦೭ - ರಾಜಾಜಿನಗರ' },
+  { id: '65', name_en: 'Ward 65 - Malleshwaram', name_kn: 'ವಾರ್ಡ್ ೬೫ - ಮಲ್ಲೇಶ್ವರಂ' },
+  { id: '114', name_en: 'Ward 114 - Indiranagar', name_kn: 'ವಾರ್ಡ್ ೧೧೪ - ಇಂದಿರಾನಗರ' },
+  { id: '151', name_en: 'Ward 151 - Koramangala', name_kn: 'ವಾರ್ಡ್ ೧೫೧ - ಕೋರಮಂಗಲ' },
   { id: '174', name_en: 'Ward 174 - HSR Layout', name_kn: 'ವಾರ್ಡ್ ೧೭೪ - ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್' },
+  { id: '150', name_en: 'Ward 150 - Bellandur', name_kn: 'ವಾರ್ಡ್ ೧೫೦ - ಬೆಳ್ಳಂದೂರು' },
+  { id: '92', name_en: 'Ward 92 - Shivajinagar', name_kn: 'ವಾರ್ಡ್ ೯೨ - ಶಿವಾಜಿನಗರ' },
   { id: '149', name_en: 'Ward 149 - Varthur', name_kn: 'ವಾರ್ಡ್ ೧೪೯ - ವರ್ತೂರು' },
   { id: '112', name_en: 'Ward 112 - Domlur', name_kn: 'ವಾರ್ಡ್ ೧೧೨ - ದೊಮ್ಮಲೂರು' },
   { id: '85', name_en: 'Ward 85 - Doddanekkundi', name_kn: 'ವಾರ್ಡ್ ೮೫ - ದೊಡ್ಡನೆಕ್ಕುಂದಿ' },
   { id: '177', name_en: 'Ward 177 - J.P. Nagar', name_kn: 'ವಾರ್ಡ್ ೧೭೭ - ಜೆ.ಪಿ. ನಗರ' },
   { id: '198', name_en: 'Ward 198 - Hemmigepura', name_kn: 'ವಾರ್ಡ್ ೧೯೮ - ಹೆಮ್ಮಿಗೆಪುರ' },
+  { id: '21', name_en: 'Ward 21 - Hebbal', name_kn: 'ವಾರ್ಡ್ ೨೧ - ಹೆಬ್ಬಾಳ' },
+  { id: '4', name_en: 'Ward 4 - Yelahanka', name_kn: 'ವಾರ್ಡ್ ೪ - ಯಲಹಂಕ' },
+  { id: '176', name_en: 'Ward 176 - BTM Layout', name_kn: 'ವಾರ್ಡ್ ೧೭೬ - ಬಿಟಿಎಂ ಲೇಔಟ್' },
 ];
 
 export const SubmitComplaintPage: React.FC = () => {
@@ -22,8 +31,9 @@ export const SubmitComplaintPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [complaintText, setComplaintText] = useState('');
-  const [selectedWard, setSelectedWard] = useState('150');
+  const [selectedWard, setSelectedWard] = useState('153');
   const [area, setArea] = useState('');
+  const [autoDetectedLoc, setAutoDetectedLoc] = useState<string | null>(null);
   const [duration, setDuration] = useState('2_3_days');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -34,6 +44,54 @@ export const SubmitComplaintPage: React.FC = () => {
   // Success state
   const [submittedComplaint, setSubmittedComplaint] = useState<Complaint | null>(null);
   const [copied, setCopied] = useState(false);
+
+  // Auto-detect locality from Kannada text
+  useEffect(() => {
+    const textLower = complaintText.toLowerCase();
+    if (/ಜಯನಗರ|jayanagar/i.test(textLower)) {
+      setSelectedWard('153');
+      setArea('Jayanagar');
+      setAutoDetectedLoc('ಜಯನಗರ (Jayanagar - Ward 153)');
+    } else if (/ರಾಜಾಜಿನಗರ|rajajinagar/i.test(textLower)) {
+      setSelectedWard('107');
+      setArea('Rajajinagar');
+      setAutoDetectedLoc('ರಾಜಾಜಿನಗರ (Rajajinagar - Ward 107)');
+    } else if (/ಮಲ್ಲೇಶ್ವರಂ|ಮಲ್ಲೇಶ್ವರ|malleshwaram/i.test(textLower)) {
+      setSelectedWard('65');
+      setArea('Malleshwaram');
+      setAutoDetectedLoc('ಮಲ್ಲೇಶ್ವರಂ (Malleshwaram - Ward 65)');
+    } else if (/ಇಂದಿರಾನಗರ|indiranagar/i.test(textLower)) {
+      setSelectedWard('114');
+      setArea('Indiranagar');
+      setAutoDetectedLoc('ಇಂದಿರಾನಗರ (Indiranagar - Ward 114)');
+    } else if (/ಕೋರಮಂಗಲ|koramangala/i.test(textLower)) {
+      setSelectedWard('151');
+      setArea('Koramangala');
+      setAutoDetectedLoc('ಕೋರಮಂಗಲ (Koramangala - Ward 151)');
+    } else if (/ಎಚ್‌ಎಸ್‌ಆರ್|hsr/i.test(textLower)) {
+      setSelectedWard('174');
+      setArea('HSR Layout');
+      setAutoDetectedLoc('HSR Layout (Ward 174)');
+    } else if (/ಬೆಳ್ಳಂದೂರು|bellandur/i.test(textLower)) {
+      setSelectedWard('150');
+      setArea('Bellandur');
+      setAutoDetectedLoc('ಬೆಳ್ಳಂದೂರು (Bellandur - Ward 150)');
+    } else if (/ಶಿವಾಜಿನಗರ|shivajinagar/i.test(textLower)) {
+      setSelectedWard('92');
+      setArea('Shivajinagar');
+      setAutoDetectedLoc('ಶಿವಾಜಿನಗರ (Shivajinagar - Ward 92)');
+    } else if (/ಹೆಬ್ಬಾಳ|hebbal/i.test(textLower)) {
+      setSelectedWard('21');
+      setArea('Hebbal');
+      setAutoDetectedLoc('ಹೆಬ್ಬಾಳ (Hebbal - Ward 21)');
+    } else if (/ಯಲಹಂಕ|yelahanka/i.test(textLower)) {
+      setSelectedWard('4');
+      setArea('Yelahanka');
+      setAutoDetectedLoc('ಯಲಹಂಕ (Yelahanka - Ward 4)');
+    } else {
+      setAutoDetectedLoc(null);
+    }
+  }, [complaintText]);
 
   // Debounced live AI feedback
   useEffect(() => {
@@ -228,6 +286,15 @@ export const SubmitComplaintPage: React.FC = () => {
                   <span className="char-count">{complaintText.length} ಅಕ್ಷರಗಳು</span>
                   <span className="ai-hint">⚡ AI ನೇರವಾಗಿ ಕನ್ನಡದಲ್ಲೇ ವರ್ಗೀಕರಿಸುತ್ತದೆ</span>
                 </div>
+                {autoDetectedLoc && (
+                  <div className="mt-2 py-1 px-2.5 bg-emerald-50 border border-emerald-300 rounded text-xs text-emerald-800 flex items-center gap-1.5 font-medium">
+                    <span>📍</span>
+                    <span>
+                      {language === 'kn' ? 'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಯಾದ ಪ್ರದೇಶ:' : 'Auto-detected location:'}{' '}
+                      <strong>{autoDetectedLoc}</strong>
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Ward and Area selection */}

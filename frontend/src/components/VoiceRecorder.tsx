@@ -18,6 +18,8 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
+  const recognitionRef = useRef<any>(null);
+  const speechTranscribedRef = useRef<string>('');
 
   useEffect(() => {
     if (isRecording) {
@@ -39,6 +41,39 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
   const startRecording = async () => {
     setPermissionError(null);
     audioChunksRef.current = [];
+    speechTranscribedRef.current = '';
+
+    // Initialize native browser speech recognition for live Kannada (kn-IN)
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'kn-IN';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onresult = (event: any) => {
+          let text = '';
+          for (let i = 0; i < event.results.length; ++i) {
+            text += event.results[i][0].transcript;
+          }
+          if (text.trim()) {
+            speechTranscribedRef.current = text.trim();
+            onTranscribe(text.trim());
+          }
+        };
+
+        recognition.onerror = (e: any) => {
+          console.warn('Native speech recognition notice:', e);
+        };
+
+        recognition.start();
+        recognitionRef.current = recognition;
+      } catch (err) {
+        console.warn('Could not start native speech recognition:', err);
+      }
+    }
 
     try {
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -72,6 +107,21 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
   const stopRecording = async () => {
     setIsRecording(false);
     setIsProcessing(true);
+
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // ignore
+      }
+      recognitionRef.current = null;
+    }
+
+    // If native speech recognition already captured real Kannada words, finish immediately
+    if (speechTranscribedRef.current && speechTranscribedRef.current.trim()) {
+      setIsProcessing(false);
+      return;
+    }
 
     try {
       // If MediaRecorder is running, stop it and collect blob

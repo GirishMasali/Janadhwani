@@ -9,12 +9,26 @@ interface ComplaintDetailModalProps {
   onSaveStatus: (id: string, newStatus: ComplaintStatus, notes: string) => Promise<void>;
 }
 
+function formatRegistrationDate(isoString?: string | null, lang: string = 'en'): string {
+  const d = isoString ? new Date(isoString) : new Date();
+  if (isNaN(d.getTime())) return isoString || '';
+  return d.toLocaleString(lang === 'kn' ? 'kn-IN' : 'en-IN', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+}
+
 export const ComplaintDetailModal: React.FC<ComplaintDetailModalProps> = ({
   complaint,
   onClose,
   onSaveStatus,
 }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [selectedStatus, setSelectedStatus] = useState<ComplaintStatus>(
     complaint?.status || 'registered'
   );
@@ -66,6 +80,58 @@ export const ComplaintDetailModal: React.FC<ComplaintDetailModalProps> = ({
               ✓ {t('status_updated_success')}
             </div>
           )}
+
+          {/* Registration Date & Time + Locality Metadata Banner */}
+          <div
+            className="registration-meta-strip"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '12px',
+              padding: '10px 14px',
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '8px',
+              marginBottom: '16px',
+              fontSize: '13px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontWeight: 600, color: '#334155' }}>
+                {language === 'kn' ? '📅 ನೋಂದಾಯಿತ ದಿನ & ಸಮಯ:' : '📅 Registered Date & Time:'}
+              </span>
+              <span
+                style={{
+                  backgroundColor: '#ffffff',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #cbd5e1',
+                  color: '#0f172a',
+                  fontWeight: 600,
+                }}
+              >
+                {formatRegistrationDate(complaint.created_at, language)}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontWeight: 600, color: '#334155' }}>
+                {language === 'kn' ? '📍 ಸ್ಥಳ / ಪ್ರದೇಶ:' : '📍 Ward & Locality:'}
+              </span>
+              <span
+                style={{
+                  backgroundColor: '#ffffff',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #cbd5e1',
+                  color: '#0f172a',
+                  fontWeight: 600,
+                }}
+              >
+                {complaint.ward || 'Bengaluru'} {complaint.area ? `(${complaint.area})` : ''}
+              </span>
+            </div>
+          </div>
 
           {/* Section 1: Original Grievance Text */}
           <div className="modal-section">

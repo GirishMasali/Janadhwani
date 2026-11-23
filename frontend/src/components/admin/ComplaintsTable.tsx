@@ -124,6 +124,16 @@ export const ComplaintsTable: React.FC<ComplaintsTableProps> = ({
                   >
                     <td className="cell-id">
                       <span className="code-badge">{c.tracking_id || c.id}</span>
+                      {c.created_at && (
+                        <span className="cell-date-sub" style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '2px' }}>
+                          {new Date(c.created_at).toLocaleDateString(language === 'kn' ? 'kn-IN' : 'en-IN', {
+                            month: 'short',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      )}
                       {c.analysis?.duplicate_info?.is_duplicate && (
                         <span className="duplicate-tag" title="Duplicate cluster member">
                           🔗 Clustered

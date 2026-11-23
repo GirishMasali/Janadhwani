@@ -60,17 +60,23 @@ class ComplaintService:
         lat_val = complaint_in.latitude
         lon_val = complaint_in.longitude
 
-        if not ward_val or not lat_val:
-            from backend.app.nlp.preprocessing.location_extractor import kannada_location_extractor
-            extracted = kannada_location_extractor.extract_from_text(cleaned_text)
-            if extracted:
-                if not ward_val and extracted.ward_name_en:
-                    ward_val = extracted.ward_name_en
-                if not area_val and extracted.area_en:
-                    area_val = extracted.area_en
-                if not lat_val and extracted.latitude:
-                    lat_val = extracted.latitude
-                    lon_val = extracted.longitude
+        from backend.app.nlp.preprocessing.location_extractor import kannada_location_extractor
+        extracted = kannada_location_extractor.extract_from_text(cleaned_text)
+        if extracted:
+            # If text explicitly mentions a specific locality (like Jayanagar, Rajajinagar),
+            # prioritize the extracted locality over the form's default ward
+            if not area_val or (ward_val and "150" in ward_val and extracted.ward_number != "150"):
+                ward_val = extracted.ward_name_en
+                area_val = extracted.area_en
+                lat_val = extracted.latitude
+                lon_val = extracted.longitude
+            elif not ward_val:
+                ward_val = extracted.ward_name_en
+                area_val = extracted.area_en
+                lat_val = extracted.latitude
+                lon_val = extracted.longitude
+        elif not ward_val:
+            ward_val = "Ward 150 - Bellandur"
 
         # 2. Execute Multi-Task AI Intelligence Pipeline
         ai_analysis = ai_pipeline.analyze_complaint(
