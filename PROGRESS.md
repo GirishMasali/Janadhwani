@@ -27,7 +27,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 14** | Kannada voice input & STT integration | **DONE** | 2026-11-23 | `feat: add Kannada speech-to-text transcription service and voice input pipeline` |
 | **Phase 15** | End-to-end integration & pipeline wiring | **DONE** | 2026-11-23 | `feat: wire end-to-end AI intelligence pipeline into complaint lifecycle` |
 | **Phase 16** | Comprehensive testing suite & coverage | **DONE** | 2026-11-23 | `feat: add comprehensive test suite and coverage reporting` |
-| **Phase 17** | Docker containerization & orchestration | PENDING | - | - |
+| **Phase 17** | Docker containerization & orchestration | **DONE** | 2026-11-23 | `feat: add multi-stage Docker containerization and Docker Compose orchestration` |
 | **Phase 18** | Documentation, viva guide & demo script | PENDING | - | - |
 
 ---
@@ -683,6 +683,50 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Result: **Built in 826ms with 0 type errors**.
 - **Known Limitations**:
   - End-to-end frontend browser audio recording tests in headless jsdom simulate the audio stream via synthetic Blob payloads because Web Audio hardware is not accessible in headless CLI environments.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 17: Docker Containerization & Orchestration
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `requirements.txt`: Consolidated root production requirements for Docker container builds and virtual environments.
+  - `docker-entrypoint.sh`: Production startup entrypoint handling database connectivity checks, automated Alembic migration execution, and seed data initialization before launching Uvicorn.
+  - `backend/Dockerfile` & `Dockerfile`: Multi-stage Python 3.10-slim Dockerfile with non-root security (`janadhwani`), build dependency isolation, offline ML settings, and healthchecks on `/api/health`.
+  - `frontend/Dockerfile`: Multi-stage Dockerfile compiling React 18 TypeScript Vite SPA via Node 20 Alpine and serving through Nginx Alpine.
+  - `frontend/nginx.conf`: Production Nginx reverse proxy configuration supporting Single Page Application routing (`try_files $uri $uri/ /index.html`), API reverse proxying to `http://backend:8000/api/`, static asset gzip compression, and 1-year caching on hashed assets.
+  - `docker-compose.yml`: Multi-container orchestration specification declaring:
+    1. `db`: PostgreSQL 16 Alpine with `pg_isready` healthcheck and named persistent volume `janadhwani_postgres_data`.
+    2. `backend`: FastAPI server dependent on healthy database state, air-gapped ML settings, and port 8000 exposure.
+    3. `frontend`: Nginx reverse proxy dependent on backend, exposing ports 80 and 3000.
+    4. Isolated bridge network: `janadhwani-network`.
+  - `.dockerignore` & `frontend/.dockerignore`: Comprehensive exclusion rules for git, python caches, virtualenvs, local databases, and node_modules.
+  - `docs/docker.md`: Comprehensive documentation covering container architecture diagrams, service specifications, quickstart commands, production hardening, and viva examination Q&A.
+- **Commands Run**:
+  - `docker-compose config` (Validated configuration: parsed with 0 errors)
+  - `pytest -v` (Full Backend Suite: 71 passed in 21.85s)
+  - `cd frontend ; npm test` (Full Frontend Suite: 21 passed in 4.14s)
+  - `cd frontend ; npm run build` (Vite production bundle compiled in 826ms)
+- **Real Test Output Summary**:
+  - **Docker Compose Configuration Validation (`docker-compose config`)**:
+    - Validated all 3 services (`db`, `backend`, `frontend`), volumes, networks, and healthchecks.
+    - Result: **0 syntax errors, valid specification**.
+  - **Total Backend Test Suite (`pytest -v`)**:
+    - Total: **71 passed in 21.85s** across 12 test files.
+    - Statement Coverage: **86% across 1,654 statements**.
+  - **Total Frontend Test Suite (`vitest run`)**:
+    - `src/test/i18n.test.ts`: 6 PASSED
+    - `src/test/AdminDashboard.test.tsx`: 8 PASSED
+    - `src/test/CitizenWorkflow.test.tsx`: 7 PASSED
+    - Total: **21 passed across 3 test files in 4.14s**.
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-z8u5iaNY.css`: 31.08 kB
+    - `dist/assets/index-lvFqJlOY.js`: 233.47 kB
+    - Result: **Built in 826ms with 0 type errors**.
+- **Known Limitations**:
+  - Docker Desktop daemon must be running on the host system to execute live container spinning (`docker-compose up`).
 - **Blockers**:
   - None.
 
