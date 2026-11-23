@@ -52,8 +52,9 @@ class ComplaintService:
         cls, db: AsyncSession, complaint_in: ComplaintCreate
     ) -> ComplaintResponse:
         complaint_id = str(uuid.uuid4())
+        cleaned_text = kannada_pipeline.storage_clean(complaint_in.complaint_text)
 
-        # Resolve location from inputs or extract from Kannada text
+        # 1. Resolve location from inputs or extract from Kannada text
         ward_val = complaint_in.ward.strip() if complaint_in.ward else None
         area_val = complaint_in.area.strip() if complaint_in.area else None
         lat_val = complaint_in.latitude
@@ -61,7 +62,7 @@ class ComplaintService:
 
         if not ward_val or not lat_val:
             from backend.app.nlp.preprocessing.location_extractor import kannada_location_extractor
-            extracted = kannada_location_extractor.extract_from_text(complaint_in.complaint_text)
+            extracted = kannada_location_extractor.extract_from_text(cleaned_text)
             if extracted:
                 if not ward_val and extracted.ward_name_en:
                     ward_val = extracted.ward_name_en
@@ -71,10 +72,55 @@ class ComplaintService:
                     lat_val = extracted.latitude
                     lon_val = extracted.longitude
 
+        # 2. Execute Multi-Task AI Intelligence Pipeline
+        ai_analysis = ai_pipeline.analyze_complaint(
+            complaint_id=complaint_id,
+            text=cleaned_text,
+            status="submitted",
+            ward=ward_val,
+            area=area_val
+        )
+        dept_code = ai_analysis.department.predicted_class
+        cat_code = ai_analysis.category.predicted_class
+        urgency_val = ai_analysis.urgency.predicted_class
+        summary_en_val = ai_analysis.summary.summary_en
+        summary_kn_val = ai_analysis.summary.summary_kn
+        cluster_id_val = ai_analysis.duplicate.cluster_id if ai_analysis.duplicate.is_duplicate else None
+
+        # 3. Resolve Database Foreign Keys for Department and Category
+        dept_id: Optional[int] = None
+        cat_id: Optional[int] = None
+
+        if dept_code:
+            dept_res = await db.execute(select(Department).filter(Department.code == dept_code))
+            dept_row = dept_res.scalar_one_or_none()
+            if dept_row:
+                dept_id = dept_row.id
+                if cat_code:
+                    cat_res = await db.execute(
+                        select(Category).filter(
+                            Category.code == cat_code,
+                            Category.department_id == dept_row.id
+                        )
+                    )
+                    cat_row = cat_res.scalar_one_or_none()
+                    if not cat_row:
+                        cat_res = await db.execute(select(Category).filter(Category.code == cat_code))
+                        cat_row = cat_res.scalar_one_or_none()
+                    if cat_row:
+                        cat_id = cat_row.id
+
+        # 4. Construct Complaint record with classified intelligence
         complaint = Complaint(
             id=complaint_id,
-            complaint_text=kannada_pipeline.storage_clean(complaint_in.complaint_text),
+            complaint_text=cleaned_text,
             language=complaint_in.language,
+            department_id=dept_id,
+            category_id=cat_id,
+            urgency=urgency_val,
+            summary_en=summary_en_val,
+            summary_kn=summary_kn_val,
+            cluster_id=cluster_id_val,
             area=area_val,
             ward=ward_val,
             address=complaint_in.address.strip() if complaint_in.address else None,
@@ -83,18 +129,34 @@ class ComplaintService:
             citizen_name=complaint_in.citizen_name.strip() if complaint_in.citizen_name else None,
             citizen_contact=complaint_in.citizen_contact.strip() if complaint_in.citizen_contact else None,
             status="submitted",
-            urgency="medium",  # Default until classified in Phase 6/7/15
         )
         db.add(complaint)
 
-        # Initial status history record
+        # 5. Audit status history record
+        audit_comment = (
+            f"Grievance registered and triaged via Janadhwani AI: "
+            f"Department={dept_code}, Category={cat_code}, Urgency={urgency_val}."
+        )
         status_history = ComplaintStatusHistory(
             complaint_id=complaint_id,
             previous_status=None,
             new_status="submitted",
-            comment="Complaint submitted by citizen."
+            comment=audit_comment
         )
         db.add(status_history)
+
+        # 6. If duplicate detected, record duplicate relation
+        if ai_analysis.duplicate.is_duplicate and ai_analysis.duplicate.similar_complaint_ids:
+            from backend.app.models.duplicate import DuplicateRelation
+            for sim_id in ai_analysis.duplicate.similar_complaint_ids:
+                dup_rel = DuplicateRelation(
+                    source_complaint_id=complaint_id,
+                    target_complaint_id=sim_id,
+                    similarity_score=ai_analysis.duplicate.confidence_score,
+                    duplicate_status="duplicate"
+                )
+                db.add(dup_rel)
+
         await db.commit()
 
         # Re-fetch with relationships loaded

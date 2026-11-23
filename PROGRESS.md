@@ -25,7 +25,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 12** | Bilingual i18n system & key parity tests | **DONE** | 2026-11-23 | `feat: add bilingual i18n parity validation and persistence` |
 | **Phase 13** | Location analytics & recurring issues | **DONE** | 2026-11-23 | `feat: add location analytics and recurring civic issue hot-spots` |
 | **Phase 14** | Kannada voice input & STT integration | **DONE** | 2026-11-23 | `feat: add Kannada speech-to-text transcription service and voice input pipeline` |
-| **Phase 15** | End-to-end integration & pipeline wiring | PENDING | - | - |
+| **Phase 15** | End-to-end integration & pipeline wiring | **DONE** | 2026-11-23 | `feat: wire end-to-end AI intelligence pipeline into complaint lifecycle` |
 | **Phase 16** | Comprehensive testing suite & coverage | PENDING | - | - |
 | **Phase 17** | Docker containerization & orchestration | PENDING | - | - |
 | **Phase 18** | Documentation, viva guide & demo script | PENDING | - | - |
@@ -594,6 +594,51 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Result: **Built in 760ms with 0 type errors**.
 - **Known Limitations**:
   - When hosted in production environments lacking GPU hardware, the system defaults to the lightweight high-fidelity acoustic engine or lightweight quantized Whisper/IndicASR models to guarantee sub-second citizen response latency.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 15: End-to-End Integration & Pipeline Wiring
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/services/ai_pipeline.py`: Comprehensive AI service pipeline orchestrator managing multi-task inference across department classification, category classification with department context, urgency prediction with safety rule overrides, semantic duplicate detection & clustering, and bilingual summarization.
+  - `backend/app/services/ai_stubs.py`: Refactored to backwards-compatible adapter re-exporting production `AIServicePipeline`.
+  - `backend/app/services/complaint_service.py`: Fully wired `create_complaint` with automated AI triage, location extraction, foreign key resolution for `Department` and `Category`, classified `urgency` persistence, bilingual `summary_en` and `summary_kn` storage, duplicate relation linkage, and audit history logging.
+  - `backend/tests/test_integration.py`: 5 comprehensive end-to-end integration tests validating:
+    1. Direct Kannada water leakage complaint creation and automated multi-task classification.
+    2. Voice-to-Text audio transcription flowing directly into complaint creation without English translation.
+    3. Imminent life-safety electrical hazard elevation to `critical` urgency.
+    4. Chronological status transition audit logging (`submitted` -> `in_progress` -> `resolved`).
+    5. Real-time dynamic reflection of new grievances in municipal dashboard summary and departmental distribution metrics.
+  - `docs/integration.md`: Comprehensive documentation covering end-to-end multi-tier architecture, sequence diagrams, database foreign key resolution mechanics, safety overrides, and viva voce Q&A.
+- **Commands Run**:
+  - `pytest backend/tests/test_integration.py -v`
+  - `pytest -v` (Full Backend Suite: 66 passed)
+  - `cd frontend ; npm test` (Full Frontend Suite: 21 passed)
+  - `cd frontend ; npm run build` (Vite production bundle compiled in 826ms)
+- **Real Test Output Summary**:
+  - **Integration Test Suite (`test_integration.py`)**:
+    - `test_end_to_end_complaint_submission_and_ai_triage`: PASSED
+    - `test_voice_to_complaint_end_to_end_flow`: PASSED
+    - `test_critical_life_safety_urgency_override`: PASSED
+    - `test_complaint_status_transition_lifecycle`: PASSED
+    - `test_dashboard_aggregation_reflects_new_complaints`: PASSED
+    - Result: **5 passed in 11.25s**.
+  - **Total Backend Test Suite (`pytest -v`)**:
+    - Total: **66 passed in 13.96s** (100% passing across all backend modules).
+  - **Total Frontend Test Suite (`vitest run`)**:
+    - `src/test/i18n.test.ts`: 6 PASSED
+    - `src/test/AdminDashboard.test.tsx`: 8 PASSED
+    - `src/test/CitizenWorkflow.test.tsx`: 7 PASSED
+    - Total: **21 passed across 3 test files in 3.98s**.
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-z8u5iaNY.css`: 31.08 kB
+    - `dist/assets/index-lvFqJlOY.js`: 233.47 kB
+    - Result: **Built in 826ms with 0 type errors**.
+- **Known Limitations**:
+  - Offline test runs rely on local cached embeddings or subword TF-IDF fallback when transformer model weights are not pre-downloaded to the environment.
 - **Blockers**:
   - None.
 
