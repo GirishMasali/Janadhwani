@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { LandingPage } from './pages/LandingPage';
 import { SubmitComplaintPage } from './pages/SubmitComplaintPage';
 import { TrackComplaintPage } from './pages/TrackComplaintPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
@@ -23,6 +24,14 @@ export const App: React.FC = () => {
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route
             path="/"
+            element={
+              <CitizenLayout>
+                <LandingPage />
+              </CitizenLayout>
+            }
+          />
+          <Route
+            path="/submit"
             element={
               <CitizenLayout>
                 <SubmitComplaintPage />

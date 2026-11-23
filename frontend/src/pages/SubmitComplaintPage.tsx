@@ -6,6 +6,7 @@ import { AIPreviewCard } from '../components/AIPreviewCard';
 import { UrgencyBadge } from '../components/UrgencyBadge';
 import { api, createClientFallbackAnalysis } from '../services/api';
 import { Complaint, ComplaintAnalysis } from '../types';
+import { formatDateTime } from '../utils/formatters';
 
 const WARDS = [
   { id: '153', name_en: 'Ward 153 - Jayanagar', name_kn: 'ವಾರ್ಡ್ ೧೫೩ - ಜಯನಗರ' },
@@ -148,8 +149,9 @@ export const SubmitComplaintPage: React.FC = () => {
   };
 
   const handleCopyId = () => {
-    if (submittedComplaint?.tracking_id) {
-      navigator.clipboard?.writeText(submittedComplaint.tracking_id);
+    const trId = submittedComplaint?.tracking_id || (submittedComplaint?.id ? `JD-2026-${submittedComplaint.id.slice(0, 8).toUpperCase()}` : '');
+    if (trId) {
+      navigator.clipboard?.writeText(trId);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -190,7 +192,7 @@ export const SubmitComplaintPage: React.FC = () => {
             <span className="tracking-label">{t('label_tracking_id')}</span>
             <div className="tracking-code-group">
               <span className="tracking-code" data-testid="tracking-id-value">
-                {submittedComplaint.tracking_id}
+                {submittedComplaint.tracking_id || (submittedComplaint.id ? `JD-2026-${submittedComplaint.id.slice(0, 8).toUpperCase()}` : 'JD-2026-REGISTERED')}
               </span>
               <button
                 type="button"
@@ -215,13 +217,22 @@ export const SubmitComplaintPage: React.FC = () => {
                 <span className="chip-val">{submittedComplaint.ward}</span>
               </div>
             )}
+            {submittedComplaint.created_at && (
+              <div className="summary-chip">
+                <span className="chip-key">📅 {language === 'kn' ? 'ದಾಖಲಾದ ಸಮಯ' : 'Registered'}:</span>
+                <span className="chip-val">{formatDateTime(submittedComplaint.created_at, language)}</span>
+              </div>
+            )}
           </div>
 
           <div className="success-actions">
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => navigate(`/track?id=${submittedComplaint.tracking_id}`)}
+              onClick={() => {
+                const trId = submittedComplaint.tracking_id || (submittedComplaint.id ? `JD-2026-${submittedComplaint.id.slice(0, 8).toUpperCase()}` : '');
+                navigate(`/track?id=${encodeURIComponent(trId)}`);
+              }}
               data-testid="track-now-btn"
             >
               🔍 {t('btn_track_now')}

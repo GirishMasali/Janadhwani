@@ -2,9 +2,10 @@ export const kn = {
   // Brand & Header
   app_name: 'ಜನಧ್ವನಿ',
   app_tagline: 'ಕರ್ನಾಟಕ ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ ಬುದ್ಧಿವಂತ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ',
+  nav_home: 'ಮುಖಪುಟ',
   nav_submit: 'ಹೊಸ ದೂರು ಸಲ್ಲಿಸಿ',
   nav_track: 'ದೂರು ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ',
-  nav_admin: 'ಅಧಿಕಾರಿ ಲಾಗಿನ್',
+  nav_admin: 'ವಾರ್ಡ್ ಕಚೇರಿ',
   switch_language: 'English',
 
   // Submission Page

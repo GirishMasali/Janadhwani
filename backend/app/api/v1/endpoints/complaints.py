@@ -39,12 +39,13 @@ async def submit_complaint(
 async def list_complaints(
     page: int = Query(1, ge=1, description="Page number"),
     page_size: int = Query(20, ge=1, le=100, description="Items per page"),
-    department_id: Optional[int] = Query(None, description="Filter by department ID"),
-    category_id: Optional[int] = Query(None, description="Filter by category ID"),
+    department_id: Optional[str] = Query(None, description="Filter by department ID or code"),
+    category_id: Optional[str] = Query(None, description="Filter by category ID or code"),
     urgency: Optional[str] = Query(None, pattern="^(low|medium|high|critical)$", description="Filter by urgency"),
-    status: Optional[str] = Query(None, pattern="^(submitted|in_progress|resolved|rejected)$", description="Filter by status"),
+    status: Optional[str] = Query(None, pattern="^(submitted|registered|in_progress|resolved|rejected)$", description="Filter by status"),
     area: Optional[str] = Query(None, description="Filter by area name"),
     search: Optional[str] = Query(None, description="Text search in complaint or address"),
+    date: Optional[str] = Query(None, description="Filter by registration date (YYYY-MM-DD)"),
     db: AsyncSession = Depends(get_db_session)
 ):
     """Returns a paginated list of complaints matching filter criteria."""
@@ -57,7 +58,8 @@ async def list_complaints(
         urgency=urgency,
         status=status,
         area=area,
-        search=search
+        search=search,
+        date=date
     )
 
 

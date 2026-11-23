@@ -4,23 +4,26 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { UrgencyBadge } from '../components/UrgencyBadge';
 import { api } from '../services/api';
 import { Complaint, ComplaintStatus } from '../types';
+import { formatDateTime, getDepartmentDisplayName, getStatusDisplayName } from '../utils/formatters';
 
 export const TrackComplaintPage: React.FC = () => {
   const { language, t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const queryId = searchParams.get('id') || '';
+  const rawQuery = searchParams.get('id') || '';
+  const queryId = (rawQuery === 'undefined' || rawQuery === 'null') ? '' : rawQuery;
   const [trackingInput, setTrackingInput] = useState(queryId);
   const [complaint, setComplaint] = useState<Complaint | null>(null);
   const [isSearching, setIsSearching] = useState(false);
   const [notFound, setNotFound] = useState(false);
 
   const fetchComplaint = async (id: string) => {
-    if (!id.trim()) return;
+    const clean = id.trim();
+    if (!clean || clean === 'undefined' || clean === 'null') return;
     setIsSearching(true);
     setNotFound(false);
     try {
-      const data = await api.getComplaint(id.trim());
+      const data = await api.getComplaint(clean);
       if (data) {
         setComplaint(data);
         setNotFound(false);
@@ -37,9 +40,13 @@ export const TrackComplaintPage: React.FC = () => {
   };
 
   useEffect(() => {
-    if (queryId) {
+    if (queryId && queryId.trim() && queryId !== 'undefined') {
       setTrackingInput(queryId);
       fetchComplaint(queryId);
+    } else {
+      setTrackingInput('');
+      setComplaint(null);
+      setNotFound(false);
     }
   }, [queryId]);
 
@@ -58,18 +65,24 @@ export const TrackComplaintPage: React.FC = () => {
   ];
 
   const getStepState = (stepStatus: ComplaintStatus, currentStatus: ComplaintStatus) => {
+    const normStatus = (currentStatus as string) === 'submitted' ? 'registered' : currentStatus;
+
+    if (normStatus === 'rejected') {
+      return stepStatus === 'registered' ? 'completed' : 'inactive';
+    }
+
+    if (normStatus === 'resolved') {
+      return 'completed';
+    }
+
     const order: Record<ComplaintStatus, number> = {
       registered: 1,
       in_progress: 2,
       resolved: 3,
       rejected: 0,
     };
-    const currentOrder = order[currentStatus] || 1;
+    const currentOrder = order[normStatus] || 1;
     const thisOrder = order[stepStatus];
-
-    if (currentStatus === 'rejected') {
-      return stepStatus === 'registered' ? 'completed' : 'inactive';
-    }
 
     if (currentOrder > thisOrder) return 'completed';
     if (currentOrder === thisOrder) return 'active';
@@ -122,15 +135,13 @@ export const TrackComplaintPage: React.FC = () => {
             <div>
               <span className="detail-tag">{complaint.tracking_id}</span>
               <h3 className="detail-title">
-                {complaint.department_id
-                  ? t(`dept_${complaint.department_id}`) || complaint.department_id
-                  : 'ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು'}
+                {getDepartmentDisplayName(complaint, language)}
               </h3>
             </div>
             <div className="detail-header-badges">
               <UrgencyBadge urgency={complaint.urgency} />
               <span className={`status-pill status-${complaint.status}`}>
-                {t(`status_${complaint.status}` as const)}
+                {getStatusDisplayName(complaint.status, language)}
               </span>
             </div>
           </div>
@@ -167,7 +178,7 @@ export const TrackComplaintPage: React.FC = () => {
             <div className="detail-item">
               <span className="item-label">ದಿನಾಂಕ (Date):</span>
               <span className="item-val">
-                {new Date(complaint.created_at).toLocaleString('kn-IN')}
+                {formatDateTime(complaint.created_at, language)}
               </span>
             </div>
           </div>

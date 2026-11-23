@@ -22,8 +22,18 @@ from backend.app.nlp.preprocessing import kannada_pipeline
 class ComplaintService:
     @staticmethod
     def _map_to_response(c: Complaint) -> ComplaintResponse:
+        from datetime import timezone
+        tracking_code = f"JD-2026-{c.id[:8].upper()}" if c.id else "JD-2026-REGISTERED"
+        created_val = c.created_at
+        if created_val and created_val.tzinfo is None:
+            created_val = created_val.replace(tzinfo=timezone.utc)
+        updated_val = c.updated_at
+        if updated_val and updated_val.tzinfo is None:
+            updated_val = updated_val.replace(tzinfo=timezone.utc)
+
         return ComplaintResponse(
             id=c.id,
+            tracking_id=tracking_code,
             complaint_text=c.complaint_text,
             language=c.language,
             department_id=c.department_id,
@@ -43,8 +53,8 @@ class ComplaintService:
             address=c.address,
             latitude=c.latitude,
             longitude=c.longitude,
-            created_at=c.created_at,
-            updated_at=c.updated_at,
+            created_at=created_val,
+            updated_at=updated_val,
         )
 
     @classmethod
@@ -174,26 +184,50 @@ class ComplaintService:
         db: AsyncSession,
         page: int = 1,
         page_size: int = 20,
-        department_id: Optional[int] = None,
-        category_id: Optional[int] = None,
+        department_id: Optional[object] = None,
+        category_id: Optional[object] = None,
         urgency: Optional[str] = None,
         status: Optional[str] = None,
         area: Optional[str] = None,
         search: Optional[str] = None,
+        date: Optional[str] = None,
     ) -> PaginatedResponse[ComplaintResponse]:
         query = select(Complaint).options(
             selectinload(Complaint.department),
             selectinload(Complaint.category)
         )
 
-        if department_id:
-            query = query.filter(Complaint.department_id == department_id)
-        if category_id:
-            query = query.filter(Complaint.category_id == category_id)
+        if department_id is not None and str(department_id).strip():
+            dept_str = str(department_id).strip()
+            if dept_str.isdigit():
+                query = query.filter(Complaint.department_id == int(dept_str))
+            else:
+                dept_res = await db.execute(select(Department.id).filter(Department.code == dept_str))
+                matched_dept_id = dept_res.scalar_one_or_none()
+                if matched_dept_id:
+                    query = query.filter(Complaint.department_id == matched_dept_id)
+                else:
+                    query = query.filter(Complaint.department.has(Department.code == dept_str))
+
+        if category_id is not None and str(category_id).strip():
+            cat_str = str(category_id).strip()
+            if cat_str.isdigit():
+                query = query.filter(Complaint.category_id == int(cat_str))
+            else:
+                cat_res = await db.execute(select(Category.id).filter(Category.code == cat_str))
+                matched_cat_id = cat_res.scalar_one_or_none()
+                if matched_cat_id:
+                    query = query.filter(Complaint.category_id == matched_cat_id)
+                else:
+                    query = query.filter(Complaint.category.has(Category.code == cat_str))
+
         if urgency:
             query = query.filter(Complaint.urgency == urgency)
         if status:
-            query = query.filter(Complaint.status == status)
+            if status in ("submitted", "registered"):
+                query = query.filter(or_(Complaint.status == "submitted", Complaint.status == "registered"))
+            else:
+                query = query.filter(Complaint.status == status)
         if area:
             query = query.filter(Complaint.area.ilike(f"%{area}%"))
         if search:
@@ -202,6 +236,14 @@ class ComplaintService:
                     Complaint.complaint_text.ilike(f"%{search}%"),
                     Complaint.address.ilike(f"%{search}%"),
                     Complaint.area.ilike(f"%{search}%")
+                )
+            )
+        if date and str(date).strip():
+            date_clean = str(date).strip()[:10]
+            query = query.filter(
+                or_(
+                    func.date(Complaint.created_at) == date_clean,
+                    func.date(Complaint.created_at, "+05:30") == date_clean
                 )
             )
 
@@ -232,6 +274,10 @@ class ComplaintService:
     async def get_complaint_by_id(
         cls, db: AsyncSession, complaint_id: str
     ) -> Optional[ComplaintDetailResponse]:
+        clean_id = complaint_id.strip()
+        if clean_id.upper().startswith("JD-2026-"):
+            clean_id = clean_id[8:]
+
         query = (
             select(Complaint)
             .options(
@@ -239,7 +285,7 @@ class ComplaintService:
                 selectinload(Complaint.category),
                 selectinload(Complaint.status_history)
             )
-            .filter(Complaint.id == complaint_id)
+            .filter(or_(Complaint.id == clean_id, Complaint.id.ilike(f"{clean_id}%")))
         )
         result = await db.execute(query)
         c = result.scalar_one_or_none()

@@ -16,7 +16,12 @@ export const api = {
         throw new Error(errorData.detail || `Server error: ${res.status}`);
       }
 
-      const complaint: Complaint = await res.json();
+      const rawComplaint: any = await res.json();
+      const trackingCode = rawComplaint.tracking_id || (rawComplaint.id ? `JD-2026-${String(rawComplaint.id).slice(0, 8).toUpperCase()}` : 'JD-2026-REGISTERED');
+      const complaint: Complaint = {
+        ...rawComplaint,
+        tracking_id: trackingCode,
+      };
       
       // Fetch immediate analysis
       let analysis: ComplaintAnalysis;
@@ -68,17 +73,24 @@ export const api = {
   },
 
   async getComplaint(id: string): Promise<Complaint | null> {
+    const cleanId = (id || '').trim();
+    if (!cleanId || cleanId === 'undefined' || cleanId === 'null') return null;
+
     try {
-      const res = await fetch(`${API_BASE}/complaints/${id}`);
+      const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(cleanId)}`);
       if (res.ok) {
-        return await res.json();
+        const data: any = await res.json();
+        if (!data.tracking_id && data.id) {
+          data.tracking_id = `JD-2026-${String(data.id).slice(0, 8).toUpperCase()}`;
+        }
+        return data;
       }
     } catch {
       // fallback to session storage
     }
 
     try {
-      const cached = sessionStorage.getItem(`jd_complaint_${id}`);
+      const cached = sessionStorage.getItem(`jd_complaint_${cleanId}`);
       if (cached) {
         return JSON.parse(cached);
       }

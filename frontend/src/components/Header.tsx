@@ -47,6 +47,15 @@ export const Header: React.FC = () => {
               <Link
                 to="/"
                 className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+                data-testid="nav-home-link"
+              >
+                🏠 {t('nav_home')}
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/submit"
+                className={`nav-link ${location.pathname === '/submit' ? 'active' : ''}`}
                 data-testid="nav-submit-link"
               >
                 📝 {t('nav_submit')}

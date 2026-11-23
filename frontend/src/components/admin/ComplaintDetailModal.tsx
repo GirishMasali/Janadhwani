@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Complaint, ComplaintStatus } from '../../types';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { UrgencyBadge } from '../UrgencyBadge';
+import { formatDateTime, getDepartmentDisplayName } from '../../utils/formatters';
 
 interface ComplaintDetailModalProps {
   complaint: Complaint | null;
@@ -10,9 +11,7 @@ interface ComplaintDetailModalProps {
 }
 
 function formatRegistrationDate(isoString?: string | null, lang: string = 'en'): string {
-  const d = isoString ? new Date(isoString) : new Date();
-  if (isNaN(d.getTime())) return isoString || '';
-  return d.toLocaleString(lang === 'kn' ? 'kn-IN' : 'en-IN', {
+  return formatDateTime(isoString, lang, {
     weekday: 'long',
     year: 'numeric',
     month: 'short',
@@ -50,8 +49,7 @@ export const ComplaintDetailModal: React.FC<ComplaintDetailModalProps> = ({
     }, 1200);
   };
 
-  const deptKey = `dept_${complaint.department_id}` as const;
-  const deptName = t(deptKey) || complaint.department_id || 'General';
+  const deptName = getDepartmentDisplayName(complaint, language);
 
   return (
     <div className="modal-backdrop" onClick={onClose} data-testid="complaint-detail-modal">

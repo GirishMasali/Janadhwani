@@ -95,4 +95,5 @@ export interface ComplaintFilterParams {
   status?: string;
   ward?: string;
   search?: string;
+  date?: string;
 }

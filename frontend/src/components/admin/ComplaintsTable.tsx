@@ -3,6 +3,7 @@ import { Complaint, ComplaintStatus } from '../../types';
 import { ComplaintFilterParams } from '../../types/dashboard';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { UrgencyBadge } from '../UrgencyBadge';
+import { formatDateTime, getDepartmentDisplayName } from '../../utils/formatters';
 
 interface ComplaintsTableProps {
   complaints: Complaint[];
@@ -85,6 +86,46 @@ export const ComplaintsTable: React.FC<ComplaintsTableProps> = ({
             <option value="resolved">{t('status_resolved')}</option>
             <option value="rejected">{t('status_rejected')}</option>
           </select>
+
+          {/* Calendar Date Filter */}
+          <div className="filter-date-wrapper" style={{ display: 'inline-flex', alignItems: 'center', position: 'relative' }}>
+            <input
+              type="date"
+              className="filter-select filter-date-picker"
+              value={filters.date || ''}
+              onChange={(e) => onFilterChange({ ...filters, date: e.target.value || undefined })}
+              data-testid="filter-date-input"
+              aria-label={language === 'kn' ? 'ದಿನಾಂಕದ ಮೂಲಕ ಫಿಲ್ಟರ್ ಮಾಡಿ' : 'Filter by registration date'}
+              title={language === 'kn' ? 'ದಿನಾಂಕದ ಮೂಲಕ ದೂರುಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ' : 'Filter complaints registered on this date'}
+              style={{
+                cursor: 'pointer',
+                minWidth: '150px',
+                paddingRight: filters.date ? '28px' : '10px',
+              }}
+            />
+            {filters.date && (
+              <button
+                type="button"
+                className="btn-clear-date"
+                onClick={() => onFilterChange({ ...filters, date: undefined })}
+                data-testid="clear-date-filter-btn"
+                title={language === 'kn' ? 'ದಿನಾಂಕ ತೆರವುಗೊಳಿಸಿ' : 'Clear date filter'}
+                style={{
+                  position: 'absolute',
+                  right: '8px',
+                  background: 'none',
+                  border: 'none',
+                  color: '#64748b',
+                  fontSize: '13px',
+                  cursor: 'pointer',
+                  fontWeight: 'bold',
+                  padding: '2px',
+                }}
+              >
+                ✕
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -105,16 +146,34 @@ export const ComplaintsTable: React.FC<ComplaintsTableProps> = ({
           <tbody>
             {complaints.length === 0 ? (
               <tr>
-                <td colSpan={7} className="table-empty-row" data-testid="table-empty-row">
-                  {language === 'kn'
-                    ? 'ಯಾವುದೇ ದೂರುಗಳು ಲಭ್ಯವಿಲ್ಲ / ಫಿಲ್ಟರ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.'
-                    : 'No complaints match the specified filters.'}
+                <td colSpan={7} className="table-empty-row" data-testid="table-empty-row" style={{ padding: '2.5rem 1rem', textAlign: 'center' }}>
+                  <div style={{ color: '#64748b', fontSize: '0.95rem' }}>
+                    <div style={{ fontSize: '1.8rem', marginBottom: '8px' }}>🔍</div>
+                    <p style={{ margin: '0 0 10px', fontWeight: 600, color: '#334155' }}>
+                      {filters.date
+                        ? (language === 'kn'
+                            ? `ಆಯ್ಕೆಮಾಡಿದ ದಿನಾಂಕ (${filters.date}) ದಲ್ಲಿ ಯಾವುದೇ ದೂರುಗಳು ದಾಖಲಾಗಿಲ್ಲ.`
+                            : `No complaints registered on date: ${filters.date}.`)
+                        : (language === 'kn'
+                            ? 'ಯಾವುದೇ ದೂರುಗಳು ಲಭ್ಯವಿಲ್ಲ / ಫಿಲ್ಟರ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.'
+                            : 'No complaints match the specified filters.')}
+                    </p>
+                    {(filters.department || filters.urgency || filters.status || filters.date || filters.search) && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline"
+                        onClick={() => onFilterChange({})}
+                        style={{ padding: '6px 14px', fontSize: '0.85rem' }}
+                      >
+                        {language === 'kn' ? 'ಎಲ್ಲಾ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ' : 'Clear All Filters'}
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ) : (
               complaints.map((c) => {
-                const deptKey = `dept_${c.department_id}` as const;
-                const deptName = t(deptKey) || c.department_id || 'General';
+                const deptName = getDepartmentDisplayName(c, language);
 
                 return (
                   <tr
@@ -123,15 +182,10 @@ export const ComplaintsTable: React.FC<ComplaintsTableProps> = ({
                     data-testid={`complaint-row-${c.id}`}
                   >
                     <td className="cell-id">
-                      <span className="code-badge">{c.tracking_id || c.id}</span>
+                      <span className="code-badge">{c.tracking_id || (c.id ? `JD-2026-${String(c.id).slice(0, 8).toUpperCase()}` : 'JD-2026-REPORT')}</span>
                       {c.created_at && (
-                        <span className="cell-date-sub" style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '2px' }}>
-                          {new Date(c.created_at).toLocaleDateString(language === 'kn' ? 'kn-IN' : 'en-IN', {
-                            month: 'short',
-                            day: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })}
+                        <span className="cell-date-sub" style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '2px', fontWeight: 500 }}>
+                          {formatDateTime(c.created_at, language)}
                         </span>
                       )}
                       {c.analysis?.duplicate_info?.is_duplicate && (

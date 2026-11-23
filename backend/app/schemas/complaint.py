@@ -81,6 +81,7 @@ class StatusHistoryItem(BaseModel):
 class ComplaintResponse(BaseModel):
     """Summary view of a complaint."""
     id: str
+    tracking_id: Optional[str] = None
     complaint_text: str
     language: str
     department_id: Optional[int] = None

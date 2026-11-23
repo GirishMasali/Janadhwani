@@ -9,7 +9,7 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
     window.history.pushState({}, 'Test', '/');
   });
 
-  it('renders Kannada-first by default with civic brand and navigation', () => {
+  it('renders Landing Page with role selection (Citizen vs Govt Officer) by default in Kannada', () => {
     render(<App />);
 
     // Brand title in Kannada
@@ -19,18 +19,30 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
     ).toBeInTheDocument();
 
     // Navigation links in Kannada
+    expect(screen.getByTestId('nav-home-link')).toHaveTextContent('ಮುಖಪುಟ');
     expect(screen.getByTestId('nav-submit-link')).toHaveTextContent('ಹೊಸ ದೂರು ಸಲ್ಲಿಸಿ');
     expect(screen.getByTestId('nav-track-link')).toHaveTextContent('ದೂರು ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ');
+    expect(screen.getByTestId('nav-admin-link')).toHaveTextContent('ವಾರ್ಡ್ ಕಚೇರಿ');
 
     // Language toggle shows option to switch to English
     const langBtn = screen.getByTestId('language-toggle-btn');
     expect(langBtn).toHaveTextContent('English');
 
-    // Main submit header in Kannada
+    // Landing Page Hero and Role Selection Cards
+    expect(screen.getByTestId('landing-page')).toBeInTheDocument();
+    expect(screen.getByText('ಜನಧ್ವನಿಗೆ ಸುಸ್ವಾಗತ')).toBeInTheDocument();
+    expect(screen.getByTestId('card-citizen')).toBeInTheDocument();
+    expect(screen.getByText('ನಾನು ಒಬ್ಬ ನಾಗರಿಕ')).toBeInTheDocument();
+    expect(screen.getByTestId('card-official')).toBeInTheDocument();
+    expect(screen.getByText('ನಾನು ಒಬ್ಬ ಸರ್ಕಾರಿ ಅಧಿಕಾರಿ')).toBeInTheDocument();
+
+    // Clicking Citizen entry button navigates to submit page
+    const enterCitizenBtn = screen.getByTestId('enter-citizen-btn');
+    fireEvent.click(enterCitizenBtn);
     expect(screen.getByText('ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ ದಾಖಲಿಸಿ')).toBeInTheDocument();
   });
 
-  it('switches between Kannada and English seamlessly', async () => {
+  it('switches between Kannada and English seamlessly on Landing Page', async () => {
     render(<App />);
 
     const langBtn = screen.getByTestId('language-toggle-btn');
@@ -40,17 +52,24 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
     fireEvent.click(langBtn);
 
     expect(screen.getByText('Janadhwani')).toBeInTheDocument();
+    expect(screen.getByText('Welcome to Janadhwani')).toBeInTheDocument();
+    expect(screen.getByText('I am a Citizen')).toBeInTheDocument();
+    expect(screen.getByText('I am a Govt Officer')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-home-link')).toHaveTextContent('Home');
     expect(screen.getByTestId('nav-submit-link')).toHaveTextContent('Submit Grievance');
     expect(screen.getByTestId('nav-track-link')).toHaveTextContent('Track Grievance');
+    expect(screen.getByTestId('nav-admin-link')).toHaveTextContent('Ward Office');
     expect(langBtn).toHaveTextContent('ಕನ್ನಡ');
 
     // Toggle back to Kannada
     fireEvent.click(langBtn);
     expect(screen.getByText('ಜನಧ್ವನಿ')).toBeInTheDocument();
+    expect(screen.getByText('ಜನಧ್ವನಿಗೆ ಸುಸ್ವಾಗತ')).toBeInTheDocument();
     expect(screen.getByTestId('nav-submit-link')).toHaveTextContent('ಹೊಸ ದೂರು ಸಲ್ಲಿಸಿ');
   });
 
-  it('displays validation error if complaint text is too short', async () => {
+  it('displays validation error if complaint text is too short on submit page', async () => {
+    window.history.pushState({}, 'Test', '/submit');
     render(<App />);
 
     const submitBtn = screen.getByTestId('submit-btn');
@@ -69,6 +88,7 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
   });
 
   it('provides real-time AI preview for detected civic grievance entities', async () => {
+    window.history.pushState({}, 'Test', '/submit');
     render(<App />);
 
     const textarea = screen.getByTestId('complaint-textarea');
@@ -92,6 +112,7 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
   });
 
   it('voice recorder toggles recording state and simulates speech-to-text', async () => {
+    window.history.pushState({}, 'Test', '/submit');
     render(<App />);
 
     const startVoiceBtn = screen.getByTestId('start-voice-btn');
@@ -118,6 +139,7 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
   });
 
   it('completes the full citizen submission lifecycle and shows tracking confirmation', async () => {
+    window.history.pushState({}, 'Test', '/submit');
     render(<App />);
 
     const textarea = screen.getByTestId('complaint-textarea');

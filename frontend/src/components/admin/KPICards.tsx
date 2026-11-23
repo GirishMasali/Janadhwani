@@ -4,10 +4,11 @@ import { useLanguage } from '../../i18n/LanguageContext';
 
 interface KPICardsProps {
   summary: DashboardSummary | null;
+  todayCount?: number;
 }
 
-export const KPICards: React.FC<KPICardsProps> = ({ summary }) => {
-  const { t } = useLanguage();
+export const KPICards: React.FC<KPICardsProps> = ({ summary, todayCount = 0 }) => {
+  const { language, t } = useLanguage();
 
   if (!summary) return null;
 
@@ -19,6 +20,16 @@ export const KPICards: React.FC<KPICardsProps> = ({ summary }) => {
           <span className="kpi-label">{t('kpi_total')}</span>
           <span className="kpi-val" data-testid="kpi-val-total">
             {summary.total_complaints}
+          </span>
+        </div>
+      </div>
+
+      <div className="kpi-card kpi-today" style={{ borderLeft: '4px solid #2563eb' }}>
+        <div className="kpi-icon-wrap">📅</div>
+        <div className="kpi-details">
+          <span className="kpi-label">{language === 'kn' ? 'ಇಂದಿನ ದೂರುಗಳು' : "Today's Grievances"}</span>
+          <span className="kpi-val" style={{ color: '#2563eb' }} data-testid="kpi-val-today">
+            {todayCount}
           </span>
         </div>
       </div>

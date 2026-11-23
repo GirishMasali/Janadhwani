@@ -2,9 +2,10 @@ export const en = {
   // Brand & Header
   app_name: 'Janadhwani',
   app_tagline: 'AI-Powered Karnataka Public Grievance Intelligence System',
+  nav_home: 'Home',
   nav_submit: 'Submit Grievance',
   nav_track: 'Track Grievance',
-  nav_admin: 'Official Login',
+  nav_admin: 'Ward Office',
   switch_language: 'ಕನ್ನಡ',
 
   // Submission Page

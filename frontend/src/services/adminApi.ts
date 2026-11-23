@@ -89,28 +89,47 @@ export const adminApi = {
     };
   },
 
+  async getTrends(): Promise<{ period: string; points: { date: string; submitted_count: number; resolved_count: number }[] }> {
+    try {
+      const res = await fetch(`${API_BASE}/dashboard/trends`);
+      if (res.ok) return await res.json();
+    } catch {
+      // ignore
+    }
+    return {
+      period: 'last_30_days',
+      points: [],
+    };
+  },
+
   async getComplaints(filters: ComplaintFilterParams = {}): Promise<Complaint[]> {
     try {
       const query = new URLSearchParams();
       if (filters.department) query.append('department_id', filters.department);
+      if (filters.category) query.append('category_id', filters.category);
       if (filters.urgency) query.append('urgency', filters.urgency);
       if (filters.status) query.append('status', filters.status);
       if (filters.ward) query.append('ward', filters.ward);
       if (filters.search) query.append('search', filters.search);
+      if (filters.date) query.append('date', filters.date);
 
-      const res = await fetch(`${API_BASE}/complaints?${query.toString()}`);
+      const queryString = query.toString();
+      const url = queryString ? `${API_BASE}/complaints?${queryString}` : `${API_BASE}/complaints`;
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         const list = Array.isArray(data) ? data : (data?.items || []);
-        return list.map((item: any) => ({
+        const formatted: Complaint[] = list.map((item: any) => ({
           ...item,
           tracking_id: item.tracking_id || (item.id ? `JD-2026-${String(item.id).slice(0, 8).toUpperCase()}` : 'JD-2026-REPORT'),
-          department_id: item.department_code || item.department_id || 'other',
-          category_id: item.category_code || item.category_id || 'general',
+          department_id: item.department_code || (item.department ? item.department.code : '') || item.department_id || 'other',
+          category_id: item.category_code || (item.category ? item.category.code : '') || item.category_id || 'general',
           complaint_text: item.complaint_text || '',
           urgency: item.urgency || 'medium',
           status: (item.status === 'submitted' ? 'registered' : item.status) || 'registered',
         }));
+        formatted.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+        return formatted;
       }
     } catch (err) {
       console.warn('Backend complaints endpoint unreachable, using fallback:', err);
@@ -228,11 +247,17 @@ export const adminApi = {
       },
     ];
 
-    return sampleComplaints.filter((c) => {
+    const filtered = sampleComplaints.filter((c) => {
       if (filters.department && c.department_id !== filters.department) return false;
       if (filters.urgency && c.urgency !== filters.urgency) return false;
       if (filters.status && c.status !== filters.status) return false;
       if (filters.ward && c.ward !== filters.ward) return false;
+      if (filters.date) {
+        if (!c.created_at) return false;
+        const localDate = new Date(c.created_at).toLocaleDateString('en-CA');
+        const utcDate = c.created_at.slice(0, 10);
+        if (localDate !== filters.date && utcDate !== filters.date) return false;
+      }
       if (filters.search) {
         const q = filters.search.toLowerCase();
         const textMatch = c.complaint_text.toLowerCase().includes(q);
@@ -245,6 +270,8 @@ export const adminApi = {
       }
       return true;
     });
+    filtered.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    return filtered;
   },
 
   async updateComplaintStatus(
