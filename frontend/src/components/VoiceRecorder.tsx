@@ -13,6 +13,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [permissionError, setPermissionError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [liveInterim, setLiveInterim] = useState<string>('');
   const timerRef = useRef<number | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -60,7 +61,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
           }
           if (text.trim()) {
             speechTranscribedRef.current = text.trim();
-            onTranscribe(text.trim());
+            setLiveInterim(text.trim());
           }
         };
 
@@ -117,8 +118,10 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
       recognitionRef.current = null;
     }
 
-    // If native speech recognition already captured real Kannada words, finish immediately
+    // If native speech recognition already captured real Kannada words, deliver cleanly once
     if (speechTranscribedRef.current && speechTranscribedRef.current.trim()) {
+      onTranscribe(speechTranscribedRef.current.trim());
+      setLiveInterim('');
       setIsProcessing(false);
       return;
     }
@@ -203,6 +206,25 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
             </div>
 
             <p className="voice-listening-text">{t('voice_listening')}</p>
+
+            {liveInterim && (
+              <p
+                className="voice-live-transcript-preview"
+                style={{
+                  fontSize: '13px',
+                  color: '#1e293b',
+                  backgroundColor: '#fef3c7',
+                  border: '1px solid #fde68a',
+                  padding: '6px 12px',
+                  borderRadius: '6px',
+                  marginTop: '8px',
+                  maxWidth: '420px',
+                  textAlign: 'center',
+                }}
+              >
+                "{liveInterim}"
+              </p>
+            )}
 
             <button
               type="button"

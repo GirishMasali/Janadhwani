@@ -107,7 +107,17 @@ export const SubmitComplaintPage: React.FC = () => {
   }, [complaintText]);
 
   const handleVoiceTranscribe = (text: string) => {
-    setComplaintText((prev) => (prev ? `${prev} ${text}` : text));
+    if (!text || !text.trim()) return;
+    const cleanNew = text.trim();
+    setComplaintText((prev) => {
+      const cleanPrev = prev.trim();
+      if (!cleanPrev) return cleanNew;
+      // If the incoming text already contains the previous text, use the fresh complete sentence
+      if (cleanNew.startsWith(cleanPrev) || cleanNew.includes(cleanPrev)) {
+        return cleanNew;
+      }
+      return `${cleanPrev} ${cleanNew}`;
+    });
   };
 
   const handleQuickChip = (chipText: string) => {
