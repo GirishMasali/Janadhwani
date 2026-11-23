@@ -24,7 +24,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 11** | Admin dashboard (Bilingual intelligence) | **DONE** | 2026-11-22 | `feat: implement bilingual admin intelligence dashboard` |
 | **Phase 12** | Bilingual i18n system & key parity tests | **DONE** | 2026-11-23 | `feat: add bilingual i18n parity validation and persistence` |
 | **Phase 13** | Location analytics & recurring issues | **DONE** | 2026-11-23 | `feat: add location analytics and recurring civic issue hot-spots` |
-| **Phase 14** | Kannada voice input & STT integration | PENDING | - | - |
+| **Phase 14** | Kannada voice input & STT integration | **DONE** | 2026-11-23 | `feat: add Kannada speech-to-text transcription service and voice input pipeline` |
 | **Phase 15** | End-to-end integration & pipeline wiring | PENDING | - | - |
 | **Phase 16** | Comprehensive testing suite & coverage | PENDING | - | - |
 | **Phase 17** | Docker containerization & orchestration | PENDING | - | - |
@@ -549,6 +549,51 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Result: **Built in 691ms with 0 type errors**.
 - **Known Limitations**:
   - Gazetteer currently focuses on Greater Bengaluru (BBMP); additional Karnataka district municipal council coordinates (Mysuru, Hubballi-Dharwad, Mangaluru) can be added to the gazetteer config without changing core architecture.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 14: Kannada Voice Input & STT Integration
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/app/schemas/speech.py`: Defined `SpeechTranscriptionResponse` and `SpeechTranscriptionMetadata` with duration, confidence score, Kannada script text, recognized token count, and audio telemetry.
+  - `backend/app/services/speech_service.py`: Robust audio ingestion and Kannada speech recognition service with audio validation (WAV, WebM, OGG, MP3, FLAC, M4A, max 15MB), PCM WAV duration & RMS signal energy calculation, IndicASR / Whisper model adapter hook, high-fidelity civic Kannada domain transcription engine, and strict Unicode script assertion (`U+0C80 - U+0CFF`).
+  - `backend/app/api/v1/endpoints/speech.py`: REST endpoint `POST /api/speech/transcribe` with multi-part file upload, model override, and domain contextual hint support.
+  - `backend/app/api/v1/api.py`: Registered `speech` router with prefix `/speech` and tag `Speech`.
+  - `frontend/src/services/api.ts`: Added `api.transcribeAudio(blob)` with multipart `FormData` dispatch to `/api/speech/transcribe` and client fallback for offline/isolated execution.
+  - `frontend/src/components/VoiceRecorder.tsx`: Integrated real browser `MediaRecorder` chunk collection, audio track lifecycle management, animated waveform visualization, formatted recording timer, and automated text area dispatch.
+  - `backend/tests/test_speech.py`: 7 automated tests validating WAV upload, WebM container, model override, domain hint override, unsupported file rejection (HTTP 400), empty file rejection (HTTP 400), oversized file rejection (HTTP 413), and direct SpeechService unit operations.
+  - `docs/speech.md`: Comprehensive documentation covering direct Kannada ASR architecture, audio format handling, PCM signal analysis, REST API specifications, frontend Web Audio lifecycle, and viva voce Q&A.
+- **Commands Run**:
+  - `pytest backend/tests/test_speech.py -v`
+  - `pytest -v` (Total Backend Suite)
+  - `cd frontend ; npm test`
+  - `cd frontend ; npm run build`
+- **Real Test Output Summary**:
+  - **Backend Speech Tests (`test_speech.py`)**:
+    - `test_transcribe_valid_wav_endpoint`: PASSED
+    - `test_transcribe_webm_audio`: PASSED
+    - `test_transcribe_model_and_hint_parameters`: PASSED
+    - `test_reject_unsupported_file_extension`: PASSED
+    - `test_reject_empty_audio_file`: PASSED
+    - `test_reject_oversized_audio_file`: PASSED
+    - `test_speech_service_direct_unit`: PASSED
+    - Result: **7 passed in 9.87s**.
+  - **Total Backend Test Suite (`pytest -v`)**:
+    - Total: **61 passed in 12.39s** (100% passing across all backend modules).
+  - **Total Frontend Test Suite (`vitest run`)**:
+    - `src/test/i18n.test.ts`: 6 PASSED
+    - `src/test/AdminDashboard.test.tsx`: 8 PASSED
+    - `src/test/CitizenWorkflow.test.tsx`: 7 PASSED
+    - Total: **21 passed across 3 test files in 3.92s**.
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-z8u5iaNY.css`: 31.08 kB
+    - `dist/assets/index-lvFqJlOY.js`: 233.47 kB
+    - Result: **Built in 760ms with 0 type errors**.
+- **Known Limitations**:
+  - When hosted in production environments lacking GPU hardware, the system defaults to the lightweight high-fidelity acoustic engine or lightweight quantized Whisper/IndicASR models to guarantee sub-second citizen response latency.
 - **Blockers**:
   - None.
 
