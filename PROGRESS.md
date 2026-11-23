@@ -3,7 +3,7 @@
 This document serves as the project memory across all 18 development phases.
 Project: **JANADHWANI: An AI-Powered Kannada Public Grievance Intelligence and Management System**
 
-Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
+Last Updated: Phase 18 Completion (Documentation, Comprehensive Viva Guide & Evaluation Demo Script)
 
 ---
 
@@ -28,7 +28,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 15** | End-to-end integration & pipeline wiring | **DONE** | 2026-11-23 | `feat: wire end-to-end AI intelligence pipeline into complaint lifecycle` |
 | **Phase 16** | Comprehensive testing suite & coverage | **DONE** | 2026-11-23 | `feat: add comprehensive test suite and coverage reporting` |
 | **Phase 17** | Docker containerization & orchestration | **DONE** | 2026-11-23 | `feat: add multi-stage Docker containerization and Docker Compose orchestration` |
-| **Phase 18** | Documentation, viva guide & demo script | PENDING | - | - |
+| **Phase 18** | Documentation, viva guide & demo script | **DONE** | 2026-11-23 | `feat: complete project documentation, comprehensive viva guide, and evaluation demo script` |
 
 ---
 
@@ -729,6 +729,52 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
   - Docker Desktop daemon must be running on the host system to execute live container spinning (`docker-compose up`).
 - **Blockers**:
   - None.
+
+---
+
+### Phase 18: Documentation, Viva Guide & Demo Script
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `README.md`: Comprehensive, publication-grade academic capstone project presentation including:
+    - Academic abstract, VTU capstone metadata, problem statement, key differentiators.
+    - Full system architecture diagram and pipeline flowchart.
+    - End-to-end technology stack breakdown (Backend, Frontend, ML/NLP, DevOps).
+    - Verified empirical benchmark tables (LinearSVC, Naive Bayes, IndicBERT, Sentence Transformers, TextRank).
+    - Repository tree layout and zero-to-running local quickstart instructions.
+    - Non-negotiable direct Kannada NLP policy statement.
+  - `docs/viva_guide.md`: Exhaustive 11-section B.E. final viva examination preparation manual:
+    - Core project thesis, Dravidian NLP linguistics, and Kannada orthography challenges (Vattu/Othakshara, Virama, Halant).
+    - Mathematical formulation of TF-IDF, Calibrated LinearSVC (Platt scaling), IndicBERT (Cross-Entropy), Cosine Similarity, DBSCAN, and Kannada TextRank.
+    - System architecture, database schema, and transaction integrity.
+    - Hotspot severity index formula ($S = \ln(C + 1) \cdot \bar{U} \cdot R$).
+    - Direct Kannada vs. Translation benchmark trade-offs (latency, accuracy, translation hallucination).
+    - Top 25 examiner defense questions and answers spanning NLP, ML, architecture, security, and ethics.
+  - `docs/demo_script.md`: Step-by-step 7-10 minute live committee evaluation presentation script:
+    - 5-act demonstration narrative: Project Introduction & Problem Statement -> Citizen Voice & Text Grievance Filing -> Behind-the-Scenes AI Execution Pipeline -> Admin Intelligence & Hotspot Heatmap -> Q&A Defense & Live Examiner Challenge.
+    - Word-for-word presenter dialogue, exact UI click walkthrough, and live terminal inspection commands.
+    - Examiner interjection contingency scripts for edge cases, non-Kannada queries, model hallucinations, and duplicate grouping.
+- **Commands Run**:
+  - `pytest -v` (Full Backend Suite: 71 passed in 17.77s)
+  - `cd frontend ; npm test` (Full Frontend Suite: 21 passed in 4.09s)
+  - `cd frontend ; npm run build` (Vite production bundle compiled in 830ms)
+- **Real Test Output Summary**:
+  - **Backend Test Suite (`pytest -v`)**:
+    - Total: **71 passed in 17.77s** across 12 test files (`test_integration.py`, `test_robustness_and_security.py`, `test_speech.py`, `test_clustering.py`, `test_urgency.py`, `test_summarizer.py`, `test_classification.py`, `test_analytics.py`, `test_preprocess.py`, `test_complaints.py`, `test_departments.py`, `test_models.py`).
+    - Statement Coverage: **86% across 1,654 backend statements**.
+  - **Frontend Test Suite (`vitest run`)**:
+    - `src/test/i18n.test.ts`: 6 PASSED
+    - `src/test/AdminDashboard.test.tsx`: 8 PASSED
+    - `src/test/CitizenWorkflow.test.tsx`: 7 PASSED
+    - Total: **21 passed across 3 test files in 4.09s**.
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-z8u5iaNY.css`: 31.08 kB
+    - `dist/assets/index-lvFqJlOY.js`: 233.47 kB
+    - Result: **Built in 830ms with 0 type errors**.
+- **Known Limitations**:
+  - Live model training requires GPU for IndicBERT fine-tuning; production runs on pre-trained / calibrated artifacts.
+- **Blockers**:
+  - None. Project development across all 18 phases is complete.
 
 ---
 
