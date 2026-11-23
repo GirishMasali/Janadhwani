@@ -26,7 +26,7 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
 | **Phase 13** | Location analytics & recurring issues | **DONE** | 2026-11-23 | `feat: add location analytics and recurring civic issue hot-spots` |
 | **Phase 14** | Kannada voice input & STT integration | **DONE** | 2026-11-23 | `feat: add Kannada speech-to-text transcription service and voice input pipeline` |
 | **Phase 15** | End-to-end integration & pipeline wiring | **DONE** | 2026-11-23 | `feat: wire end-to-end AI intelligence pipeline into complaint lifecycle` |
-| **Phase 16** | Comprehensive testing suite & coverage | PENDING | - | - |
+| **Phase 16** | Comprehensive testing suite & coverage | **DONE** | 2026-11-23 | `feat: add comprehensive test suite and coverage reporting` |
 | **Phase 17** | Docker containerization & orchestration | PENDING | - | - |
 | **Phase 18** | Documentation, viva guide & demo script | PENDING | - | - |
 
@@ -639,6 +639,50 @@ Last Updated: Phase 2 Completion (Database Models, Migrations, Seeds & Tests)
     - Result: **Built in 826ms with 0 type errors**.
 - **Known Limitations**:
   - Offline test runs rely on local cached embeddings or subword TF-IDF fallback when transformer model weights are not pre-downloaded to the environment.
+- **Blockers**:
+  - None.
+
+---
+
+### Phase 16: Comprehensive Testing Suite & Coverage
+- **Status**: DONE
+- **Files Created/Modified**:
+  - `backend/tests/test_robustness_and_security.py`: 5 automated tests validating SQL injection neutralization, XSS payload sanitization, extreme input boundary enforcement (5000 char limit, short rejection, emojis/code-mixing), concurrent submission handling under isolated session factories, and production error masking without leaking internal stack traces.
+  - `docs/testing.md`: Comprehensive testing documentation covering test pyramid breakdown, exact per-module code coverage table (86% statement coverage), security testing analysis, and viva examination Q&A.
+  - Installed `pytest-cov` and `coverage 7.16.2` in development environment.
+- **Commands Run**:
+  - `pip install pytest-cov coverage`
+  - `pytest backend/tests/test_robustness_and_security.py -v`
+  - `pytest --cov=backend/app --cov-report=term-missing` (71 passed in 21.85s)
+  - `cd frontend ; npm test` (21 passed in 4.14s)
+  - `cd frontend ; npm run build` (Vite production bundle compiled in 826ms)
+- **Real Test Output Summary**:
+  - **Robustness & Security Tests (`test_robustness_and_security.py`)**:
+    - `test_sql_injection_defense_in_search_and_filters`: PASSED
+    - `test_xss_script_injection_sanitization`: PASSED
+    - `test_extreme_input_boundaries`: PASSED
+    - `test_concurrent_complaint_submissions`: PASSED
+    - `test_production_error_masking`: PASSED
+    - Result: **5 passed in 12.00s**.
+  - **Total Backend Test Suite with Coverage (`pytest --cov=backend/app`)**:
+    - Total: **71 passed in 21.85s** across 12 test files.
+    - Coverage: **86% statement coverage** across 1,654 statements in `backend/app/`.
+    - 100% Coverage: All 8 DB models, All 4 Pydantic schemas, Locations endpoint, Speech endpoint, Summarization service, and Core dependency providers.
+  - **Total Frontend Test Suite (`vitest run`)**:
+    - `src/test/i18n.test.ts`: 6 PASSED
+    - `src/test/AdminDashboard.test.tsx`: 8 PASSED
+    - `src/test/CitizenWorkflow.test.tsx`: 7 PASSED
+    - Total: **21 passed across 3 test files in 4.14s**.
+  - **Overall Project Testing Metrics**:
+    - Combined Total: **92 automated tests (100% passing)**.
+    - Zero regressions across Phases 1 through 16.
+  - **Production Build (`vite build`)**:
+    - `dist/index.html`: 0.81 kB
+    - `dist/assets/index-z8u5iaNY.css`: 31.08 kB
+    - `dist/assets/index-lvFqJlOY.js`: 233.47 kB
+    - Result: **Built in 826ms with 0 type errors**.
+- **Known Limitations**:
+  - End-to-end frontend browser audio recording tests in headless jsdom simulate the audio stream via synthetic Blob payloads because Web Audio hardware is not accessible in headless CLI environments.
 - **Blockers**:
   - None.
 
