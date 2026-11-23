@@ -9,7 +9,7 @@ interface DepartmentBarChartProps {
 export const DepartmentBarChart: React.FC<DepartmentBarChartProps> = ({ stats }) => {
   const { language, t } = useLanguage();
 
-  if (!stats || stats.items.length === 0) return null;
+  if (!stats || !stats.items || stats.items.length === 0) return null;
 
   const maxCount = Math.max(...stats.items.map((i) => i.count), 1);
 

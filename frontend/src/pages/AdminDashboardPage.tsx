@@ -48,9 +48,10 @@ export const AdminDashboardPage: React.FC = () => {
         setDepartmentStats(deptRes);
         setUrgencyStats(urgRes);
         setDuplicateStats(dupRes);
-        setComplaints(compRes);
-      } catch {
-        // ignore
+        const compList = Array.isArray(compRes) ? compRes : ((compRes as any)?.items || []);
+        setComplaints(compList);
+      } catch (err) {
+        console.warn('Dashboard data fetch error:', err);
       }
     }
     loadData();
@@ -63,7 +64,8 @@ export const AdminDashboardPage: React.FC = () => {
   const handleFilterChange = async (newFilters: ComplaintFilterParams) => {
     setFilters(newFilters);
     const updated = await adminApi.getComplaints(newFilters);
-    setComplaints(updated);
+    const list = Array.isArray(updated) ? updated : ((updated as any)?.items || []);
+    setComplaints(list);
   };
 
   const handleQuickStatusUpdate = async (id: string, newStatus: ComplaintStatus) => {

@@ -9,7 +9,7 @@ interface UrgencyDonutChartProps {
 export const UrgencyDonutChart: React.FC<UrgencyDonutChartProps> = ({ stats }) => {
   const { t } = useLanguage();
 
-  if (!stats || stats.items.length === 0) return null;
+  if (!stats || !stats.items || stats.items.length === 0) return null;
 
   const colors: Record<string, string> = {
     low: '#10b981',

@@ -28,7 +28,7 @@ export const KPICards: React.FC<KPICardsProps> = ({ summary }) => {
         <div className="kpi-details">
           <span className="kpi-label">{t('kpi_pending')}</span>
           <span className="kpi-val" data-testid="kpi-val-pending">
-            {summary.in_progress_complaints + summary.pending_complaints}
+            {(summary.in_progress_complaints || 0) + (summary.pending_complaints || 0)}
           </span>
         </div>
       </div>

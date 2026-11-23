@@ -123,7 +123,7 @@ export const ComplaintsTable: React.FC<ComplaintsTableProps> = ({
                     data-testid={`complaint-row-${c.id}`}
                   >
                     <td className="cell-id">
-                      <span className="code-badge">{c.tracking_id}</span>
+                      <span className="code-badge">{c.tracking_id || c.id}</span>
                       {c.analysis?.duplicate_info?.is_duplicate && (
                         <span className="duplicate-tag" title="Duplicate cluster member">
                           🔗 Clustered
@@ -133,10 +133,10 @@ export const ComplaintsTable: React.FC<ComplaintsTableProps> = ({
 
                     <td className="cell-text">
                       <p className="table-complaint-preview">
-                        {c.summary_en || c.summary_kn || c.complaint_text}
+                        {c.summary_en || c.summary_kn || c.complaint_text || 'Civic Grievance'}
                       </p>
                       <span className="table-text-sub">
-                        {c.complaint_text.slice(0, 55)}...
+                        {(c.complaint_text || '').slice(0, 55)}...
                       </span>
                     </td>
 

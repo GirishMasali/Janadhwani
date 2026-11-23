@@ -100,10 +100,20 @@ export const adminApi = {
 
       const res = await fetch(`${API_BASE}/complaints?${query.toString()}`);
       if (res.ok) {
-        return await res.json();
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data?.items || []);
+        return list.map((item: any) => ({
+          ...item,
+          tracking_id: item.tracking_id || (item.id ? `JD-2026-${String(item.id).slice(0, 8).toUpperCase()}` : 'JD-2026-REPORT'),
+          department_id: item.department_code || item.department_id || 'other',
+          category_id: item.category_code || item.category_id || 'general',
+          complaint_text: item.complaint_text || '',
+          urgency: item.urgency || 'medium',
+          status: (item.status === 'submitted' ? 'registered' : item.status) || 'registered',
+        }));
       }
-    } catch {
-      // ignore
+    } catch (err) {
+      console.warn('Backend complaints endpoint unreachable, using fallback:', err);
     }
 
     // Default mock list for testing & offline admin intelligence
