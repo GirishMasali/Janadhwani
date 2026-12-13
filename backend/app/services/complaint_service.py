@@ -4,14 +4,19 @@ from sqlalchemy import func, select, or_
 from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.app.models.complaint import Complaint, ComplaintStatusHistory
+from backend.app.models.complaint import Complaint, ComplaintFeedback, ComplaintStatusHistory
 from backend.app.models.department import Department, Category
 from backend.app.schemas.complaint import (
-    ComplaintCreate,
-    ComplaintResponse,
-    ComplaintDetailResponse,
-    ComplaintStatusUpdate,
+    CitizenDashboardSummaryResponse,
     ComplaintAnalysisResponse,
+    ComplaintCreate,
+    ComplaintDetailResponse,
+    ComplaintFeedbackCreate,
+    ComplaintFeedbackResponse,
+    ComplaintPreviewRequest,
+    ComplaintPreviewResponse,
+    ComplaintResponse,
+    ComplaintStatusUpdate,
     StatusHistoryItem,
 )
 from backend.app.schemas.common import PaginatedResponse
@@ -53,13 +58,17 @@ class ComplaintService:
             address=c.address,
             latitude=c.latitude,
             longitude=c.longitude,
+            duration=c.duration,
             created_at=created_val,
             updated_at=updated_val,
         )
 
     @classmethod
     async def create_complaint(
-        cls, db: AsyncSession, complaint_in: ComplaintCreate
+        cls,
+        db: AsyncSession,
+        complaint_in: ComplaintCreate,
+        citizen_user_id: Optional[int] = None,
     ) -> ComplaintResponse:
         complaint_id = str(uuid.uuid4())
         cleaned_text = kannada_pipeline.storage_clean(complaint_in.complaint_text)
@@ -144,6 +153,8 @@ class ComplaintService:
             longitude=lon_val,
             citizen_name=complaint_in.citizen_name.strip() if complaint_in.citizen_name else None,
             citizen_contact=complaint_in.citizen_contact.strip() if complaint_in.citizen_contact else None,
+            citizen_user_id=citizen_user_id,
+            duration=complaint_in.duration.strip() if complaint_in.duration else None,
             status="submitted",
         )
         db.add(complaint)
@@ -189,13 +200,20 @@ class ComplaintService:
         urgency: Optional[str] = None,
         status: Optional[str] = None,
         area: Optional[str] = None,
+        ward: Optional[str] = None,
         search: Optional[str] = None,
         date: Optional[str] = None,
+        sort_by: str = "created_at",
+        sort_order: str = "desc",
+        citizen_user_id: Optional[int] = None,
     ) -> PaginatedResponse[ComplaintResponse]:
         query = select(Complaint).options(
             selectinload(Complaint.department),
             selectinload(Complaint.category)
         )
+
+        if citizen_user_id is not None:
+            query = query.filter(Complaint.citizen_user_id == citizen_user_id)
 
         if department_id is not None and str(department_id).strip():
             dept_str = str(department_id).strip()
@@ -228,6 +246,8 @@ class ComplaintService:
                 query = query.filter(or_(Complaint.status == "submitted", Complaint.status == "registered"))
             else:
                 query = query.filter(Complaint.status == status)
+        if ward:
+            query = query.filter(Complaint.ward.ilike(f"%{ward}%"))
         if area:
             query = query.filter(Complaint.area.ilike(f"%{area}%"))
         if search:
@@ -252,9 +272,18 @@ class ComplaintService:
         total_res = await db.execute(count_query)
         total = total_res.scalar() or 0
 
-        # Paging
+        # Sorting & Paging
+        sort_col = Complaint.created_at
+        if sort_by == "urgency":
+            sort_col = Complaint.urgency
+        elif sort_by == "status":
+            sort_col = Complaint.status
+        elif sort_by == "ward":
+            sort_col = Complaint.ward
+
+        order_expr = sort_col.asc() if (sort_order or "").lower() == "asc" else sort_col.desc()
         offset = (page - 1) * page_size
-        query = query.order_by(Complaint.created_at.desc()).offset(offset).limit(page_size)
+        query = query.order_by(order_expr).offset(offset).limit(page_size)
 
         result = await db.execute(query)
         complaints = result.scalars().all()
@@ -283,7 +312,8 @@ class ComplaintService:
             .options(
                 selectinload(Complaint.department),
                 selectinload(Complaint.category),
-                selectinload(Complaint.status_history)
+                selectinload(Complaint.status_history),
+                selectinload(Complaint.feedback),
             )
             .filter(or_(Complaint.id == clean_id, Complaint.id.ilike(f"{clean_id}%")))
         )
@@ -292,17 +322,35 @@ class ComplaintService:
         if not c:
             return None
 
+        from datetime import timezone
         base_resp = cls._map_to_response(c)
-        history_items = [
-            StatusHistoryItem(
-                id=h.id,
-                previous_status=h.previous_status,
-                new_status=h.new_status,
-                comment=h.comment,
-                created_at=h.created_at
+        history_items = []
+        for h in sorted(c.status_history, key=lambda x: x.created_at, reverse=True):
+            ts = h.created_at
+            if ts and ts.tzinfo is None:
+                ts = ts.replace(tzinfo=timezone.utc)
+            history_items.append(
+                StatusHistoryItem(
+                    id=h.id,
+                    previous_status=h.previous_status,
+                    new_status=h.new_status,
+                    comment=h.comment,
+                    created_at=ts
+                )
             )
-            for h in sorted(c.status_history, key=lambda x: x.created_at, reverse=True)
-        ]
+
+        feedback_resp = None
+        if c.feedback:
+            fb_ts = c.feedback.created_at
+            if fb_ts and fb_ts.tzinfo is None:
+                fb_ts = fb_ts.replace(tzinfo=timezone.utc)
+            feedback_resp = ComplaintFeedbackResponse(
+                id=c.feedback.id,
+                complaint_id=c.feedback.complaint_id,
+                rating=c.feedback.rating,
+                comment=c.feedback.comment,
+                created_at=fb_ts,
+            )
 
         analysis = ai_pipeline.analyze_complaint(c.id, c.complaint_text, c.status)
 
@@ -312,7 +360,8 @@ class ComplaintService:
             citizen_contact=c.citizen_contact,
             cluster_id=c.cluster_id,
             status_history=history_items,
-            analysis=analysis
+            analysis=analysis,
+            feedback=feedback_resp,
         )
 
     @classmethod
@@ -358,4 +407,135 @@ class ComplaintService:
             complaint.id,
             complaint.complaint_text,
             complaint.status
+        )
+
+    @classmethod
+    async def preview_complaint(
+        cls, db: AsyncSession, preview_in: ComplaintPreviewRequest
+    ) -> ComplaintPreviewResponse:
+        cleaned_text = kannada_pipeline.storage_clean(preview_in.complaint_text)
+        from backend.app.nlp.preprocessing.location_extractor import kannada_location_extractor
+
+        extracted = kannada_location_extractor.extract_from_text(cleaned_text)
+        ward_val = extracted.ward_name_en if extracted else preview_in.ward
+        area_val = extracted.area_en if extracted else preview_in.area
+
+        ai_analysis = ai_pipeline.analyze_complaint(
+            complaint_id="preview-draft",
+            text=cleaned_text,
+            status="submitted",
+            ward=ward_val,
+            area=area_val,
+        )
+
+        dept_code = ai_analysis.department.predicted_class
+        dept_res = await db.execute(select(Department).filter(Department.code == dept_code))
+        dept_row = dept_res.scalar_one_or_none()
+
+        return ComplaintPreviewResponse(
+            department_code=dept_code,
+            department_name_en=dept_row.name_en if dept_row else None,
+            department_name_kn=dept_row.name_kn if dept_row else None,
+            category_code=ai_analysis.category.predicted_class,
+            urgency=ai_analysis.urgency.predicted_class,
+            urgency_confidence=ai_analysis.urgency.confidence,
+            summary_en=ai_analysis.summary.summary_en,
+            summary_kn=ai_analysis.summary.summary_kn,
+            is_duplicate=ai_analysis.duplicate.is_duplicate,
+            cluster_id=ai_analysis.duplicate.cluster_id if ai_analysis.duplicate.is_duplicate else None,
+            model_name=ai_analysis.department.model_name,
+            extracted_ward=extracted.ward_name_en if extracted else None,
+            extracted_area=extracted.area_en if extracted else None,
+        )
+
+    @classmethod
+    async def get_citizen_summary(
+        cls, db: AsyncSession, user_id: int
+    ) -> CitizenDashboardSummaryResponse:
+        total = await db.scalar(
+            select(func.count(Complaint.id)).filter(Complaint.citizen_user_id == user_id)
+        ) or 0
+        submitted = await db.scalar(
+            select(func.count(Complaint.id)).filter(
+                Complaint.citizen_user_id == user_id,
+                or_(Complaint.status == "submitted", Complaint.status == "registered"),
+            )
+        ) or 0
+        in_progress = await db.scalar(
+            select(func.count(Complaint.id)).filter(
+                Complaint.citizen_user_id == user_id,
+                Complaint.status == "in_progress",
+            )
+        ) or 0
+        resolved = await db.scalar(
+            select(func.count(Complaint.id)).filter(
+                Complaint.citizen_user_id == user_id,
+                or_(Complaint.status == "resolved", Complaint.status == "closed"),
+            )
+        ) or 0
+        critical = await db.scalar(
+            select(func.count(Complaint.id)).filter(
+                Complaint.citizen_user_id == user_id,
+                Complaint.urgency == "critical",
+            )
+        ) or 0
+        return CitizenDashboardSummaryResponse(
+            total_complaints=total,
+            submitted_complaints=submitted,
+            in_progress_complaints=in_progress,
+            resolved_complaints=resolved,
+            critical_complaints=critical,
+        )
+
+    @classmethod
+    async def submit_feedback(
+        cls,
+        db: AsyncSession,
+        complaint_id: str,
+        feedback_in: ComplaintFeedbackCreate,
+        user_id: Optional[int] = None,
+    ) -> Tuple[Optional[ComplaintFeedbackResponse], Optional[str]]:
+        clean_id = complaint_id.strip()
+        if clean_id.upper().startswith("JD-2026-"):
+            clean_id = clean_id[8:]
+
+        res = await db.execute(
+            select(Complaint)
+            .options(selectinload(Complaint.feedback))
+            .filter(or_(Complaint.id == clean_id, Complaint.id.ilike(f"{clean_id}%")))
+        )
+        complaint = res.scalar_one_or_none()
+        if not complaint:
+            return None, "NOT_FOUND"
+
+        if complaint.status not in ("resolved", "closed"):
+            return None, "NOT_RESOLVED"
+
+        if complaint.feedback:
+            return None, "ALREADY_SUBMITTED"
+
+        fb = ComplaintFeedback(
+            complaint_id=complaint.id,
+            user_id=user_id,
+            rating=feedback_in.rating,
+            comment=feedback_in.comment.strip() if feedback_in.comment else None,
+        )
+        db.add(fb)
+        await db.commit()
+        await db.refresh(fb)
+
+        from datetime import timezone
+        ts = fb.created_at
+        if ts and ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+
+        return (
+            ComplaintFeedbackResponse(
+                id=fb.id,
+                complaint_id=fb.complaint_id,
+                rating=fb.rating,
+                comment=fb.comment,
+                created_at=ts,
+            ),
+            None,
         )

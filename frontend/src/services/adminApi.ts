@@ -9,6 +9,11 @@ import { Complaint, ComplaintStatus } from '../types';
 
 const API_BASE = '/api';
 
+function getOfficerAuthHeaders(): Record<string, string> {
+  const token = sessionStorage.getItem('nodal_officer_token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 export const adminApi = {
   async getSummary(): Promise<DashboardSummary> {
     try {
@@ -112,6 +117,10 @@ export const adminApi = {
       if (filters.ward) query.append('ward', filters.ward);
       if (filters.search) query.append('search', filters.search);
       if (filters.date) query.append('date', filters.date);
+      if (filters.page) query.append('page', String(filters.page));
+      if (filters.page_size) query.append('page_size', String(filters.page_size));
+      if (filters.sort_by) query.append('sort_by', filters.sort_by);
+      if (filters.sort_order) query.append('sort_order', filters.sort_order);
 
       const queryString = query.toString();
       const url = queryString ? `${API_BASE}/complaints?${queryString}` : `${API_BASE}/complaints`;
@@ -277,13 +286,17 @@ export const adminApi = {
   async updateComplaintStatus(
     id: string,
     newStatus: ComplaintStatus,
-    notes?: string
+    comment?: string
   ): Promise<Complaint> {
     try {
+      const apiStatus = newStatus === 'registered' ? 'submitted' : newStatus;
       const res = await fetch(`${API_BASE}/complaints/${id}/status`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus, notes }),
+        headers: {
+          'Content-Type': 'application/json',
+          ...getOfficerAuthHeaders(),
+        },
+        body: JSON.stringify({ status: apiStatus, comment }),
       });
       if (res.ok) {
         return await res.json();
@@ -292,7 +305,6 @@ export const adminApi = {
       // ignore
     }
 
-    // Return optimistically updated complaint
     return {
       id,
       tracking_id: id,
@@ -303,5 +315,68 @@ export const adminApi = {
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
+  },
+
+  async escalateComplaint(id: string, reason: string): Promise<Complaint> {
+    const res = await fetch(`${API_BASE}/complaints/${id}/escalate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getOfficerAuthHeaders(),
+      },
+      body: JSON.stringify({ status: 'escalated', comment: reason }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Escalation failed (${res.status})`);
+    }
+    return await res.json();
+  },
+
+  async getWardHotspots(): Promise<any[]> {
+    try {
+      const res = await fetch(`${API_BASE}/locations/hotspots`);
+      if (res.ok) {
+        const data = await res.json();
+        return Array.isArray(data.hotspots) ? data.hotspots : [];
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  },
+
+  async getClusterDetails(clusterId: string): Promise<{
+    cluster_id: string;
+    cluster_name: string;
+    area?: string;
+    complaint_count: number;
+    complaints: Complaint[];
+  } | null> {
+    try {
+      const res = await fetch(`${API_BASE}/dashboard/clusters/${encodeURIComponent(clusterId)}`);
+      if (res.ok) return await res.json();
+    } catch {
+      // ignore
+    }
+    return null;
+  },
+
+  async exportReportCsv(): Promise<void> {
+    const res = await fetch(`${API_BASE}/dashboard/export`, {
+      headers: { ...getOfficerAuthHeaders() },
+    });
+    if (!res.ok) {
+      throw new Error(`Export failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'janadhwani_grievances_report.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   },
 };

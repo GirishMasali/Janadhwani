@@ -96,4 +96,8 @@ export interface ComplaintFilterParams {
   ward?: string;
   search?: string;
   date?: string;
+  page?: number;
+  page_size?: number;
+  sort_by?: 'created_at' | 'urgency' | 'status' | 'ward';
+  sort_order?: 'asc' | 'desc';
 }

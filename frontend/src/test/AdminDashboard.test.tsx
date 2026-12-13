@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from '../App';
 
@@ -6,6 +6,7 @@ describe('Janadhwani Admin Intelligence Dashboard (Phase 11)', () => {
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
+    sessionStorage.setItem('nodal_officer_authenticated', 'true');
     window.history.pushState({}, 'Admin', '/admin');
   });
 
@@ -188,6 +189,35 @@ describe('Janadhwani Admin Intelligence Dashboard (Phase 11)', () => {
   });
 
   it('switches to ward hotspots tab and renders spatial severity hotspots', async () => {
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn().mockImplementation(async (url: any) => {
+      if (String(url).includes('/api/locations/hotspots')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            hotspots: [
+              {
+                ward: 'Ward 150 - Bellandur',
+                ward_kn: 'ವಾರ್ಡ್ ೧೫೦ - ಬೆಳ್ಳಂದೂರು',
+                area: 'Bellandur / Green Glen',
+                total_complaints: 12,
+                pending_complaints: 7,
+                resolved_complaints: 5,
+                critical_count: 3,
+                high_count: 5,
+                severity_index: 28.5,
+                top_department: 'water_supply',
+                top_department_kn: 'ಜಲಮಂಡಳಿ (BWSSB)',
+                is_chronic: true,
+              },
+            ],
+          }),
+        } as any;
+      }
+      throw new Error('Offline fallback');
+    });
+
     render(<App />);
 
     const tabLocations = screen.getByTestId('tab-locations');
@@ -197,8 +227,23 @@ describe('Janadhwani Admin Intelligence Dashboard (Phase 11)', () => {
     expect(hotspotsView).toBeInTheDocument();
 
     // Verify hotspot cards and chronic flags
-    expect(screen.getByTestId('hotspot-card-0')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId('hotspot-card-0')).toBeInTheDocument();
+    });
     expect(screen.getAllByTestId('chronic-tag').length).toBeGreaterThan(0);
     expect(screen.getByText(/Bellandur/i)).toBeInTheDocument();
+
+    globalThis.fetch = origFetch;
+  });
+
+  it('switches to escalations and reports tabs', async () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByTestId('tab-escalations'));
+    expect(await screen.findByTestId('escalations-view')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('tab-reports'));
+    expect(await screen.findByTestId('reports-analytics-view')).toBeInTheDocument();
+    expect(screen.getByTestId('export-csv-btn')).toBeInTheDocument();
   });
 });

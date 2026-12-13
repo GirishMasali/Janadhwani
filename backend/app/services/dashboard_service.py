@@ -41,7 +41,7 @@ class DashboardService:
             rejected_complaints=rejected,
             high_urgency_count=high,
             critical_urgency_count=critical,
-            data_label="Demo/Sample Data."
+            data_label="Live Database"
         )
 
     @classmethod

@@ -1,7 +1,17 @@
-from fastapi import APIRouter, Depends, status
+import csv
+import io
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import StreamingResponse
+from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.api.deps import get_db_session
+from backend.app.core.auth import get_current_officer
+from backend.app.models.complaint import Complaint
+from backend.app.models.duplicate import ComplaintCluster
+from backend.app.models.user import User
+from backend.app.services.complaint_service import ComplaintService
 from backend.app.schemas.dashboard import (
     CategoryStatsResponse,
     DashboardSummaryResponse,
@@ -91,3 +101,84 @@ async def get_locations_stats(db: AsyncSession = Depends(get_db_session)):
 async def get_duplicates_stats(db: AsyncSession = Depends(get_db_session)):
     """Returns duplicate rates and active recurring problem clusters."""
     return await DashboardService.get_duplicates_stats(db)
+
+
+@router.get(
+    "/clusters/{cluster_id}",
+    status_code=status.HTTP_200_OK,
+    summary="Inspect individual complaints belonging to a semantic cluster",
+)
+async def get_cluster_complaints(
+    cluster_id: str,
+    db: AsyncSession = Depends(get_db_session),
+):
+    clust_res = await db.execute(select(ComplaintCluster).filter(ComplaintCluster.id == cluster_id))
+    cluster = clust_res.scalar_one_or_none()
+    if not cluster:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cluster not found.")
+
+    comp_res = await db.execute(
+        select(Complaint)
+        .options(selectinload(Complaint.department), selectinload(Complaint.category))
+        .filter(Complaint.cluster_id == cluster_id)
+        .order_by(Complaint.created_at.desc())
+    )
+    items = [ComplaintService._map_to_response(c) for c in comp_res.scalars().all()]
+    return {
+        "cluster_id": cluster.id,
+        "cluster_name": cluster.cluster_name,
+        "area": cluster.area,
+        "complaint_count": cluster.complaint_count,
+        "complaints": items,
+    }
+
+
+@router.get(
+    "/export",
+    status_code=status.HTTP_200_OK,
+    summary="Export genuine database grievances as CSV for official reporting",
+)
+async def export_grievances_csv(
+    db: AsyncSession = Depends(get_db_session),
+    current_officer: User = Depends(get_current_officer),
+):
+    res = await db.execute(
+        select(Complaint)
+        .options(selectinload(Complaint.department), selectinload(Complaint.category))
+        .order_by(Complaint.created_at.desc())
+    )
+    rows = res.scalars().all()
+
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "Tracking ID",
+        "Created At (UTC)",
+        "Department",
+        "Category",
+        "Urgency",
+        "Status",
+        "Ward",
+        "Area",
+        "Complaint Text",
+    ])
+    for c in rows:
+        tracking = f"JD-2026-{c.id[:8].upper()}"
+        writer.writerow([
+            tracking,
+            c.created_at.isoformat() if c.created_at else "",
+            c.department.name_en if c.department else "",
+            c.category.name_en if c.category else "",
+            c.urgency,
+            c.status,
+            c.ward or "",
+            c.area or "",
+            c.complaint_text,
+        ])
+
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="janadhwani_grievances_report.csv"'},
+    )

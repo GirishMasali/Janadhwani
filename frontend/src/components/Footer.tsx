@@ -1,24 +1,41 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { PhoneCall, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const Footer: React.FC = () => {
-  const { language } = useLanguage();
+  const { t } = useLanguage();
 
   return (
-    <footer className="civic-footer">
-      <div className="container footer-content">
+    <footer className="civic-footer" role="contentinfo">
+      <div className="container footer-content footer-content-4">
         <div className="footer-col">
-          <h3 className="footer-heading">ಜನಧ್ವನಿ - Janadhwani</h3>
-          <p className="footer-text">
-            {language === 'kn'
-              ? 'ಕರ್ನಾಟಕದ ನಾಗರಿಕರ ಕುಂದುಕೊರತೆಗಳ ಶೀಘ್ರ ಪರಿಹಾರಕ್ಕಾಗಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ ಸುಧಾರಿತ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ತಂತ್ರಜ್ಞಾನ ಆಧಾರಿತ ವ್ಯವಸ್ಥೆ.'
-              : 'Advanced Kannada Natural Language Processing & Machine Learning platform for civic grievance intelligence.'}
-          </p>
+          <h3 className="footer-heading">{t('footer_about_title')}</h3>
+          <p className="footer-text">{t('footer_about_text')}</p>
+        </div>
+
+        <div className="footer-col">
+          <h3 className="footer-heading">{t('footer_links_title')}</h3>
+          <ul className="footer-nav-list">
+            <li>
+              <Link to="/">{t('nav_home')}</Link>
+            </li>
+            <li>
+              <Link to="/submit">{t('nav_submit')}</Link>
+            </li>
+            <li>
+              <Link to="/track">{t('nav_track')}</Link>
+            </li>
+            <li>
+              <Link to="/login">{t('nav_admin')}</Link>
+            </li>
+          </ul>
         </div>
 
         <div className="footer-col">
           <h3 className="footer-heading">
-            {language === 'kn' ? 'ತುರ್ತು ಸಹಾಯವಾಣಿಗಳು' : 'Civic Helplines'}
+            <PhoneCall size={15} aria-hidden="true" />
+            <span>{t('footer_helplines_title')}</span>
           </h3>
           <ul className="helpline-list">
             <li><strong>BBMP:</strong> 1533</li>
@@ -30,20 +47,18 @@ export const Footer: React.FC = () => {
 
         <div className="footer-col">
           <h3 className="footer-heading">
-            {language === 'kn' ? 'ಮಾಹಿತಿ ಮತ್ತು ಭದ್ರತೆ' : 'Privacy & Security'}
+            <ShieldCheck size={15} aria-hidden="true" />
+            <span>{t('footer_policies_title')}</span>
           </h3>
-          <p className="footer-subtext">
-            {language === 'kn'
-              ? 'ಖಾಸಗಿತನ ಸಂರಕ್ಷಣೆ: ಯಾವುದೇ ಅಪ್ರಸ್ತುತ ಸೂಕ್ಷ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುವುದಿಲ್ಲ.'
-              : 'Citizen privacy protected. No sensitive personal credentials stored.'}
-          </p>
-          <div className="academic-badge">Final-Year B.E. CSE Project (2026)</div>
+          <p className="footer-subtext">{t('footer_privacy_text')}</p>
+          <p className="footer-subtext footer-a11y-note">{t('footer_accessibility_note')}</p>
         </div>
       </div>
+
       <div className="footer-bottom">
         <div className="container footer-bottom-container">
-          <p>© 2026 JANADHWANI. Built for Karnataka Municipal Administration.</p>
-          <p className="footer-version">Release v1.0.0 (Phase 10)</p>
+          <p>{t('footer_copyright')}</p>
+          <p className="footer-version">Janadhwani Platform</p>
         </div>
       </div>
     </footer>

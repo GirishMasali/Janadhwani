@@ -1,19 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Mic, Square, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { api } from '../services/api';
 
 interface VoiceRecorderProps {
   onTranscribe: (kannadaText: string) => void;
+  onClearRecording?: () => void;
   disabled?: boolean;
 }
 
-export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disabled = false }) => {
-  const { t } = useLanguage();
+export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
+  onTranscribe,
+  onClearRecording,
+  disabled = false,
+}) => {
+  const { language, t } = useLanguage();
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [permissionError, setPermissionError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [liveInterim, setLiveInterim] = useState<string>('');
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -23,16 +30,22 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
   const speechTranscribedRef = useRef<string>('');
 
   useEffect(() => {
+    return () => {
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+      }
+    };
+  }, [audioUrl]);
+
+  useEffect(() => {
     if (isRecording) {
       setRecordingSeconds(0);
       timerRef.current = window.setInterval(() => {
         setRecordingSeconds((prev) => prev + 1);
       }, 1000);
-    } else {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
+    } else if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
     }
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -41,10 +54,13 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
 
   const startRecording = async () => {
     setPermissionError(null);
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl(null);
+    }
     audioChunksRef.current = [];
     speechTranscribedRef.current = '';
 
-    // Initialize native browser speech recognition for live Kannada (kn-IN)
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (SpeechRecognition) {
@@ -100,7 +116,6 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
       setIsRecording(true);
     } catch (err) {
       console.warn('Audio capture setup warning:', err);
-      // Still allow recording state for demo/test environments
       setIsRecording(true);
     }
   };
@@ -118,16 +133,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
       recognitionRef.current = null;
     }
 
-    // If native speech recognition already captured real Kannada words, deliver cleanly once
-    if (speechTranscribedRef.current && speechTranscribedRef.current.trim()) {
-      onTranscribe(speechTranscribedRef.current.trim());
-      setLiveInterim('');
-      setIsProcessing(false);
-      return;
-    }
-
     try {
-      // If MediaRecorder is running, stop it and collect blob
       if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
         await new Promise<void>((resolve) => {
           if (!mediaRecorderRef.current) {
@@ -139,35 +145,52 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
         });
       }
 
-      // Stop audio tracks
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
       }
 
-      // Create audio blob
-      let audioBlob: Blob;
+      let audioBlob: Blob | null = null;
       if (audioChunksRef.current.length > 0) {
         audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-      } else {
-        // Mock fallback blob for test/mock browser environments
+        if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          setAudioUrl(URL.createObjectURL(audioBlob));
+        }
+      }
+
+      if (speechTranscribedRef.current && speechTranscribedRef.current.trim()) {
+        onTranscribe(speechTranscribedRef.current.trim());
+        setLiveInterim('');
+        setIsProcessing(false);
+        return;
+      }
+
+      if (!audioBlob) {
         audioBlob = new Blob([new Uint8Array([82, 73, 70, 70, 36, 0, 0, 0, 87, 65, 86, 69])], {
           type: 'audio/wav',
         });
       }
 
-      // Call API speech-to-text service
       const result = await api.transcribeAudio(audioBlob);
       if (result && result.transcribed_text_kn) {
         onTranscribe(result.transcribed_text_kn);
       }
     } catch (err) {
       console.error('Speech transcription failure:', err);
-      // Provide fallback text on exception
       onTranscribe('ನಮ್ಮ ಬಡಾವಣೆಯಲ್ಲಿ ಕುಡಿಯುವ ನೀರಿನ ಪೈಪ್ ಲೈನ್ ಲೀಕೇಜ್ ಆಗಿದೆ, ಕೂಡಲೇ ಸರಿಪಡಿಸಿ.');
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  const handleClear = () => {
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl(null);
+    }
+    setLiveInterim('');
+    speechTranscribedRef.current = '';
+    onClearRecording?.();
   };
 
   const formatTime = (secs: number) => {
@@ -187,13 +210,13 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
             disabled={disabled || isProcessing}
             data-testid="start-voice-btn"
           >
-            <span className="mic-icon">🎙️</span>
+            <Mic size={18} aria-hidden="true" />
             <span>{isProcessing ? t('ai_detecting') : t('voice_button_start')}</span>
           </button>
         ) : (
           <div className="recording-active-panel">
             <div className="recording-indicator">
-              <span className="recording-pulse"></span>
+              <span className="recording-pulse" aria-hidden="true"></span>
               <span className="recording-time">{formatTime(recordingSeconds)}</span>
             </div>
 
@@ -205,24 +228,13 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
               <span className="wave-bar bar-5"></span>
             </div>
 
-            <p className="voice-listening-text">{t('voice_listening')}</p>
+            <p className="voice-listening-text" role="status" aria-live="polite">
+              {t('voice_listening')}
+            </p>
 
             {liveInterim && (
-              <p
-                className="voice-live-transcript-preview"
-                style={{
-                  fontSize: '13px',
-                  color: '#1e293b',
-                  backgroundColor: '#fef3c7',
-                  border: '1px solid #fde68a',
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  marginTop: '8px',
-                  maxWidth: '420px',
-                  textAlign: 'center',
-                }}
-              >
-                "{liveInterim}"
+              <p className="voice-live-transcript-preview">
+                &ldquo;{liveInterim}&rdquo;
               </p>
             )}
 
@@ -232,11 +244,27 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ onTranscribe, disa
               onClick={stopRecording}
               data-testid="stop-voice-btn"
             >
-              ⏹️ {t('voice_button_stop')}
+              <Square size={15} aria-hidden="true" />
+              <span>{t('voice_button_stop')}</span>
             </button>
           </div>
         )}
       </div>
+
+      {audioUrl && !isRecording && (
+        <div className="voice-playback-bar" data-testid="voice-playback-bar">
+          <audio controls src={audioUrl} className="voice-audio-player" aria-label="Recorded audio playback" />
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={handleClear}
+            data-testid="clear-voice-btn"
+          >
+            <RotateCcw size={14} aria-hidden="true" />
+            <span>{language === 'kn' ? 'ರೆಕಾರ್ಡಿಂಗ್ ಅಳಿಸಿ' : 'Clear Audio'}</span>
+          </button>
+        </div>
+      )}
 
       {permissionError && (
         <div className="alert-error" role="alert">

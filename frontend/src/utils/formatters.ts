@@ -66,11 +66,20 @@ export function getStatusDisplayName(status?: string | null, lang: string = 'en'
   if (s === 'submitted' || s === 'registered') {
     return lang === 'kn' ? 'ದಾಖಲಾಗಿದೆ' : 'Registered';
   }
+  if (s === 'acknowledged') {
+    return lang === 'kn' ? 'ಸ್ವೀಕರಿಸಲಾಗಿದೆ' : 'Acknowledged';
+  }
   if (s === 'in_progress') {
     return lang === 'kn' ? 'ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ' : 'Under Review';
   }
+  if (s === 'escalated') {
+    return lang === 'kn' ? 'ಉನ್ನತೀಕರಿಸಲಾಗಿದೆ' : 'Escalated';
+  }
   if (s === 'resolved') {
     return lang === 'kn' ? 'ಪರಿಹರಿಸಲಾಗಿದೆ' : 'Resolved';
+  }
+  if (s === 'closed') {
+    return lang === 'kn' ? 'ಮುಕ್ತಾಯಗೊಂಡಿದೆ' : 'Closed';
   }
   if (s === 'rejected') {
     return lang === 'kn' ? 'ತಿರಸ್ಕರಿಸಲಾಗಿದೆ' : 'Rejected';

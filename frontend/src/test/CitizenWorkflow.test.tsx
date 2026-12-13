@@ -162,7 +162,7 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
     // Wait for success card
     const successCard = await screen.findByTestId('success-card', {}, { timeout: 3000 });
     expect(successCard).toBeInTheDocument();
-    expect(screen.getByText('ದೂರು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿದೆ!')).toBeInTheDocument();
+    expect(successCard).toHaveTextContent('ದೂರು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿದೆ!');
 
     // Check tracking ID
     const trackingId = screen.getByTestId('tracking-id-value');
@@ -195,5 +195,28 @@ describe('Janadhwani Citizen Frontend Workflow (Phase 10)', () => {
     await waitFor(() => {
       expect(screen.getByTestId('not-found-alert')).toBeInTheDocument();
     });
+  });
+
+  it('supports guided review confirmation before submission and renders Citizen Auth page', async () => {
+    window.history.pushState({}, 'Test', '/submit');
+    render(<App />);
+
+    const textarea = screen.getByTestId('complaint-textarea');
+    fireEvent.change(textarea, {
+      target: {
+        value: 'ನಮ್ಮ ವಾರ್ಡ್ ನಲ್ಲಿ ಕಸ ವಿಲೇವಾರಿ ಸಮಸ್ಯೆ ಇದೆ, ದಯವಿಟ್ಟು ತಕ್ಷಣ ಸ್ವಚ್ಛಗೊಳಿಸಿ.',
+      },
+    });
+
+    fireEvent.click(screen.getByTestId('review-step-btn'));
+    expect(screen.getByTestId('review-confirmation-panel')).toBeInTheDocument();
+    expect(screen.getByTestId('confirm-submit-btn')).toBeInTheDocument();
+
+    // Navigate to Citizen Auth page
+    window.history.pushState({}, 'Auth', '/citizen/auth');
+    render(<App />);
+    expect(screen.getByTestId('citizen-auth-page')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('tab-citizen-register'));
+    expect(screen.getByTestId('citizen-fullname-input')).toBeInTheDocument();
   });
 });

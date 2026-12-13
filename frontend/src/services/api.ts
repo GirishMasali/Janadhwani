@@ -1,4 +1,12 @@
-import { Complaint, ComplaintAnalysis, ComplaintSubmissionPayload } from '../types';
+import {
+  CitizenSummary,
+  Complaint,
+  ComplaintAnalysis,
+  ComplaintFeedback,
+  ComplaintSubmissionPayload,
+  WardOption,
+} from '../types';
+import { authApi } from './authApi';
 
 const API_BASE = '/api';
 
@@ -7,7 +15,10 @@ export const api = {
     try {
       const res = await fetch(`${API_BASE}/complaints`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...authApi.getAuthHeaders(),
+        },
         body: JSON.stringify(payload),
       });
 
@@ -156,6 +167,134 @@ export const api = {
       audio_format: 'webm',
       model_name: 'Janadhwani-Kannada-ASR-Fallback',
     };
+  },
+
+  async previewComplaint(
+    complaint_text: string,
+    ward?: string,
+    area?: string
+  ): Promise<ComplaintAnalysis> {
+    try {
+      const res = await fetch(`${API_BASE}/complaints/preview`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ complaint_text, ward, area }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return {
+          predicted_department: data.department_code,
+          predicted_department_kn: data.department_name_kn,
+          predicted_category: data.category_code,
+          urgency: data.urgency,
+          urgency_confidence: data.urgency_confidence,
+          duplicate_info: {
+            is_duplicate: Boolean(data.is_duplicate),
+            cluster_id: data.cluster_id || null,
+          },
+          summary_kn: data.summary_kn,
+          summary_en: data.summary_en || '',
+          model_name: data.model_name || 'Janadhwani AI',
+          inference_latency_ms: 0,
+          extracted_ward: data.extracted_ward || null,
+          extracted_area: data.extracted_area || null,
+        };
+      }
+    } catch {
+      // Fallback only when backend is unreachable (e.g. unit test environment)
+    }
+    return createClientFallbackAnalysis(complaint_text);
+  },
+
+  async getWards(): Promise<WardOption[]> {
+    try {
+      const res = await fetch(`${API_BASE}/locations/wards`);
+      if (res.ok) {
+        const data = await res.json();
+        const rawWards = Array.isArray(data.wards) ? data.wards : [];
+        if (rawWards.length > 0) {
+          const seen = new Set<string>();
+          const mapped: WardOption[] = [];
+          for (const w of rawWards) {
+            const id = String(w.ward_number || w.id || '');
+            if (!id || seen.has(id)) continue;
+            seen.add(id);
+            mapped.push({
+              id,
+              name_en: w.ward_name_en || `Ward ${id} - ${w.area_en || ''}`,
+              name_kn: w.ward_name_kn || `ವಾರ್ಡ್ ${id} - ${w.area_kn || w.area_en || ''}`,
+              area_en: w.area_en || '',
+            });
+          }
+          if (mapped.length > 0) return mapped;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return [
+      { id: '153', name_en: 'Ward 153 - Jayanagar', name_kn: 'ವಾರ್ಡ್ ೧೫೩ - ಜಯನಗರ', area_en: 'Jayanagar' },
+      { id: '107', name_en: 'Ward 107 - Rajajinagar', name_kn: 'ವಾರ್ಡ್ ೧೦೭ - ರಾಜಾಜಿನಗರ', area_en: 'Rajajinagar' },
+      { id: '65', name_en: 'Ward 65 - Malleshwaram', name_kn: 'ವಾರ್ಡ್ ೬೫ - ಮಲ್ಲೇಶ್ವರಂ', area_en: 'Malleshwaram' },
+      { id: '114', name_en: 'Ward 114 - Indiranagar', name_kn: 'ವಾರ್ಡ್ ೧೧೪ - ಇಂದಿರಾನಗರ', area_en: 'Indiranagar' },
+      { id: '151', name_en: 'Ward 151 - Koramangala', name_kn: 'ವಾರ್ಡ್ ೧೫೧ - ಕೋರಮಂಗಲ', area_en: 'Koramangala' },
+      { id: '174', name_en: 'Ward 174 - HSR Layout', name_kn: 'ವಾರ್ಡ್ ೧೭೪ - ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್', area_en: 'HSR Layout' },
+      { id: '150', name_en: 'Ward 150 - Bellandur', name_kn: 'ವಾರ್ಡ್ ೧೫೦ - ಬೆಳ್ಳಂದೂರು', area_en: 'Bellandur' },
+      { id: '92', name_en: 'Ward 92 - Shivajinagar', name_kn: 'ವಾರ್ಡ್ ೯೨ - ಶಿವಾಜಿನಗರ', area_en: 'Shivajinagar' },
+      { id: '149', name_en: 'Ward 149 - Varthur', name_kn: 'ವಾರ್ಡ್ ೧೪೯ - ವರ್ತೂರು', area_en: 'Varthur' },
+      { id: '112', name_en: 'Ward 112 - Domlur', name_kn: 'ವಾರ್ಡ್ ೧೧೨ - ದೊಮ್ಮಲೂರು', area_en: 'Domlur' },
+      { id: '21', name_en: 'Ward 21 - Hebbal', name_kn: 'ವಾರ್ಡ್ ೨೧ - ಹೆಬ್ಬಾಳ', area_en: 'Hebbal' },
+      { id: '4', name_en: 'Ward 4 - Yelahanka', name_kn: 'ವಾರ್ಡ್ ೪ - ಯಲಹಂಕ', area_en: 'Yelahanka' },
+    ];
+  },
+
+  async getMySummary(): Promise<CitizenSummary> {
+    const res = await fetch(`${API_BASE}/complaints/my/summary`, {
+      headers: { ...authApi.getAuthHeaders() },
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to load summary (${res.status})`);
+    }
+    return await res.json();
+  },
+
+  async getMyComplaints(params?: { status?: string; search?: string }): Promise<Complaint[]> {
+    const query = new URLSearchParams();
+    if (params?.status) query.append('status', params.status);
+    if (params?.search) query.append('search', params.search);
+    const qs = query.toString();
+    const res = await fetch(`${API_BASE}/complaints/my${qs ? `?${qs}` : ''}`, {
+      headers: { ...authApi.getAuthHeaders() },
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to load grievances (${res.status})`);
+    }
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    return items.map((c: any) => ({
+      ...c,
+      tracking_id: c.tracking_id || `JD-2026-${String(c.id).slice(0, 8).toUpperCase()}`,
+    }));
+  },
+
+  async submitFeedback(
+    complaintId: string,
+    rating: number,
+    comment?: string
+  ): Promise<ComplaintFeedback> {
+    const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(complaintId)}/feedback`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...authApi.getAuthHeaders(),
+      },
+      body: JSON.stringify({ rating, comment }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.detail || `Failed to submit feedback (${res.status})`);
+    }
+    return data;
   },
 };
 

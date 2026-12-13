@@ -1,5 +1,7 @@
 import React from 'react';
+import { MapPin, AlertTriangle } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { EmptyState } from '../ui/EmptyState';
 
 export interface WardHotspot {
   ward: string;
@@ -25,8 +27,8 @@ interface LocationHotspotsViewProps {
 export const LocationHotspotsView: React.FC<LocationHotspotsViewProps> = ({ hotspots }) => {
   const { language, t } = useLanguage();
 
-  // Default sample hotspots for display/offline fallback
-  const sampleHotspots: WardHotspot[] = hotspots && hotspots.length > 0 ? hotspots : [
+  // Preserve fallback ONLY if hotspots prop is undefined (e.g. standalone unit test)
+  const fallbackHotspots: WardHotspot[] = [
     {
       ward: 'Ward 150 - Bellandur',
       ward_kn: 'ವಾರ್ಡ್ ೧೫೦ - ಬೆಳ್ಳಂದೂರು',
@@ -43,136 +45,106 @@ export const LocationHotspotsView: React.FC<LocationHotspotsViewProps> = ({ hots
       latitude: 12.9257,
       longitude: 77.6766,
     },
-    {
-      ward: 'Ward 174 - HSR Layout',
-      ward_kn: 'ವಾರ್ಡ್ ೧೭೪ - ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್',
-      area: 'HSR Layout 27th Main',
-      total_complaints: 9,
-      pending_complaints: 4,
-      resolved_complaints: 5,
-      critical_count: 1,
-      high_count: 4,
-      severity_index: 18.0,
-      top_department: 'roads',
-      top_department_kn: 'ರಸ್ತೆ ಮತ್ತು ಮೂಲಸೌಕರ್ಯ (BBMP)',
-      is_chronic: true,
-      latitude: 12.9121,
-      longitude: 77.6446,
-    },
-    {
-      ward: 'Ward 149 - Varthur',
-      ward_kn: 'ವಾರ್ಡ್ ೧೪೯ - ವರ್ತೂರು',
-      area: 'Varthur Main Road',
-      total_complaints: 7,
-      pending_complaints: 3,
-      resolved_complaints: 4,
-      critical_count: 2,
-      high_count: 2,
-      severity_index: 16.0,
-      top_department: 'electricity',
-      top_department_kn: 'ವಿದ್ಯುತ್ (BESCOM)',
-      is_chronic: true,
-      latitude: 12.9389,
-      longitude: 77.7410,
-    },
-    {
-      ward: 'Ward 112 - Domlur',
-      ward_kn: 'ವಾರ್ಡ್ ೧೧೨ - ದೊಮ್ಮಲೂರು',
-      area: 'Domlur Flyover',
-      total_complaints: 5,
-      pending_complaints: 2,
-      resolved_complaints: 3,
-      critical_count: 0,
-      high_count: 2,
-      severity_index: 8.0,
-      top_department: 'sanitation',
-      top_department_kn: 'ಘನತ್ಯಾಜ್ಯ ಮತ್ತು ನೈರ್ಮಲ್ಯ',
-      is_chronic: false,
-      latitude: 12.9609,
-      longitude: 77.6387,
-    },
   ];
+
+  const list = hotspots !== undefined ? hotspots : fallbackHotspots;
 
   return (
     <div className="location-hotspots-container" data-testid="location-hotspots-view">
       <div className="hotspots-header-banner">
         <div>
-          <h3 className="hotspots-title">📍 {t('hotspots_title')}</h3>
+          <h3 className="hotspots-title">
+            <MapPin size={18} aria-hidden="true" />
+            <span>{t('hotspots_title')}</span>
+          </h3>
           <p className="hotspots-subtitle">{t('hotspots_subtitle')}</p>
         </div>
-        <div className="hotspots-stat-summary">
-          <span className="chronic-counter">
-            {sampleHotspots.filter((h) => h.is_chronic).length}
-          </span>
-          <span className="chronic-label">Chronic Hotspots</span>
+        <div className="hotspots-legend">
+          <span className="legend-dot chronic"></span>
+          <span>{t('chronic_badge')}</span>
         </div>
       </div>
 
-      <div className="hotspots-grid">
-        {sampleHotspots.map((h, idx) => {
-          const wardDisplayName = language === 'kn' ? h.ward_kn || h.ward : h.ward;
-          const deptDisplayName = language === 'kn' ? h.top_department_kn || h.top_department : h.top_department;
+      {list.length === 0 ? (
+        <EmptyState
+          title={language === 'kn' ? 'ವಾರ್ಡ್ ಹಾಟ್‌ಸ್ಪಾಟ್ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ' : 'No Ward Hotspots Yet'}
+          description={
+            language === 'kn'
+              ? 'ವಾರ್ಡ್ ಮಾಹಿತಿಯೊಂದಿಗೆ ದೂರುಗಳು ದಾಖಲಾದಾಗ ಪ್ರಾದೇಶಿಕ ತೀವ್ರತೆಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಕಾಣಿಸುತ್ತವೆ.'
+              : 'Spatial ward severity hotspots appear automatically as grievances with ward metadata are recorded.'
+          }
+        />
+      ) : (
+        <div className="hotspots-grid">
+          {list.map((h, idx) => {
+            const deptDisplay = language === 'kn' && h.top_department_kn ? h.top_department_kn : h.top_department;
+            const wardDisplay = language === 'kn' && h.ward_kn ? h.ward_kn : h.ward;
+            const maxBar = Math.min(100, Math.round((h.severity_index / 30) * 100));
 
-          return (
-            <div
-              key={idx}
-              className={`hotspot-card ${h.is_chronic ? 'hotspot-chronic' : ''}`}
-              data-testid={`hotspot-card-${idx}`}
-            >
-              <div className="hotspot-card-top">
-                <span className="hotspot-rank">#{idx + 1}</span>
-                <span className="hotspot-ward-badge">{wardDisplayName}</span>
-                {h.is_chronic && (
-                  <span className="chronic-tag" data-testid="chronic-tag">
-                    🚨 {t('chronic_badge')}
-                  </span>
-                )}
+            return (
+              <div
+                key={idx}
+                className={`hotspot-card ${h.is_chronic ? 'hotspot-chronic' : ''}`}
+                data-testid={`hotspot-card-${idx}`}
+              >
+                <div className="hotspot-card-top">
+                  <div>
+                    <h4 className="hotspot-ward-title">{wardDisplay}</h4>
+                    <span className="hotspot-area-sub">{h.area}</span>
+                  </div>
+                  {h.is_chronic && (
+                    <span className="chronic-pill" data-testid="chronic-tag">
+                      <AlertTriangle size={12} aria-hidden="true" />
+                      <span>{t('chronic_badge')}</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="severity-meter-wrap">
+                  <div className="severity-label-row">
+                    <span>{t('th_severity_index')}</span>
+                    <span className="severity-score-val">{h.severity_index}</span>
+                  </div>
+                  <div className="severity-track">
+                    <div
+                      className="severity-bar"
+                      style={{
+                        width: `${maxBar}%`,
+                        backgroundColor:
+                          h.severity_index >= 15
+                            ? 'var(--color-danger)'
+                            : h.severity_index >= 8
+                            ? 'var(--color-warning)'
+                            : 'var(--color-success)',
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="hotspot-stats-row">
+                  <div className="stat-pill">
+                    <span className="pill-num">{h.total_complaints}</span>
+                    <span className="pill-lbl">{language === 'kn' ? 'ಒಟ್ಟು' : 'Total'}</span>
+                  </div>
+                  <div className="stat-pill">
+                    <span className="pill-num pending-num">{h.pending_complaints}</span>
+                    <span className="pill-lbl">{language === 'kn' ? 'ಬಾಕಿ' : 'Pending'}</span>
+                  </div>
+                  <div className="stat-pill">
+                    <span className="pill-num critical-num">{h.critical_count}</span>
+                    <span className="pill-lbl">{language === 'kn' ? 'ತುರ್ತು' : 'Critical'}</span>
+                  </div>
+                </div>
+
+                <div className="hotspot-dept-footer">
+                  <span className="dept-label">{t('th_department')}:</span>
+                  <span className="dept-val">{deptDisplay}</span>
+                </div>
               </div>
-
-              <h4 className="hotspot-area-name">{h.area}</h4>
-              <p className="hotspot-coords">
-                Lat: {h.latitude?.toFixed(4)}, Lon: {h.longitude?.toFixed(4)}
-              </p>
-
-              <div className="severity-meter-box">
-                <div className="severity-meter-header">
-                  <span className="severity-label">{t('th_severity_index')}:</span>
-                  <span className="severity-val">{h.severity_index}</span>
-                </div>
-                <div className="severity-track">
-                  <div
-                    className="severity-bar"
-                    style={{
-                      width: `${Math.min(h.severity_index * 3.3, 100)}%`,
-                      backgroundColor: h.is_chronic ? '#ef4444' : '#f59e0b',
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div className="hotspot-stats-row">
-                <div className="stat-pill">
-                  <span className="pill-num">{h.total_complaints}</span>
-                  <span className="pill-lbl">Total</span>
-                </div>
-                <div className="stat-pill">
-                  <span className="pill-num pending-num">{h.pending_complaints}</span>
-                  <span className="pill-lbl">Pending</span>
-                </div>
-                <div className="stat-pill">
-                  <span className="pill-num critical-num">{h.critical_count}</span>
-                  <span className="pill-lbl">Critical</span>
-                </div>
-              </div>
-
-              <div className="hotspot-dept-footer">
-                <span className="dept-label">Top Department:</span>
-                <span className="dept-val">{deptDisplayName}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

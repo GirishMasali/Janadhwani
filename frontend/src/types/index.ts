@@ -2,7 +2,15 @@ export type Language = 'kn' | 'en';
 
 export type UrgencyLevel = 'low' | 'medium' | 'high' | 'critical';
 
-export type ComplaintStatus = 'registered' | 'in_progress' | 'resolved' | 'rejected';
+export type ComplaintStatus =
+  | 'submitted'
+  | 'registered'
+  | 'acknowledged'
+  | 'in_progress'
+  | 'escalated'
+  | 'resolved'
+  | 'closed'
+  | 'rejected';
 
 export interface Department {
   id: string;
@@ -38,6 +46,24 @@ export interface ComplaintAnalysis {
   summary_en: string;
   model_name: string;
   inference_latency_ms: number;
+  extracted_ward?: string | null;
+  extracted_area?: string | null;
+}
+
+export interface StatusHistoryItem {
+  id: number;
+  previous_status?: string | null;
+  new_status: string;
+  comment?: string | null;
+  created_at: string;
+}
+
+export interface ComplaintFeedback {
+  id: number;
+  complaint_id: string;
+  rating: number;
+  comment?: string | null;
+  created_at: string;
 }
 
 export interface ComplaintSubmissionPayload {
@@ -47,6 +73,8 @@ export interface ComplaintSubmissionPayload {
   area?: string;
   address?: string;
   duration?: string;
+  citizen_name?: string;
+  citizen_contact?: string;
 }
 
 export interface Complaint {
@@ -54,18 +82,51 @@ export interface Complaint {
   tracking_id: string;
   complaint_text: string;
   language: Language;
-  department_id?: string | null;
-  category_id?: string | null;
+  department_id?: string | number | null;
+  department_code?: string | null;
+  department_name_en?: string | null;
+  department_name_kn?: string | null;
+  category_id?: string | number | null;
+  category_code?: string | null;
+  category_name_en?: string | null;
+  category_name_kn?: string | null;
   urgency: UrgencyLevel;
   status: ComplaintStatus;
   ward?: string | null;
   area?: string | null;
   address?: string | null;
+  duration?: string | null;
   summary_kn?: string | null;
   summary_en?: string | null;
   created_at: string;
   updated_at: string;
-  analysis?: ComplaintAnalysis;
+  status_history?: StatusHistoryItem[];
+  analysis?: ComplaintAnalysis | any;
+  feedback?: ComplaintFeedback | null;
+}
+
+export interface CitizenUser {
+  id: number;
+  username: string;
+  full_name: string;
+  email?: string | null;
+  role: string;
+  is_active: boolean;
+}
+
+export interface CitizenSummary {
+  total_complaints: number;
+  submitted_complaints: number;
+  in_progress_complaints: number;
+  resolved_complaints: number;
+  critical_complaints: number;
+}
+
+export interface WardOption {
+  id: string;
+  name_en: string;
+  name_kn: string;
+  area_en?: string;
 }
 
 export interface TrackingStep {
